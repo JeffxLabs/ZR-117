@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZR-117 — Server Alliance Rosters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="../data/rosters/latest.js"></script>
+  <style>
+    :root { --bg:#0b0f17; --card:#131a26; --card2:#182233; --border:#243047; --text:#e8eef8; --muted:#8fa0bc; --accent:#4da3ff; --accent2:#35d0a3; --warn:#f6b73c; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:Inter,system-ui,sans-serif; }
+    header { position:sticky; top:0; z-index:20; background:rgba(11,15,23,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); padding:12px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+    .brand { font-family:"Chakra Petch",sans-serif; font-size:20px; font-weight:700; color:var(--text); text-decoration:none; }
+    nav { display:flex; gap:10px; align-items:center; }
+    nav a { color:var(--muted); text-decoration:none; font-size:13px; font-weight:600; padding:6px 11px; border-radius:8px; border:1px solid transparent; }
+    nav a:hover, nav a.active { color:var(--text); border-color:var(--border); background:var(--card); }
+    main { max-width:1320px; margin:0 auto; padding:20px; }
+    .meta { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:16px; color:var(--muted); font-size:13px; }
+    .pills { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .pill { background:var(--card); border:1px solid var(--border); color:var(--text); padding:6px 12px; border-radius:999px; font-size:13px; font-weight:600; cursor:pointer; }
+    .pill.active { background:var(--accent); border-color:var(--accent); color:#07111f; }
+    .controls { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; align-items:center; }
+    input, select, button.btn { background:var(--card); border:1px solid var(--border); color:var(--text); border-radius:8px; padding:8px 12px; font-size:13px; font-family:inherit; }
+    input { min-width:220px; flex:1 1 220px; }
+    button.btn { cursor:pointer; font-weight:600; }
+    button.btn:hover { border-color:var(--accent); }
+    .summary-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin-bottom:20px; }
+    .acard { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px; cursor:pointer; transition:border-color .15s; }
+    .acard:hover, .acard.selected { border-color:var(--accent2); background:var(--card2); }
+    .acard-top { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; }
+    .atag { font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:15px; }
+    .srv { font-size:11px; font-weight:700; padding:2px 7px; border-radius:999px; background:rgba(77,163,255,.15); color:var(--accent); }
+    .aname { font-size:13px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:6px; }
+    .astats { display:flex; justify-content:space-between; font-size:12px; color:var(--text); }
+    .table-wrap { background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:auto; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { padding:10px 12px; border-bottom:1px solid rgba(36,48,71,.6); text-align:left; white-space:nowrap; }
+    th { position:sticky; top:0; background:#101724; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.05em; }
+    td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+    tr:hover td { background:rgba(77,163,255,.06); }
+    .empty { padding:40px 20px; text-align:center; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../">ZR-117</a>
+    <nav>
+      <a href="../capitol/">Capitol Frenzy</a>
+      <a href="./" class="active">Server Rosters</a>
+    </nav>
+  </header>
+  <main>
+    <div class="meta">
+      <div id="statusLine">Loading roster data…</div>
+      <div class="pills" id="serverPills"></div>
+    </div>
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search player, ID, or alliance…">
+      <select id="allianceSelect"><option value="">All alliances</option></select>
+      <select id="sortSelect">
+        <option value="power">Sort: Combat Power ↓</option>
+        <option value="level">Sort: Level ↓</option>
+        <option value="castle">Sort: HQ Level ↓</option>
+        <option value="rank">Sort: Role (R5→R1)</option>
+        <option value="name">Sort: Name A–Z</option>
+      </select>
+      <select id="historySelect" title="Snapshot date"><option value="latest">Latest snapshot</option></select>
+      <button class="btn" id="csvBtn" type="button">Export CSV</button>
+    </div>
+    <section id="allianceGrid" class="summary-grid"></section>
+    <section class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="num">#</th>
+            <th>Player</th>
+            <th>Alliance</th>
+            <th>Server</th>
+            <th>Role</th>
+            <th class="num">Level</th>
+            <th class="num">HQ</th>
+            <th class="num">Combat Power</th>
+            <th class="num">Kills</th>
+          </tr>
+        </thead>
+        <tbody id="memberRows"><tr><td colspan="9" class="empty">Loading…</td></tr></tbody>
+      </table>
+    </section>
+  </main>
+  <script>
+    const fmt = n => (n == null || n === "") ? "—" : Number(n).toLocaleString("en-US");
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    const state = { data: null, server: "ALL", allianceId: "", query: "", sort: "power" };
+
+    async function loadInitial() {
+      let data = window.ZR_ROSTERS_LATEST || null;
+      if (!data) {
+        try {
+          const r = await fetch("../data/rosters/latest.json");
+          if (r.ok) data = await r.json();
+        } catch (_) {}
+      }
+      try {
+        const idxRes = await fetch("../data/rosters/index.json");
+        if (idxRes.ok) {
+          const idx = await idxRes.json();
+          const sel = document.getElementById("historySelect");
+          (idx.history || []).forEach(d => {
+            const opt = document.createElement("option");
+            opt.value = d; opt.textContent = d;
+            sel.appendChild(opt);
+          });
+        }
+      } catch (_) {}
+      if (!data || !(data.alliances || []).length) {
+        document.getElementById("statusLine").textContent = "No server roster snapshot published yet.";
+        document.getElementById("memberRows").innerHTML = '<tr><td colspan="9" class="empty">Waiting for first S117 &amp; S121 roster capture.</td></tr>';
+        return;
+      }
+      state.data = data;
+      render();
+    }
+
+    function filteredAlliances() {
+      const list = (state.data && state.data.alliances) || [];
+      return list.filter(a => state.server === "ALL" || String(a.server_id) === state.server);
+    }
+
+    function filteredMembers() {
+      const q = state.query.trim().toLowerCase();
+      const rows = [];
+      for (const a of filteredAlliances()) {
+        if (state.allianceId && String(a.union_id) !== state.allianceId) continue;
+        for (const m of (a.members || [])) {
+          if (q) {
+            const hay = `${m.name} ${m.player_id} ${a.tag} ${a.name} S${a.server_id}`.toLowerCase();
+            if (!hay.includes(q)) continue;
+          }
+          rows.push({ ...m, _tag: a.tag, _aname: a.name, _srv: a.server_id });
+        }
+      }
+      rows.sort((x, y) => {
+        if (state.sort === "level") return (y.level || 0) - (x.level || 0) || (y.battle_power || 0) - (x.battle_power || 0);
+        if (state.sort === "castle") return (y.castle_level || 0) - (x.castle_level || 0) || (y.battle_power || 0) - (x.battle_power || 0);
+        if (state.sort === "rank") return (y.rank || 0) - (x.rank || 0) || (y.battle_power || 0) - (x.battle_power || 0);
+        if (state.sort === "name") return String(x.name || "").localeCompare(String(y.name || ""));
+        return (y.battle_power || 0) - (x.battle_power || 0);
+      });
+      return rows;
+    }
+
+    function render() {
+      const d = state.data;
+      if (!d) return;
+      const servers = d.servers || [];
+      document.getElementById("statusLine").textContent =
+        `Captured ${d.captured_at_et || d.captured_at_utc || "—"} · ${d.total_alliances || 0} alliances · ${fmt(d.total_members || 0)} players`;
+
+      const pills = document.getElementById("serverPills");
+      pills.innerHTML = ["ALL", ...servers.map(String)].map(s =>
+        `<button class="pill ${state.server === s ? "active" : ""}" data-srv="${esc(s)}">${s === "ALL" ? "All Servers" : "S" + esc(s)}</button>`
+      ).join("");
+      pills.querySelectorAll("button").forEach(b => b.onclick = () => {
+        state.server = b.dataset.srv; state.allianceId = ""; render();
+      });
+
+      const alliances = filteredAlliances();
+      const sel = document.getElementById("allianceSelect");
+      sel.innerHTML = '<option value="">All alliances (' + alliances.length + ')</option>' +
+        alliances.map(a => `<option value="${esc(a.union_id)}" ${state.allianceId === String(a.union_id) ? "selected" : ""}>[S${esc(a.server_id)}] [${esc(a.tag)}] ${esc(a.name)} (${a.member_count})</option>`).join("");
+
+      const grid = document.getElementById("allianceGrid");
+      grid.innerHTML = alliances.map(a => `
+        <div class="acard ${state.allianceId === String(a.union_id) ? "selected" : ""}" data-uid="${esc(a.union_id)}">
+          <div class="acard-top">
+            <span class="atag">#${a.power_rank || "—"} [${esc(a.tag)}]</span>
+            <span class="srv">S${esc(a.server_id)}</span>
+          </div>
+          <div class="aname" title="${esc(a.name)}">${esc(a.name)}</div>
+          <div class="astats"><span>${a.member_count} members</span><span>${fmt(a.battle_power)}</span></div>
+        </div>
+      `).join("");
+      grid.querySelectorAll(".acard").forEach(el => el.onclick = () => {
+        const uid = el.dataset.uid;
+        state.allianceId = state.allianceId === uid ? "" : uid;
+        render();
+      });
+
+      const members = filteredMembers();
+      const tbody = document.getElementById("memberRows");
+      if (!members.length) {
+        tbody.innerHTML = '<tr><td colspan="9" class="empty">No matching players.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = members.map((m, i) => `
+        <tr>
+          <td class="num">${i + 1}</td>
+          <td>${esc(m.name)}</td>
+          <td>[${esc(m._tag)}] ${esc(m._aname)}</td>
+          <td>S${esc(m._srv)}</td>
+          <td>${esc(m.rank_label || "")}</td>
+          <td class="num">${fmt(m.level)}</td>
+          <td class="num">${fmt(m.castle_level)}</td>
+          <td class="num">${fmt(m.battle_power)}</td>
+          <td class="num">${fmt(m.kill_count)}</td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("search").oninput = e => { state.query = e.target.value; render(); };
+    document.getElementById("allianceSelect").onchange = e => { state.allianceId = e.target.value; render(); };
+    document.getElementById("sortSelect").onchange = e => { state.sort = e.target.value; render(); };
+    document.getElementById("historySelect").onchange = async e => {
+      const val = e.target.value;
+      const url = val === "latest" ? "../data/rosters/latest.json" : `../data/rosters/history/${val}.json`;
+      try {
+        const r = await fetch(url);
+        if (r.ok) { state.data = await r.json(); state.allianceId = ""; render(); }
+      } catch (_) {}
+    };
+    document.getElementById("csvBtn").onclick = () => {
+      const rows = filteredMembers();
+      const header = ["Server","AllianceTag","AllianceName","PlayerID","Name","Role","Level","HQLevel","CombatPower","Kills"];
+      const csv = [header.join(",")].concat(rows.map(m => [
+        "S" + m._srv, m._tag, m._aname, m.player_id, m.name, m.rank_label, m.level, m.castle_level, m.battle_power, m.kill_count
+      ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))).join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `zr117-rosters-${(state.data?.snapshot_date || "latest")}.csv`;
+      a.click();
+    };
+    loadInitial();
+  </script>
+</body>
+</html>
