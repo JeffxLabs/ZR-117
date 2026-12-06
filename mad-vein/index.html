@@ -117,6 +117,7 @@
       padding-left: clamp(12px, 3vw, 24px);
       padding-right: clamp(12px, 3vw, 24px);
     }
+    @media (min-width: 1800px) { .wrap { max-width: 1400px; } }
     .num { font-variant-numeric: tabular-nums; }
     .muted { color: var(--text-2); }
     .dim { color: var(--text-3); }
@@ -213,6 +214,10 @@
     @media (max-width: 440px) {
       .brand-name { font-size: 14px; }
       .nav-pill { padding: 0 8px; font-size: 12px; }
+      .event-title { font-size: clamp(19px, 5.5vw, 24px); }
+      .segmented button { padding: 6px 8px; font-size: 12px; }
+      .srv-chip { height: 28px; padding: 0 8px; font-size: 12px; }
+      .rank-list li button { padding: 8px 4px; gap: 3px 6px; }
     }
 
     /* Event bar & round/server filter controls */
