@@ -1,19 +1,34 @@
 {
   "schema_version": 2,
-  "updated_at_utc": "2026-12-06T01:15:09+00:00",
-  "updated_at_et": "2026-12-05 08:15 PM EST",
+  "updated_at_utc": "2026-12-06T02:28:35+00:00",
+  "updated_at_et": "2026-12-05 09:28 PM EST",
   "servers": [
+    {
+      "server_id": "113",
+      "latest_date": "2026-12-05",
+      "captured_at_utc": "2026-12-06T02:28:35+00:00",
+      "captured_at_et": "2026-12-05 09:28 PM EST",
+      "total_alliances": 15,
+      "total_members": 1247,
+      "total_power": 50225823382,
+      "total_kills": 593094602,
+      "hq30_count": 52,
+      "top10_power": 1335345401,
+      "history": [
+        "2026-12-05"
+      ]
+    },
     {
       "server_id": "117",
       "latest_date": "2026-12-05",
-      "captured_at_utc": "2026-12-06T01:15:09+00:00",
-      "captured_at_et": "2026-12-05 08:15 PM EST",
+      "captured_at_utc": "2026-12-06T02:28:35+00:00",
+      "captured_at_et": "2026-12-05 09:28 PM EST",
       "total_alliances": 15,
-      "total_members": 1107,
-      "total_power": 42121688475,
-      "total_kills": 400383386,
+      "total_members": 1108,
+      "total_power": 42064979066,
+      "total_kills": 400971588,
       "hq30_count": 36,
-      "top10_power": 1397097886,
+      "top10_power": 1397139082,
       "history": [
         "2026-12-05"
       ]
@@ -21,14 +36,14 @@
     {
       "server_id": "121",
       "latest_date": "2026-12-05",
-      "captured_at_utc": "2026-12-06T01:15:09+00:00",
-      "captured_at_et": "2026-12-05 08:15 PM EST",
+      "captured_at_utc": "2026-12-06T02:28:35+00:00",
+      "captured_at_et": "2026-12-05 09:28 PM EST",
       "total_alliances": 15,
       "total_members": 1233,
-      "total_power": 55302300489,
-      "total_kills": 860040552,
+      "total_power": 55079953932,
+      "total_kills": 860947854,
       "hq30_count": 31,
-      "top10_power": 1157487468,
+      "top10_power": 1147665673,
       "history": [
         "2026-12-05"
       ]
