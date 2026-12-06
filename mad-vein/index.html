@@ -796,6 +796,12 @@
     try { return new Intl.DateTimeFormat(locale(), { year: "numeric", month: "short", day: "numeric" }).format(new Date(v)); }
     catch (_) { return ""; }
   };
+  const fmtDateTime = ms => {
+    const v = Number(ms || 0);
+    if (!v || v < 1e11) return "";
+    try { return new Intl.DateTimeFormat(locale(), { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(new Date(v)); }
+    catch (_) { return ""; }
+  };
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const rankClass = rk => rk === 1 ? "m1" : rk === 2 ? "m2" : rk === 3 ? "m3" : "";
 
@@ -1189,6 +1195,49 @@
     const aR2Rows = (ev.alliance_rounds || []).find(r => r.round === 2)?.rows || [];
     const aScopeRaw = mode === "1" ? aR1Rows : mode === "2" ? aR2Rows : (ev.best_alliances || []);
 
+    const rawCapMs = Number(ev.captured_at_ms || 0);
+    const eventCutoffMs = rawCapMs > 1e11 ? rawCapMs : (Date.parse(`${ev.date}T23:59:59-02:00`) || 0);
+    const mvAnyByPid = new Map();
+    for (const bp of (ev.best_personal || [])) {
+      const pid = String(bp.player_id || "");
+      if (pid) mvAnyByPid.set(pid, { tag: bp.tag || "", alliance_id: String(bp.alliance_id || ""), score: Number(bp.score || 0) });
+    }
+
+    function computeEligibility(rosterMembers, ra, partIds, partList, activeScore, rankedCount) {
+      const rosterTotalCount = ra ? (rosterMembers.length || Number(ra.member_count || 0)) : 0;
+      const joinedAfterMembers = ra && eventCutoffMs > 0
+        ? rosterMembers
+            .filter(m => Number(m.join_time_ms || 0) > eventCutoffMs && !partIds.has(String(m.player_id)))
+            .sort((x, y) => (y.join_time_ms || 0) - (x.join_time_ms || 0))
+        : [];
+      const joinedAfterSet = new Set(joinedAfterMembers.map(m => String(m.player_id)));
+      const eligibleMembers = ra ? rosterMembers.filter(m => !joinedAfterSet.has(String(m.player_id))) : [];
+      const eligibleCount = ra ? (eligibleMembers.length || (joinedAfterMembers.length ? 0 : Number(ra.member_count || 0))) : 0;
+
+      const hq30Eligible = eligibleMembers.filter(m => Number(m.castle_level || m.level || 0) >= 30);
+      const hq30Total = ra ? hq30Eligible.length : null;
+      const hq30Ranked = ra
+        ? hq30Eligible.filter(m => partIds.has(String(m.player_id))).length
+        : partList.filter(p => p._hq >= 30).length;
+      const hq30Rate = hq30Total ? Math.min(1, hq30Ranked / hq30Total) : null;
+      const participationRate = eligibleCount > 0 ? Math.min(1, rankedCount / eligibleCount) : null;
+      const coinsPerMember = eligibleCount > 0 ? activeScore / eligibleCount : null;
+      const unrankedMembers = ra ? eligibleMembers.filter(m => !partIds.has(String(m.player_id))) : [];
+
+      return {
+        rosterTotalCount,
+        eligibleCount,
+        joinedAfterMembers,
+        joinedAfterCount: joinedAfterMembers.length,
+        hq30Total,
+        hq30Ranked,
+        hq30Rate,
+        participationRate,
+        coinsPerMember,
+        unrankedMembers,
+      };
+    }
+
     const seenRosterIds = new Set();
     const alliances = aScopeRaw.map(r => {
       const bestRec = (ev.best_alliances || []).find(b => String(b.alliance_id) === String(r.alliance_id) && String(b.server) === String(r.server)) || r;
@@ -1198,15 +1247,7 @@
       const partList = (byAlliancePlayers.get(ak) || []).slice().sort((x, y) => y._score - x._score);
       const partIds = new Set(partList.map(p => String(p.player_id)));
       const rosterMembers = ra ? [...(ra.members || [])].sort((x, y) => (y.battle_power || 0) - (x.battle_power || 0)) : [];
-      const rosterCount = ra ? (rosterMembers.length || Number(ra.member_count || 0)) : 0;
-
-      // Also match any roster members who played even if they scored under this alliance or appeared by ID
       const rankedCount = partList.length;
-      const hq30Roster = rosterMembers.filter(m => Number(m.castle_level || m.level || 0) >= 30);
-      const hq30Ranked = ra
-        ? hq30Roster.filter(m => partIds.has(String(m.player_id))).length
-        : partList.filter(p => p._hq >= 30).length;
-      const hq30Total = ra ? hq30Roster.length : null;
 
       const activeScore = mode === "best"
         ? Number(r.score || 0)
@@ -1224,11 +1265,8 @@
             ? (r1Stats.sum + r2Stats.sum)
             : (bestRoundNum === 2 ? r2Stats.sum : r1Stats.sum);
       const trackedShare = activeScore > 0 ? Math.min(1, trackedSum / activeScore) : 0;
-      const participationRate = rosterCount > 0 ? Math.min(1, rankedCount / rosterCount) : null;
-      const hq30Rate = hq30Total ? Math.min(1, hq30Ranked / hq30Total) : null;
-      const coinsPerMember = rosterCount > 0 ? activeScore / rosterCount : null;
       const avgPerRanked = rankedCount > 0 ? activeScore / rankedCount : null;
-      const unrankedRosterMembers = ra ? rosterMembers.filter(m => !partIds.has(String(m.player_id))) : [];
+      const elig = computeEligibility(rosterMembers, ra, partIds, partList, activeScore, rankedCount);
 
       return {
         ...bestRec,
@@ -1243,18 +1281,21 @@
         _aKey: ak,
         _rosterAlliance: ra,
         _badge: ra?.badge_id || 0,
-        _rosterCount: rosterCount,
+        _rosterCount: elig.rosterTotalCount,
+        _eligibleCount: elig.eligibleCount,
+        _joinedAfterMembers: elig.joinedAfterMembers,
+        _joinedAfterCount: elig.joinedAfterCount,
         _rankedCount: rankedCount,
-        _participationRate: participationRate,
-        _hq30Total: hq30Total,
-        _hq30Ranked: hq30Ranked,
-        _hq30Rate: hq30Rate,
-        _coinsPerMember: coinsPerMember,
+        _participationRate: elig.participationRate,
+        _hq30Total: elig.hq30Total,
+        _hq30Ranked: elig.hq30Ranked,
+        _hq30Rate: elig.hq30Rate,
+        _coinsPerMember: elig.coinsPerMember,
         _avgPerRanked: avgPerRanked,
         _trackedSum: trackedSum,
         _trackedShare: trackedShare,
         _participants: partList,
-        _unrankedMembers: unrankedRosterMembers,
+        _unrankedMembers: elig.unrankedMembers,
         _r1Ranked: r1Stats.count,
         _r1TrackedSum: r1Stats.sum,
         _r2Ranked: r2Stats.count,
@@ -1274,11 +1315,10 @@
       for (const ra of (rData.snap.alliances || [])) {
         if (seenRosterIds.has(`${sid}:${ra.union_id}`)) continue;
         const members = [...(ra.members || [])].sort((x, y) => (y.battle_power || 0) - (x.battle_power || 0));
-        const rCount = members.length || Number(ra.member_count || 0);
         const ak = `id:${ra.union_id}`;
         const partList = (byAlliancePlayers.get(ak) || []).slice().sort((x, y) => y._score - x._score);
         const partIds = new Set(partList.map(p => String(p.player_id)));
-        const hq30Roster = members.filter(m => Number(m.castle_level || m.level || 0) >= 30);
+        const elig = computeEligibility(members, ra, partIds, partList, 0, partList.length);
         unrankedRosterAlliances.push({
           alliance_id: String(ra.union_id),
           server: String(sid),
@@ -1292,18 +1332,21 @@
           _aKey: ak,
           _rosterAlliance: { ...ra, _snapDate: rData.date },
           _badge: ra.badge_id || 0,
-          _rosterCount: rCount,
+          _rosterCount: elig.rosterTotalCount,
+          _eligibleCount: elig.eligibleCount,
+          _joinedAfterMembers: elig.joinedAfterMembers,
+          _joinedAfterCount: elig.joinedAfterCount,
           _rankedCount: partList.length,
-          _participationRate: rCount > 0 ? partList.length / rCount : null,
-          _hq30Total: hq30Roster.length,
-          _hq30Ranked: hq30Roster.filter(m => partIds.has(String(m.player_id))).length,
-          _hq30Rate: hq30Roster.length ? hq30Roster.filter(m => partIds.has(String(m.player_id))).length / hq30Roster.length : null,
+          _participationRate: elig.participationRate,
+          _hq30Total: elig.hq30Total,
+          _hq30Ranked: elig.hq30Ranked,
+          _hq30Rate: elig.hq30Rate,
           _coinsPerMember: 0,
           _avgPerRanked: null,
           _trackedSum: partList.reduce((s, p) => s + p._score, 0),
           _trackedShare: 0,
           _participants: partList,
-          _unrankedMembers: members.filter(m => !partIds.has(String(m.player_id))),
+          _unrankedMembers: elig.unrankedMembers,
           _r1Ranked: 0, _r1TrackedSum: 0, _r2Ranked: 0, _r2TrackedSum: 0,
           _unranked: true,
         });
@@ -1316,6 +1359,8 @@
       alliances,
       unrankedRosterAlliances,
       players,
+      eventCutoffMs,
+      mvAnyByPid,
       r1MinScore: Number(r1Meta.min_score || 0),
       r2MinScore: Number(r2Meta.min_score || 0),
     };
@@ -1600,7 +1645,7 @@
 
     // Roster Participation Spotlight (when roster snapshots exist for linked servers)
     const rosterPool = [...alliances, ...(sf === "all" ? L.unrankedRosterAlliances : L.unrankedRosterAlliances.filter(a => String(a.server) === sf))]
-      .filter(a => a._rosterCount > 0)
+      .filter(a => a._eligibleCount > 0)
       .sort((a, b) => (b._participationRate || 0) - (a._participationRate || 0) || b._score - a._score);
 
     const spotlightHtml = rosterPool.length ? `
@@ -1614,6 +1659,7 @@
             const pct = a._participationRate || 0;
             const cls = pct >= 0.20 ? "high" : pct >= 0.10 ? "mid" : pct > 0 ? "low" : "zero";
             const hqTxt = a._hq30Total ? `${a._hq30Ranked}/${a._hq30Total}` : "";
+            const afterTip = a._joinedAfterCount ? ` · ${t("joined_after_short", { n: a._joinedAfterCount })}` : "";
             return `<button type="button" class="part-row" data-open-a="${esc(a.server)}:${esc(a.alliance_id)}">
               <div class="ellipsis">
                 ${a._rank ? `<span class="rk ${rankClass(a._rank)}">#${a._rank}</span>` : `<span class="pill pill-xs">${esc(t("unranked_badge"))}</span>`}
@@ -1623,7 +1669,7 @@
               </div>
               <div class="part-bar-wrap">
                 <div class="part-bar-head">
-                  <span class="num"><b>${fmtPct(pct)}</b> <span class="dim">(${a._rankedCount}/${a._rosterCount})</span></span>
+                  <span class="num" title="${esc(`${a._rankedCount} / ${a._eligibleCount}${afterTip}`)}"><b>${fmtPct(pct)}</b> <span class="dim">(${a._rankedCount}/${a._eligibleCount})</span></span>
                   <span class="dim num">${hqTxt ? `HQ30+ ${hqTxt}` : ""}</span>
                 </div>
                 <div class="part-track"><div class="part-fill ${cls}" style="width:${Math.min(100, Math.round(pct * 100))}%"></div></div>
@@ -1749,8 +1795,11 @@
           const rkBadge = a._unranked
             ? `<span class="pill pill-xs">${esc(t("unranked_badge"))}</span>`
             : `<span class="rk ${rankClass(dispRk)}">#${dispRk}</span>${sf !== "all" && a._rank ? `<span class="overall ov-tip" title="${esc(t("overall_tip"))}">(#${a._rank})</span>` : ""}${rDeltaHtml(a)}`;
+          const partTip = a._joinedAfterCount
+            ? t("eligible_ratio_sub", { ranked: a._rankedCount, elig: a._eligibleCount, after: a._joinedAfterCount })
+            : t("top300_tip", { m: a._eligibleCount });
           const partCell = a._participationRate != null
-            ? `${partPillHtml(a._participationRate, t("top300_tip", { m: a._rosterCount }))}<span class="sub num">${a._rankedCount}/${a._rosterCount}</span>`
+            ? `${partPillHtml(a._participationRate, partTip)}<span class="sub num" title="${esc(partTip)}">${a._rankedCount}/${a._eligibleCount}${a._joinedAfterCount ? ` · +${a._joinedAfterCount}` : ""}</span>`
             : (a._rankedCount > 0 ? `<span class="num" title="${esc(t("no_roster_srv", { n: a.server }))}">${a._rankedCount} <span class="dim">${esc(t("top300_suffix"))}</span></span>` : `<span class="dim" title="${esc(t("no_roster_srv", { n: a.server }))}">—</span>`);
           const hqCell = a._hq30Total != null
             ? (a._hq30Total > 0 ? `${hq30BadgeHtml(30, `${a._hq30Ranked}/${a._hq30Total}`)}<span class="sub num">${fmtPct(a._hq30Rate, 0)}</span>` : `<span class="hq30-zero">—</span>`)
@@ -2290,11 +2339,32 @@
       </tr>`;
     }).join("");
 
+    const joinedAfterRows = (a._joinedAfterMembers || []).map(m => {
+      const mHq = Number(m.castle_level || m.level || 0);
+      const href = `../roster/?server=${encodeURIComponent(a.server)}&player=${encodeURIComponent(`${a.server}:${m.player_id}`)}`;
+      const otherMv = L.mvAnyByPid.get(String(m.player_id));
+      const playedTag = otherMv && otherMv.tag && otherMv.tag.toUpperCase() !== String(a.tag || "").toUpperCase()
+        ? ` <span class="pill pill-xs">${esc(t("played_with_tag", { tag: otherMv.tag }))}</span>`
+        : "";
+      return `<tr class="clickable" onclick="location.href='${esc(href)}'">
+        <td><span class="name-with-media">${avatarHtml({ ...m, name: m.name, _rosterMember: m }, 22)}<span><b>${esc(m.name)}</b> ${roleBadgeHtml(m.rank_label)}${playedTag}</span></span></td>
+        <td class="r">${hq30BadgeHtml(mHq)}</td>
+        <td class="r num dim">${esc(fmtDateTime(m.join_time_ms) || "—")}</td>
+        <td class="r num ${powerClass(m.battle_power, "player")}">${esc(fmtShort(m.battle_power))}</td>
+      </tr>`;
+    }).join("");
+
+    const partSub = a._rosterCount
+      ? (a._joinedAfterCount
+          ? t("eligible_ratio_sub", { ranked: a._rankedCount, elig: a._eligibleCount, after: a._joinedAfterCount })
+          : `${a._rankedCount} / ${a._eligibleCount}`)
+      : t("top300_suffix");
+
     document.getElementById("drawerBody").innerHTML = `
       <div class="grid tiles">
         <div class="card"><div class="tile-label">${esc(t("active_score", { mode: modeLabel }))}</div><div class="tile-value num">${a._score ? esc(fmtShort(a._score)) : "—"}</div><div class="tile-sub">${a._rank ? `#${a._rank} · ` : ""}${a._score ? fmt(a._score) : esc(t("unranked_badge"))}</div></div>
-        <div class="card"><div class="tile-label">${esc(t("top300_participation"))}</div><div class="tile-value num">${a._participationRate != null ? fmtPct(a._participationRate) : `${a._rankedCount}`}</div><div class="tile-sub">${a._rosterCount ? `${a._rankedCount} / ${a._rosterCount}` : esc(t("top300_suffix"))}</div></div>
-        <div class="card"><div class="tile-label">${esc(t("hq30_active"))}</div><div class="tile-value num">${a._hq30Total != null ? `${a._hq30Ranked} / ${a._hq30Total}` : (a._avgPerRanked != null ? esc(fmtShort(a._avgPerRanked)) : "—")}</div><div class="tile-sub">${a._hq30Rate != null ? fmtPct(a._hq30Rate, 0) : esc(t("avg_per_ranked"))}</div></div>
+        <div class="card"><div class="tile-label">${esc(t("top300_participation"))}</div><div class="tile-value num">${a._participationRate != null ? fmtPct(a._participationRate) : `${a._rankedCount}`}</div><div class="tile-sub">${esc(partSub)}</div></div>
+        <div class="card"><div class="tile-label">${esc(t("hq30_active"))}</div><div class="tile-value num">${a._hq30Total != null ? `${a._hq30Ranked} / ${a._hq30Total}` : (a._avgPerRanked != null ? esc(fmtShort(a._avgPerRanked)) : "—")}</div><div class="tile-sub">${a._hq30Total != null ? (a._hq30Total > 0 ? fmtPct(a._hq30Rate, 0) : "0%") : esc(t("avg_per_ranked"))}</div></div>
         <div class="card"><div class="tile-label">${esc(t("coins_per_member"))}</div><div class="tile-value num">${a._coinsPerMember != null ? esc(fmtShort(a._coinsPerMember)) : esc(fmtPct(a._trackedShare, 0))}</div><div class="tile-sub">${a._score ? esc(t("tracked_score_sub", { p: fmtPct(a._trackedShare, 0), rem: fmtShort(remCoins) })) : ""}</div></div>
       </div>
 
@@ -2329,6 +2399,17 @@
           <div class="table-wrap" style="max-height:300px;"><table>
             <thead><tr><th>${esc(t("col_commander"))}</th><th class="r">${esc(t("col_hq"))}</th><th class="r">${esc(t("col_power"))}</th></tr></thead>
             <tbody>${unrankedRows}</tbody>
+          </table></div>
+        </details>
+      </div>` : ""}
+
+      ${a._joinedAfterCount ? `<div class="card">
+        <details class="unranked-box">
+          <summary>${esc(t("joined_after_title", { n: a._joinedAfterCount }))}</summary>
+          <p class="note" style="margin:4px 0 10px;">${esc(t("joined_after_note", { time: fmtDateTime(L.eventCutoffMs) || state.eventData.date }))}</p>
+          <div class="table-wrap" style="max-height:300px;"><table>
+            <thead><tr><th>${esc(t("col_commander"))}</th><th class="r">${esc(t("col_hq"))}</th><th class="r">${esc(t("col_joined"))}</th><th class="r">${esc(t("col_power"))}</th></tr></thead>
+            <tbody>${joinedAfterRows}</tbody>
           </table></div>
         </details>
       </div>` : ""}
