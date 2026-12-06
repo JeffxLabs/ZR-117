@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="./i18n.js?v=2"></script>
+  <script src="./i18n.js?v=3"></script>
   <style>
     @font-face {
       font-family: 'Noto Sans Thai'; font-style: normal; font-weight: 400 700; font-display: swap;
@@ -932,7 +932,7 @@
     compMode: "pct",       // "pct" | "abs" | "pop"
     compSort: "total_power",
     compHighlightTier: "",
-    curveMode: "cum",      // "cum" | "nth"
+    curveMode: "rel",      // "rel" | "log" | "nth"
     matrixSort: "total_power",
     matrixDir: "desc",
     profile: null,        // { type: "p" | "a", srv, id }
@@ -2587,34 +2587,48 @@
     });
   }
 
-  function drawAllServersCurveSvg(container, servers) {
+  function drawAllServersCurveSvg(container, servers, benchmarkServers = servers) {
     if (!container) return;
     if (!servers.length) {
       container.innerHTML = `<div class="dim" style="padding:28px 0;text-align:center;">${esc(t("need_server_selected"))}</div>`;
       return;
     }
-    const mode = state.curveMode; // "cum" | "nth"
+    const mode = state.curveMode; // "rel" | "log" | "nth"
+    const bench = (benchmarkServers && benchmarkServers.length) ? benchmarkServers : servers;
     const stdRanks = [10, 25, 50, 100, 200, 300, 500, 800, 1000];
-    const maxPop = Math.max(...servers.map(s => Number(s.total_members || 0)));
-    const xBuckets = stdRanks.filter(r => r < maxPop);
-    xBuckets.push("all");
+    const maxPop = Math.max(...bench.map(s => Number(s.total_members || 0)));
+    const xBuckets = mode === "nth" ? stdRanks.filter(r => r <= maxPop) : [...stdRanks.filter(r => r < maxPop), "all"];
 
-    const pointsFor = s => {
+    const ptForBucket = (s, bk) => {
       const curve = s.rank_curve || [];
-      if (!curve.length) return [];
-      const byRank = new Map(curve.map(pt => [Number(pt.rank), pt]));
-      const lastPt = curve[curve.length - 1];
-      return xBuckets.map((bk, idx) => {
-        const pt = bk === "all" ? lastPt : byRank.get(bk);
-        if (!pt) return null;
-        return {
-          idx,
-          rank: Number(pt.rank),
-          label: bk === "all" ? `${t("filter_all")} (${fmt(pt.rank)})` : `#${bk}`,
-          val: Number(mode === "nth" ? pt.nth_power : pt.cum_power),
-        };
-      }).filter(Boolean);
+      if (!curve.length) return null;
+      if (bk === "all") return curve[curve.length - 1];
+      return curve.find(pt => Number(pt.rank) === bk) || null;
     };
+
+    const avgCumByIdx = xBuckets.map(bk => {
+      const vals = bench.map(s => ptForBucket(s, bk)).filter(Boolean).map(pt => Number(pt.cum_power || 0));
+      return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 1;
+    });
+
+    const pointsFor = s => xBuckets.map((bk, idx) => {
+      const pt = ptForBucket(s, bk);
+      if (!pt) return null;
+      const rawCum = Number(pt.cum_power || 0);
+      const rawNth = Number(pt.nth_power || 0);
+      const avg = avgCumByIdx[idx] || 1;
+      const relPct = ((rawCum / avg) - 1) * 100;
+      const val = mode === "rel" ? relPct : mode === "nth" ? rawNth : rawCum;
+      return {
+        idx,
+        rank: Number(pt.rank),
+        label: bk === "all" ? `${t("filter_all")} (${fmt(pt.rank)})` : `#${bk}`,
+        rawCum,
+        rawNth,
+        relPct,
+        val,
+      };
+    }).filter(Boolean);
 
     const series = servers.map(s => ({ s, pts: pointsFor(s) })).filter(x => x.pts.length);
     const allVals = series.flatMap(x => x.pts.map(p => p.val));
@@ -2624,19 +2638,45 @@
     }
 
     const cw = Math.max(300, container.clientWidth || 560);
-    const W = cw, H = cw < 460 ? 250 : 280;
-    const padL = 56, padR = 44, padT = 18, padB = 30;
-    let minV = Math.min(...allVals), maxV = Math.max(...allVals);
-    if (minV === maxV) { minV = Math.max(0, minV * 0.85); maxV = maxV * 1.15 || 1; }
-    else { minV = mode === "cum" ? 0 : Math.max(0, minV * 0.9); maxV = maxV * 1.05; }
+    const W = cw, H = cw < 460 ? 256 : 290;
+    const padL = 56, padR = 46, padT = 18, padB = 30;
     const xForIdx = i => padL + (i / Math.max(1, xBuckets.length - 1)) * (W - padL - padR);
-    const yFor = v => padT + (1 - (v - minV) / Math.max(1e-9, maxV - minV)) * (H - padT - padB);
 
-    const yTicks = [minV, (minV + maxV) / 2, maxV];
+    let yFor, yTicks, fmtYTick;
+    if (mode === "rel") {
+      const loRaw = Math.min(-8, ...allVals);
+      const hiRaw = Math.max(8, ...allVals);
+      const minV = Math.floor(loRaw / 5) * 5;
+      const maxV = Math.ceil(hiRaw / 5) * 5;
+      yFor = v => padT + (1 - (v - minV) / Math.max(1e-9, maxV - minV)) * (H - padT - padB);
+      const cand = [maxV, Math.round(maxV / 2), 0, Math.round(minV / 2), minV];
+      yTicks = cand.filter((v, i) => cand.indexOf(v) === i);
+      fmtYTick = v => `${v > 0 ? "+" : ""}${Math.round(v)}%`;
+    } else if (mode === "log") {
+      const logMin = Math.log10(Math.max(1e6, Math.min(...allVals))) - 0.06;
+      const logMax = Math.log10(Math.max(1e6, Math.max(...allVals))) + 0.06;
+      yFor = v => padT + (1 - (Math.log10(Math.max(1e6, v)) - logMin) / Math.max(1e-9, logMax - logMin)) * (H - padT - padB);
+      const bases = [1e8, 2e8, 5e8, 1e9, 2e9, 5e9, 10e9, 20e9, 50e9, 100e9, 200e9];
+      const lo = Math.pow(10, logMin), hi = Math.pow(10, logMax);
+      yTicks = bases.filter(t => t >= lo && t <= hi);
+      if (yTicks.length < 3) yTicks = [lo, Math.sqrt(lo * hi), hi];
+      fmtYTick = v => fmtShort(v);
+    } else {
+      const minV = 0;
+      const maxV = Math.ceil((Math.max(...allVals) * 1.06) / 20e6) * 20e6 || Math.max(...allVals) * 1.1 || 1;
+      yFor = v => padT + (1 - (v - minV) / Math.max(1e-9, maxV - minV)) * (H - padT - padB);
+      yTicks = [minV, maxV / 3, (2 * maxV) / 3, maxV];
+      fmtYTick = v => fmtShort(Math.round(v));
+    }
+
     let gridSvg = yTicks.map(v => {
       const y = yFor(v).toFixed(1);
-      return `<line class="grid-line" x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}"/><text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end">${esc(fmtShort(Math.round(v)))}</text>`;
+      const isZeroRel = mode === "rel" && Math.abs(v) < 0.01;
+      return `<line class="${isZeroRel ? "avg-line" : "grid-line"}" x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}"/><text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end">${esc(fmtYTick(v))}</text>`;
     }).join("");
+    if (mode === "rel") {
+      gridSvg += `<text class="iso-lbl" x="${padL + 4}" y="${(yFor(0) - 4).toFixed(1)}">${esc(t("avg_line_lbl"))}</text>`;
+    }
 
     const stepMod = cw < 420 ? 2 : 1;
     gridSvg += xBuckets.map((bk, idx) => {
@@ -2647,20 +2687,27 @@
 
     const pathsSvg = series.map(({ s, pts }) => {
       const d = pts.map((p, k) => `${k === 0 ? "M" : "L"}${xForIdx(p.idx).toFixed(1)},${yFor(p.val).toFixed(1)}`).join(" ");
-      const dots = pts.map(p => `<circle cx="${xForIdx(p.idx).toFixed(1)}" cy="${yFor(p.val).toFixed(1)}" r="2.7" fill="${s._color}"/>`).join("");
+      const dots = pts.map(p => `<circle cx="${xForIdx(p.idx).toFixed(1)}" cy="${yFor(p.val).toFixed(1)}" r="2.8" fill="${s._color}"/>`).join("");
       return `<path d="${d}" fill="none" stroke="${s._color}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>${dots}`;
     }).join("");
 
-    // Right-edge server labels with vertical overlap prevention
+    // Right-edge server labels with bidirectional vertical overlap prevention inside plot bounds
+    const minLblY = padT + 10, maxLblY = H - padB - 2;
     const endLabels = series.map(({ s, pts }) => {
       const last = pts[pts.length - 1];
-      return { s, x: xForIdx(last.idx) + 6, y: yFor(last.val) + 4 };
+      return { s, x: xForIdx(last.idx) + 6, y: Math.max(minLblY, Math.min(maxLblY, yFor(last.val) + 4)) };
     }).sort((a, b) => a.y - b.y);
     for (let i = 1; i < endLabels.length; i++) {
       if (endLabels[i].y - endLabels[i - 1].y < 13) endLabels[i].y = endLabels[i - 1].y + 13;
     }
+    if (endLabels.length && endLabels[endLabels.length - 1].y > maxLblY) {
+      endLabels[endLabels.length - 1].y = maxLblY;
+      for (let i = endLabels.length - 2; i >= 0; i--) {
+        if (endLabels[i + 1].y - endLabels[i].y < 13) endLabels[i].y = Math.max(minLblY, endLabels[i + 1].y - 13);
+      }
+    }
     const endSvg = endLabels.map(el =>
-      `<text x="${el.x.toFixed(1)}" y="${Math.min(H - padB, el.y).toFixed(1)}" style="font-size:11px;font-weight:700;fill:${el.s._color};cursor:pointer;" data-srv-open="${esc(el.s._sid)}">S${esc(el.s._sid)}</text>`
+      `<text x="${el.x.toFixed(1)}" y="${el.y.toFixed(1)}" style="font-size:11px;font-weight:700;fill:${el.s._color};cursor:pointer;" data-srv-open="${esc(el.s._sid)}">S${esc(el.s._sid)}</text>`
     ).join("");
 
     // Vertical interactive hover columns for each rank checkpoint
@@ -2672,9 +2719,13 @@
       }).filter(Boolean).sort((a, b) => b.pt.val - a.pt.val);
       if (!rows.length) return "";
       const head = bk === "all" ? t("filter_all") : t("curve_rank_lbl", { n: bk });
-      const tip = `<b>${esc(head)}</b><br>` + rows.map(r =>
-        `<span style="color:${r.s._color};font-weight:700;">S${esc(r.s._sid)}</span>: <b class="num">${esc(fmtShort(r.pt.val))}</b>`
-      ).join("<br>");
+      const tip = `<b>${esc(head)}</b><br>` + rows.map(r => {
+        if (mode === "nth") {
+          return `<span style="color:${r.s._color};font-weight:700;">S${esc(r.s._sid)}</span>: <b class="num">${esc(fmtShort(r.pt.rawNth))}</b>`;
+        }
+        const pct = `${r.pt.relPct > 0 ? "+" : ""}${r.pt.relPct.toFixed(1)}%`;
+        return `<span style="color:${r.s._color};font-weight:700;">S${esc(r.s._sid)}</span>: <b class="num">${esc(pct)}</b> <span class="dim num">(${esc(fmtShort(r.pt.rawCum))})</span>`;
+      }).join("<br>");
       const hx = Math.max(padL, xForIdx(idx) - colW / 2);
       const hw = Math.min(colW, W - padR - hx);
       return `<rect class="hit" x="${hx.toFixed(1)}" y="${padT}" width="${Math.max(16, hw).toFixed(1)}" height="${H - padT - padB}" data-tip="${esc(tip)}"/>`;
@@ -2710,8 +2761,10 @@
     document.getElementById("pageTitle").textContent = t("all_servers_title");
     const totAlliances = allServers.reduce((a, s) => a + Number(s.total_alliances || 0), 0);
     const totPlayers = allServers.reduce((a, s) => a + Number(s.total_members || 0), 0);
+    const topPerSrv = Math.max(0, ...allServers.map(s => Number(s.total_alliances || 0)));
     document.getElementById("serverMeta").innerHTML = `
       <span class="pill pill-home">${esc(t("servers_n", { n: fmt(allServers.length) }))}</span>
+      ${topPerSrv ? `<span class="pill">${esc(t("scope_top_alliances", { n: fmt(topPerSrv) }))}</span>` : ""}
       <span class="pill">${esc(t("alliances_n", { n: fmt(totAlliances) }))} · ${esc(t("players_n", { n: fmt(totPlayers) }))}</span>
       ${state.catalog?.updated_at_et ? `<span class="pill">${esc(t("captured_at", { time: state.catalog.updated_at_et }))}</span>` : ""}
     `;
@@ -2863,7 +2916,8 @@
           <div class="toolbar" style="margin-bottom:10px;">
             <h2 style="margin:0">${esc(t("curve_title"))}</h2>
             <div class="segmented" id="curveModeSeg" style="margin-left:auto;">
-              <button type="button" data-curvemode="cum" aria-pressed="${state.curveMode === "cum"}">${esc(t("curve_mode_cum"))}</button>
+              <button type="button" data-curvemode="rel" aria-pressed="${state.curveMode === "rel"}">${esc(t("curve_mode_rel"))}</button>
+              <button type="button" data-curvemode="log" aria-pressed="${state.curveMode === "log"}">${esc(t("curve_mode_log"))}</button>
               <button type="button" data-curvemode="nth" aria-pressed="${state.curveMode === "nth"}">${esc(t("curve_mode_nth"))}</button>
             </div>
           </div>
@@ -2889,7 +2943,7 @@
       <div class="card section" style="padding:0;">
         <div style="padding:14px 16px 8px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;">
           <h2 style="margin:0;">${esc(t("matrix_title"))}</h2>
-          <span class="dim" style="font-size:12px;">${esc(t("matrix_hint"))}</span>
+          <span class="dim" style="font-size:12px;">${topPerSrv ? `${esc(t("scope_top_alliances_note", { n: fmt(topPerSrv) }))} · ` : ""}${esc(t("matrix_hint"))}</span>
         </div>
         <div class="table-wrap" style="border:0;"><table>
           <thead><tr>
@@ -2929,7 +2983,7 @@
     el.innerHTML = kpisHtml + chipBarHtml + explorerHtml + vizGridHtml + matrixHtml;
 
     const drawScatter = () => drawAllServersScatterSvg(document.getElementById("chAllScatter"), visibleServers);
-    const drawCurve = () => drawAllServersCurveSvg(document.getElementById("chDepthCurve"), visibleServers);
+    const drawCurve = () => drawAllServersCurveSvg(document.getElementById("chDepthCurve"), visibleServers, allServers);
     chartRedraws.clear();
     chartRedraws.add(drawScatter);
     chartRedraws.add(drawCurve);
