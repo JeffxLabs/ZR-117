@@ -49,6 +49,12 @@
       --bronze: #d9935b;
       --up: #3fb950;
       --down: #f0605a;
+      --pwr-6: #ff6b6b;
+      --pwr-5: #f5b942;
+      --pwr-4: #c3b1f6;
+      --pwr-3: #5fd0e8;
+      --pwr-2: #52c97a;
+      --pwr-1: #9e9e9e;
       --radius: 10px;
       --header-h: 56px;
       --header-bg: rgba(0, 0, 0, .92);
@@ -79,6 +85,12 @@
       --bronze: #a8602a;
       --up: #1a7f37;
       --down: #c4202a;
+      --pwr-6: #c92a2a;
+      --pwr-5: #9a6400;
+      --pwr-4: #6a45c7;
+      --pwr-3: #0b6f87;
+      --pwr-2: #1a7f37;
+      --pwr-1: #64635e;
       --header-bg: rgba(244, 244, 242, .94);
       --tooltip-bg: #ffffff;
       --scrim: rgba(20, 20, 20, .45);
@@ -393,6 +405,40 @@
     .role-pill.r5 { color: var(--gold); border-color: rgba(245, 185, 66, .45); background: rgba(245, 185, 66, .10); }
     .role-pill.r4 { color: var(--cross-ink); border-color: rgba(155, 123, 234, .42); background: rgba(155, 123, 234, .10); }
     .role-pill.r3 { color: var(--home-ink); border-color: rgba(26, 163, 194, .38); background: rgba(26, 163, 194, .10); }
+    .pwr-t6 { color: var(--pwr-6); }
+    .pwr-t5 { color: var(--pwr-5); }
+    .pwr-t4 { color: var(--pwr-4); }
+    .pwr-t3 { color: var(--pwr-3); }
+    .pwr-t2 { color: var(--pwr-2); }
+    .pwr-t1 { color: var(--pwr-1); }
+    .rk-right { display: inline-flex; align-items: center; justify-content: flex-end; gap: 7px; white-space: nowrap; }
+    .hq30-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; line-height: 1.25;
+      font-variant-numeric: tabular-nums; white-space: nowrap; vertical-align: middle;
+      border: 1px solid var(--line-2); background: var(--surface-2); color: var(--text);
+    }
+    .hq30-pill svg { width: 11px; height: 11px; flex: none; opacity: .92; }
+    .hq30-pill .hq30-tag { font-size: 10px; font-weight: 600; opacity: .78; letter-spacing: .01em; }
+    .hq30-pill.compact { padding: 1px 6px; font-size: 11px; gap: 3px; }
+    .hq30-pill.compact svg { width: 10px; height: 10px; }
+    .hq30-pill.high {
+      color: var(--gold);
+      border-color: color-mix(in srgb, var(--gold) 45%, transparent);
+      background: color-mix(in srgb, var(--gold) 14%, transparent);
+    }
+    .hq30-pill.mid {
+      color: var(--home-ink);
+      border-color: color-mix(in srgb, var(--home) 42%, transparent);
+      background: color-mix(in srgb, var(--home) 12%, transparent);
+    }
+    .hq30-pill.low {
+      color: var(--text-2);
+      border-color: var(--line-2);
+      background: var(--surface-2);
+    }
+    .hq30-zero { color: var(--text-3); opacity: .42; font-weight: 500; }
 
     /* Toolbars & segmented controls matching Capitol Frenzy */
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
@@ -441,7 +487,12 @@
     @media (max-width: 720px) {
       .hide-sm { display: none !important; }
       .show-sm { display: inline; }
+      .sub.show-sm { display: block; }
+      .sub.sub-row.show-sm { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
       th, td { padding: 8px 9px; }
+    }
+    @media (max-width: 420px) {
+      .rk-right .hq30-tag { display: none; }
     }
 
     /* Compare metric strip */
@@ -849,6 +900,38 @@
 
   const rankClass = rk => rk === 1 ? "m1" : rk === 2 ? "m2" : rk === 3 ? "m3" : "";
 
+  function powerTier(val, kind = "player") {
+    const n = Number(val || 0);
+    if (kind === "alliance") {
+      if (n >= 6e9) return 6;
+      if (n >= 4.5e9) return 5;
+      if (n >= 3e9) return 4;
+      if (n >= 2e9) return 3;
+      if (n >= 1e9) return 2;
+      return 1;
+    }
+    if (n >= 120e6) return 6;
+    if (n >= 90e6) return 5;
+    if (n >= 65e6) return 4;
+    if (n >= 45e6) return 3;
+    if (n >= 25e6) return 2;
+    return 1;
+  }
+
+  const powerClass = (val, kind = "player") => `pwr-t${powerTier(val, kind)}`;
+  const powerColor = (val, kind = "player") => `var(--pwr-${powerTier(val, kind)})`;
+
+  function hq30BadgeHtml(count, memberCount = 0, opts = {}) {
+    const n = Number(count || 0);
+    const { compact = false, suffix = false } = opts;
+    if (n <= 0) return compact ? "" : '<span class="hq30-zero">—</span>';
+    const tier = n >= 10 ? "high" : n >= 4 ? "mid" : "low";
+    const pct = memberCount > 0 ? Math.round((n / memberCount) * 100) : 0;
+    const tip = `${fmt(n)} ${t("metric_hq30")}${pct ? ` (${pct}%)` : ""}`;
+    const svg = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5h11M4 13.5V7l4-3.5L12 7v6.5"/><path d="M6.5 13.5v-3h3v3"/></svg>`;
+    return `<span class="hq30-pill ${tier}${compact ? " compact" : ""}" title="${esc(tip)}">${svg}<span>${fmt(n)}</span>${suffix ? `<span class="hq30-tag">30+</span>` : ""}</span>`;
+  }
+
   function deltaHtml(a, b, unit = "") {
     const diff = Number(a || 0) - Number(b || 0);
     if (!b && !a) return `<span class="delta flat">—</span>`;
@@ -1148,7 +1231,7 @@
       ${topA ? `<button class="card" type="button" data-open-p="${esc(snapA.server_id)}:${esc(topA.player_id)}">
         <div class="tile-label">${esc(t("kpi_top"))}</div>
         <div class="tile-value name"><span class="name-with-media">${avatarHtml(topA, 32)}<span class="name-text">${esc(topA.name)}</span></span></div>
-        <div class="tile-sub">[${esc(topA._tag)}] · <span class="num">${esc(fmtShort(topA.battle_power))}</span></div>
+        <div class="tile-sub">[${esc(topA._tag)}] · <span class="num ${powerClass(topA.battle_power, "player")}">${esc(fmtShort(topA.battle_power))}</span></div>
       </button>` : ""}
     </div>`;
 
@@ -1192,7 +1275,7 @@
         <div class="section cmp-grid">
           ${cmpBoxHtml(t("kpi_power"), snapA.total_power, snapB.total_power)}
           ${cmpBoxHtml(t("kpi_kills"), snapA.total_kills, snapB.total_kills)}
-          ${cmpBoxHtml("HQ 30+", snapA.hq30_count, snapB.hq30_count, "int")}
+          ${cmpBoxHtml(t("metric_hq30"), snapA.hq30_count, snapB.hq30_count, "int")}
           ${cmpBoxHtml(t("kpi_members"), snapA.total_members, snapB.total_members, "int")}
         </div>`;
 
@@ -1202,7 +1285,7 @@
           <button type="button" data-open-a="${esc(snap.server_id)}:${esc(a.union_id)}">
             <span class="rk ${rankClass(i + 1)}">#${a.power_rank || i + 1}</span>
             <span class="ellipsis">${bannerHtml(a.badge_id, 20)}<b>[${esc(a.tag)}]</b> <span class="muted" style="overflow:hidden;text-overflow:ellipsis;">${esc(a.name)}</span> <span class="dim">· ${a.member_count}</span></span>
-            <span class="num">${esc(fmtShort(a.battle_power))}</span>
+            <span class="rk-right">${hq30BadgeHtml(a.hq30_count, a.member_count, { compact: true, suffix: true })}<b class="num ${powerClass(a.battle_power, "alliance")}">${esc(fmtShort(a.battle_power))}</b></span>
             <span class="bar"><span style="width:${(a.battle_power / maxP * 100).toFixed(1)}%;background:var(--${cls})"></span></span>
           </button>
         </li>`).join("")}</ol>
@@ -1243,8 +1326,8 @@
             <button type="button" data-open-a="${esc(snapA.server_id)}:${esc(a.union_id)}">
               <span class="rk ${rankClass(a.power_rank || i + 1)}">#${a.power_rank || i + 1}</span>
               <span class="ellipsis">${bannerHtml(a.badge_id, 20)}<b>[${esc(a.tag)}]</b> <span class="muted" style="overflow:hidden;text-overflow:ellipsis;">${esc(a.name)}</span> <span class="dim">· ${a.member_count}</span></span>
-              <span class="num">${esc(fmtShort(a.battle_power))}</span>
-              <span class="bar"><span style="width:${(a.battle_power / maxAlPower * 100).toFixed(1)}%;background:var(--home)"></span></span>
+              <span class="rk-right">${hq30BadgeHtml(a.hq30_count, a.member_count, { compact: true, suffix: true })}<b class="num ${powerClass(a.battle_power, "alliance")}">${esc(fmtShort(a.battle_power))}</b></span>
+              <span class="bar"><span style="width:${(a.battle_power / maxAlPower * 100).toFixed(1)}%;background:${powerColor(a.battle_power, "alliance")}"></span></span>
             </button>
           </li>`).join("")}</ol>
           <button type="button" class="link-btn" data-goto="alliances">${esc(t("view_all"))} →</button>
@@ -1255,8 +1338,8 @@
             <button type="button" data-open-p="${esc(snapA.server_id)}:${esc(p.player_id)}">
               <span class="rk ${rankClass(i + 1)}">#${i + 1}</span>
               <span class="ellipsis">${avatarHtml(p, 24)}<b>${esc(p.name)}</b> <span class="dim">[${esc(p._tag)}]</span></span>
-              <span class="num">${esc(fmtShort(p.battle_power))}</span>
-              <span class="bar"><span style="width:${(p.battle_power / maxCmdPower * 100).toFixed(1)}%;background:var(--gold)"></span></span>
+              <b class="num ${powerClass(p.battle_power, "player")}">${esc(fmtShort(p.battle_power))}</b>
+              <span class="bar"><span style="width:${(p.battle_power / maxCmdPower * 100).toFixed(1)}%;background:${powerColor(p.battle_power, "player")}"></span></span>
             </button>
           </li>`).join("")}</ol>
           <button type="button" class="link-btn" data-goto="players">${esc(t("view_all"))} →</button>
@@ -1288,7 +1371,7 @@
           ${cmpBoxHtml("Top-5 Power", top5A, top5B)}
           ${cmpBoxHtml(t("col_avg"), avgA, avgB)}
           ${cmpBoxHtml(t("kpi_kills"), aA.total_kills, aB.total_kills)}
-          ${cmpBoxHtml("HQ 30+", aA.hq30_count, aB.hq30_count, "int")}
+          ${cmpBoxHtml(t("metric_hq30"), aA.hq30_count, aB.hq30_count, "int")}
           ${cmpBoxHtml(t("col_members"), aA.member_count, aB.member_count, "int")}
         </div>
         <div class="grid two">
@@ -1314,7 +1397,7 @@
         <select class="select" id="allySortSel">
           <option value="power" ${state.allySort === "power" ? "selected" : ""}>${esc(t("sort_power"))}</option>
           <option value="kills" ${state.allySort === "kills" ? "selected" : ""}>${esc(t("sort_kills"))}</option>
-          <option value="hq30" ${state.allySort === "hq30" ? "selected" : ""}>HQ 30+</option>
+          <option value="hq30" ${state.allySort === "hq30" ? "selected" : ""}>${esc(t("metric_hq30"))}</option>
           <option value="members" ${state.allySort === "members" ? "selected" : ""}>${esc(t("col_members"))}</option>
         </select>
         <span class="count">${esc(t("alliances_n", { n: list.length }))}</span>
@@ -1325,19 +1408,19 @@
           <th>${esc(t("col_alliance"))}</th>
           <th class="hide-sm">${esc(t("col_leader"))}</th>
           <th class="r sortable ${state.allySort === "members" ? "active-sort" : ""}" data-asort="members">${esc(t("col_members"))}</th>
-          <th class="r hide-sm sortable ${state.allySort === "hq30" ? "active-sort" : ""}" data-asort="hq30">HQ 30+</th>
+          <th class="r hide-sm sortable ${state.allySort === "hq30" ? "active-sort" : ""}" data-asort="hq30">${esc(t("metric_hq30"))}</th>
           <th class="r sortable ${state.allySort === "power" ? "active-sort" : ""}" data-asort="power">${esc(t("col_power"))}</th>
           <th class="r hide-sm sortable ${state.allySort === "kills" ? "active-sort" : ""}" data-asort="kills">${esc(t("col_kills"))}</th>
         </tr></thead>
         <tbody>${list.map(a => `<tr class="clickable" data-open-a="${esc(snapA.server_id)}:${esc(a.union_id)}">
           <td><span class="rk ${rankClass(a.power_rank)}">#${a.power_rank || "—"}</span></td>
           <td>
-            <div class="name-with-media">${bannerHtml(a.badge_id, 24)}<div class="name-text"><button type="button" class="row-link" data-open-a="${esc(snapA.server_id)}:${esc(a.union_id)}"><b>[${esc(a.tag)}]</b> ${esc(a.name)}</button><span class="sub show-sm">${esc(a.leader_name || "")} · HQ 30+: ${a.hq30_count || 0}</span></div></div>
+            <div class="name-with-media">${bannerHtml(a.badge_id, 24)}<div class="name-text"><button type="button" class="row-link" data-open-a="${esc(snapA.server_id)}:${esc(a.union_id)}"><b>[${esc(a.tag)}]</b> ${esc(a.name)}</button><span class="sub sub-row show-sm">${a.leader_name ? `<span>${esc(a.leader_name)}</span>` : ""}${hq30BadgeHtml(a.hq30_count, a.member_count, { compact: true, suffix: true })}</span></div></div>
           </td>
           <td class="hide-sm muted">${esc(a.leader_name || "—")}</td>
-          <td class="r num">${a.member_count}/${a.max_member_count || 100}</td>
-          <td class="r num hide-sm">${a.hq30_count || 0}</td>
-          <td class="r num" title="${fmt(a.battle_power)}"><b>${esc(fmtShort(a.battle_power))}</b><span class="inline-bar"><span style="width:${((a.battle_power || 0) / maxP * 100).toFixed(1)}%;background:var(--home)"></span></span><span class="sub show-sm">${esc(fmtShort(a.total_kills))} ${esc(t("col_kills"))}</span></td>
+          <td class="r num">${fmt(a.member_count)}</td>
+          <td class="r num hide-sm">${hq30BadgeHtml(a.hq30_count, a.member_count)}</td>
+          <td class="r num" title="${fmt(a.battle_power)}"><b class="${powerClass(a.battle_power, "alliance")}">${esc(fmtShort(a.battle_power))}</b><span class="inline-bar"><span style="width:${((a.battle_power || 0) / maxP * 100).toFixed(1)}%;background:${powerColor(a.battle_power, "alliance")}"></span></span><span class="sub show-sm">${esc(fmtShort(a.total_kills))} ${esc(t("col_kills"))}</span></td>
           <td class="r num hide-sm muted" title="${fmt(a.total_kills)}">${esc(fmtShort(a.total_kills))}</td>
         </tr>`).join("") || `<tr><td colspan="7" class="dim" style="padding:28px;text-align:center;">${esc(t("no_matches"))}</td></tr>`}</tbody>
       </table></div>`;
@@ -1364,7 +1447,7 @@
           <td><div class="name-with-media">${avatarHtml(m, 24)}<button type="button" class="row-link name-text" data-open-p="${esc(snap.server_id)}:${esc(m.player_id)}">${esc(m.name)}</button></div></td>
           <td>${roleBadgeHtml(m.rank_label)}</td>
           <td class="r num hide-sm">HQ ${hqOf(m)}</td>
-          <td class="r num" title="${fmt(m.battle_power)}"><b>${esc(fmtShort(m.battle_power))}</b></td>
+          <td class="r num" title="${fmt(m.battle_power)}"><b class="${powerClass(m.battle_power, "player")}">${esc(fmtShort(m.battle_power))}</b></td>
         </tr>`).join("")}</tbody>
       </table></div>
     </div>`;
@@ -1450,7 +1533,7 @@
           <td><div class="name-with-media">${avatarHtml(m, 24)}<div class="name-text"><button type="button" class="row-link" data-open-p="${esc(snap.server_id)}:${esc(m.player_id)}">${esc(m.name)}</button><span class="sub">[${esc(m._tag)}]</span></div></div></td>
           <td class="hide-sm">${roleBadgeHtml(m.rank_label)}</td>
           <td class="r num">${hqOf(m)}</td>
-          <td class="r num" title="${fmt(m.battle_power)}"><b>${esc(fmtShort(m.battle_power))}</b></td>
+          <td class="r num" title="${fmt(m.battle_power)}"><b class="${powerClass(m.battle_power, "player")}">${esc(fmtShort(m.battle_power))}</b></td>
         </tr>`).join("") || `<tr><td colspan="5" class="dim" style="padding:20px;text-align:center;">${esc(t("no_matches"))}</td></tr>`}</tbody>
       </table></div>`;
       el.innerHTML = toolbar + `<div class="grid two">${colTable(snapA, listA, "home")}${colTable(snapB, listB, "opp")}</div>`;
@@ -1478,7 +1561,7 @@
         <td class="hide-sm"><button type="button" class="link-btn" style="color:var(--text-2);font-weight:500;" data-open-a="${esc(snapA.server_id)}:${esc(m._uid)}">${bannerHtml(m._badge, 18)} [${esc(m._tag)}] ${esc(m._aname)}</button></td>
         <td class="hide-sm">${roleBadgeHtml(m.rank_label)}</td>
         <td class="r num hide-sm">${hqOf(m)}</td>
-        <td class="r num" title="${fmt(m.battle_power)}"><b>${esc(fmtShort(m.battle_power))}</b><span class="sub show-sm">${esc(fmtShort(m.kill_count))} ${esc(t("col_kills"))}</span></td>
+        <td class="r num" title="${fmt(m.battle_power)}"><b class="${powerClass(m.battle_power, "player")}">${esc(fmtShort(m.battle_power))}</b><span class="sub show-sm">${esc(fmtShort(m.kill_count))} ${esc(t("col_kills"))}</span></td>
         <td class="r num hide-sm muted" title="${fmt(m.kill_count)}">${esc(fmtShort(m.kill_count))}</td>
       </tr>`).join("") || `<tr><td colspan="7" class="dim" style="padding:28px;text-align:center;">${esc(t("no_matches"))}</td></tr>`}</tbody>
     </table>
@@ -1691,12 +1774,12 @@
         </div>
         <div class="chart" id="chMultiAlliance"></div>
         ${activeSeries.length ? `<div class="table-wrap" style="border:0;margin-top:10px;"><table>
-          <thead><tr><th>${esc(t("col_alliance"))}</th><th class="r">${esc(t("col_power"))}</th><th class="r hide-sm">${esc(t("col_kills"))}</th><th class="r hide-sm">HQ 30+</th><th class="r">${esc(t("col_members"))}</th></tr></thead>
+          <thead><tr><th>${esc(t("col_alliance"))}</th><th class="r">${esc(t("col_power"))}</th><th class="r hide-sm">${esc(t("col_kills"))}</th><th class="r hide-sm">${esc(t("metric_hq30"))}</th><th class="r">${esc(t("col_members"))}</th></tr></thead>
           <tbody>${activeSeries.map(s => `<tr class="clickable" data-open-a="${esc(s.entry.srv)}:${esc(s.entry.alliance.union_id)}">
             <td><span class="name-with-media"><i style="width:9px;height:9px;border-radius:50%;background:${s.color};display:inline-block;flex:none;"></i>${bannerHtml(s.entry.alliance.badge_id, 18)}<span><b>${trB ? `S${esc(s.entry.srv)} ` : ""}[${esc(s.entry.alliance.tag)}]</b> ${esc(s.entry.alliance.name)}</span></span></td>
-            <td class="r num">${esc(fmtShort(s.entry.alliance.battle_power))}</td>
+            <td class="r num"><b class="${powerClass(s.entry.alliance.battle_power, "alliance")}">${esc(fmtShort(s.entry.alliance.battle_power))}</b></td>
             <td class="r num hide-sm">${esc(fmtShort(s.entry.alliance.total_kills))}</td>
-            <td class="r num hide-sm">${s.entry.alliance.hq30_count || 0}</td>
+            <td class="r num hide-sm">${hq30BadgeHtml(s.entry.alliance.hq30_count, s.entry.alliance.member_count)}</td>
             <td class="r num">${s.entry.alliance.member_count}</td>
           </tr>`).join("")}</tbody>
         </table></div>` : `<p class="note">${esc(t("select_alliances_hint"))}</p>`}
@@ -1788,7 +1871,7 @@
         <tbody>${gainers.slice(0, 10).map(g => `<tr class="clickable" data-open-p="${esc(sid)}:${esc(g.player_id)}">
           <td><b>${esc(g.name)}</b> <span class="dim">[${esc(g._tag)}]</span></td>
           <td class="r num"><span class="delta ${g.dp >= 0 ? "up" : "down"}">${g.dp >= 0 ? "+" : ""}${esc(fmtShort(g.dp))}</span></td>
-          <td class="r num">${esc(fmtShort(g.battle_power))}</td>
+          <td class="r num"><b class="${powerClass(g.battle_power, "player")}">${esc(fmtShort(g.battle_power))}</b></td>
         </tr>`).join("")}</tbody></table>`;
     };
     if (snapsA.length >= 2) {
@@ -1889,14 +1972,14 @@
       const snaps = await Promise.all(histDates.map(d => loadServerSnap(srv, d).catch(() => null)));
       const rows = snaps.filter(Boolean).map(hs => {
         const hp = flattenPlayers(hs).find(x => String(x.player_id) === String(pid));
-        return `<tr><td>${esc(hs.snapshot_date)}</td>${hp ? `<td class="r num">#${hp._srv_rank}</td><td class="r num">${esc(fmtShort(hp.battle_power))}</td><td class="r num hide-sm">${esc(fmtShort(hp.kill_count))}</td>` : `<td class="r dim" colspan="3">—</td>`}</tr>`;
+        return `<tr><td>${esc(hs.snapshot_date)}</td>${hp ? `<td class="r num">#${hp._srv_rank}</td><td class="r num ${powerClass(hp.battle_power, "player")}">${esc(fmtShort(hp.battle_power))}</td><td class="r num hide-sm">${esc(fmtShort(hp.kill_count))}</td>` : `<td class="r dim" colspan="3">—</td>`}</tr>`;
       }).join("");
       histHtml = `<div class="card" style="padding:0;"><div style="padding:12px 14px 6px;"><h3 style="margin:0;">${esc(t("history_title"))}</h3></div><table><thead><tr><th>${esc(t("col_date"))}</th><th class="r">${esc(t("col_rank"))}</th><th class="r">${esc(t("col_power"))}</th><th class="r hide-sm">${esc(t("col_kills"))}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
     }
 
     document.getElementById("drawerBody").innerHTML = `
       <div class="grid tiles">
-        <div class="card"><div class="tile-label">${esc(t("col_power"))}</div><div class="tile-value num" title="${fmt(p.battle_power)}">${esc(fmtShort(p.battle_power))}</div><div class="tile-sub">#${p._srv_rank} / ${fmt(players.length)} (${esc(t("percentile_top", { p: topPct }))})</div></div>
+        <div class="card"><div class="tile-label">${esc(t("col_power"))}</div><div class="tile-value num ${powerClass(p.battle_power, "player")}" title="${fmt(p.battle_power)}">${esc(fmtShort(p.battle_power))}</div><div class="tile-sub">#${p._srv_rank} / ${fmt(players.length)} (${esc(t("percentile_top", { p: topPct }))})</div></div>
         <div class="card"><div class="tile-label">${esc(t("col_kills"))}</div><div class="tile-value num" title="${fmt(p.kill_count)}">${esc(fmtShort(p.kill_count))}</div><div class="tile-sub">#${p._kill_rank} · ${esc(t("kill_ratio"))}: ${killRatio}K/M</div></div>
         <div class="card"><div class="tile-label">${esc(t("col_hq"))}</div><div class="tile-value num">${hqOf(p)}</div><div class="tile-sub">${joined ? `${esc(t("joined_date"))}: ${esc(joined)}` : `S${esc(srv)}`}</div></div>
         <div class="card"><div class="tile-label">${esc(t("alliance_share"))}</div><div class="tile-value num">${fmtPct(alShare)}</div><div class="tile-sub">${alRank ? `#${alRank} / ${alMembers.length}` : ""} · ${esc(t("server_share"))}: ${fmtPct(srvShare)}</div></div>
@@ -1958,9 +2041,9 @@
     const totM = members.length || 1;
     document.getElementById("drawerBody").innerHTML = `
       <div class="grid tiles">
-        <div class="card"><div class="tile-label">${esc(t("col_power"))}</div><div class="tile-value num" title="${fmt(al.battle_power)}">${esc(fmtShort(al.battle_power))}</div><div class="tile-sub">${esc(t("server_share"))}: ${fmtPct(srvShare)}</div></div>
-        <div class="card"><div class="tile-label">${esc(t("col_members"))}</div><div class="tile-value num">${al.member_count}/${al.max_member_count || 100}</div><div class="tile-sub">HQ 30+: ${al.hq30_count || 0}</div></div>
-        <div class="card"><div class="tile-label">${esc(t("col_avg"))}</div><div class="tile-value num">${esc(fmtShort(avgPwr))}</div><div class="tile-sub">Avg HQ ${al.avg_hq || "—"}</div></div>
+        <div class="card"><div class="tile-label">${esc(t("col_power"))}</div><div class="tile-value num ${powerClass(al.battle_power, "alliance")}" title="${fmt(al.battle_power)}">${esc(fmtShort(al.battle_power))}</div><div class="tile-sub">${esc(t("server_share"))}: ${fmtPct(srvShare)}</div></div>
+        <div class="card"><div class="tile-label">${esc(t("col_members"))}</div><div class="tile-value num">${fmt(al.member_count)}</div><div class="tile-sub">${al.hq30_count ? hq30BadgeHtml(al.hq30_count, al.member_count, { compact: true, suffix: true }) : `${esc(t("metric_hq30"))}: 0`}</div></div>
+        <div class="card"><div class="tile-label">${esc(t("col_avg"))}</div><div class="tile-value num ${powerClass(avgPwr, "player")}">${esc(fmtShort(avgPwr))}</div><div class="tile-sub">Avg HQ ${al.avg_hq || "—"}</div></div>
         <div class="card"><div class="tile-label">${esc(t("col_kills"))}</div><div class="tile-value num">${esc(fmtShort(al.total_kills))}</div><div class="tile-sub">S${esc(srv)} · ${esc(snap.snapshot_date)}</div></div>
       </div>
       <div class="card">
@@ -1980,7 +2063,7 @@
             <td><div class="name-with-media">${avatarHtml(m, 24)}<button type="button" class="row-link name-text" data-open-p="${esc(srv)}:${esc(m.player_id)}">${esc(m.name)}</button></div></td>
             <td>${roleBadgeHtml(m.rank_label)}</td>
             <td class="r num">${hqOf(m)}</td>
-            <td class="r num" title="${fmt(m.battle_power)}"><b>${esc(fmtShort(m.battle_power))}</b></td>
+            <td class="r num" title="${fmt(m.battle_power)}"><b class="${powerClass(m.battle_power, "player")}">${esc(fmtShort(m.battle_power))}</b></td>
           </tr>`).join("")}</tbody>
         </table>
       </div>`;
@@ -2058,7 +2141,7 @@
       }
       for (const p of flattenPlayers(snapA)) {
         if (`${p.name} ${p.player_id} ${p._tag}`.toLowerCase().includes(q)) {
-          hits.push({ type: "p", srv: snapA.server_id, id: p.player_id, html: `${avatarHtml(p, 22)} <b>${esc(p.name)}</b> <span class="dim">[${esc(p._tag)}] · ${esc(fmtShort(p.battle_power))}</span>`, kind: `${t("kind_player")} · #${p._srv_rank}` });
+          hits.push({ type: "p", srv: snapA.server_id, id: p.player_id, html: `${avatarHtml(p, 22)} <b>${esc(p.name)}</b> <span class="dim">[${esc(p._tag)}]</span> · <span class="${powerClass(p.battle_power, "player")} num">${esc(fmtShort(p.battle_power))}</span>`, kind: `${t("kind_player")} · #${p._srv_rank}` });
           if (hits.length >= 16) break;
         }
       }
