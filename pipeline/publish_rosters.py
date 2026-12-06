@@ -29,6 +29,7 @@ GAME_CDN_HOST = "k3plus-storage.hwrescdn.com"
 AVATAR_TOKEN_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_./-]{0,255}$")
 AVATAR_THUMB_PX = 180
 VALID_BUILTIN_AVATARS = {90001, 90002, 90007, 90008, 90017, 100000}
+VALID_BANNERS = {101, 102, 103, 104, 105, 106}
 MAX_AVATAR_DOWNLOAD_BYTES = 524_288
 MAX_RAW_FALLBACK_BYTES = 131_072
 HAS_SIPS = shutil.which("sips") is not None
@@ -453,6 +454,7 @@ def write_shared_avatar_index(rosters_dir: Path, snap_date: str = "") -> Path:
 
     by_id: dict[str, str] = {}
     by_key: dict[str, str] = {}
+    banners: dict[str, int] = {}
     latest_date = str(snap_date or "")
 
     def set_pref(mapping: dict[str, str], k: str, ref: str) -> None:
@@ -483,8 +485,14 @@ def write_shared_avatar_index(rosters_dir: Path, snap_date: str = "") -> Path:
                 d = str(snap.get("snapshot_date") or "")
                 if d > latest_date:
                     latest_date = d
+            srv_id = str(snap.get("server_id") or srv_dir.name).strip()
             for al in snap.get("alliances") or []:
                 tag_l = str(al.get("tag") or "").strip().casefold()
+                badge_id = int(al.get("badge_id") or al.get("badgeId") or 0)
+                if tag_l and badge_id in VALID_BANNERS:
+                    if srv_id:
+                        banners[f"{srv_id}|{tag_l}"] = badge_id
+                    banners.setdefault(tag_l, badge_id)
                 for m in al.get("members") or []:
                     pid = str(m.get("player_id") or "").strip()
                     ref = _avatar_ref(str(m.get("avatar_file") or ""), int(m.get("avatar_icon") or 0), avatars_dir)
@@ -500,6 +508,8 @@ def write_shared_avatar_index(rosters_dir: Path, snap_date: str = "") -> Path:
         "updated": latest_date or datetime.now(ET).strftime("%Y-%m-%d"),
         "base_custom": "data/rosters/avatars/custom/",
         "base_builtin": "assets/avatars/builtin/",
+        "base_banner": "assets/banners/",
+        "banners": dict(sorted(banners.items())),
         "by_id": dict(sorted(by_id.items())),
         "by_key": dict(sorted(by_key.items())),
     }

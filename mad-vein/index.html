@@ -243,9 +243,13 @@
     .srv-chip[aria-pressed="true"] { background: var(--surface-2); color: var(--text); border-color: var(--volcano-ink); }
     .srv-chip.home-chip[aria-pressed="true"] { border-color: var(--home-ink); color: var(--home-ink); }
     .srv-chip .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
-    .master-tag {
-      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
-      padding: 0 5px; border-radius: 4px; background: rgba(245, 185, 66, .14); color: var(--gold);
+    .score-prom { font-size: 15px; font-weight: 800; color: var(--text); letter-spacing: -.01em; }
+    .rank-list .rk-right .score-prom { font-size: 14.5px; font-weight: 800; color: var(--text); }
+    .count-chip {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 1px 7px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+      border: 1px solid var(--line-2); background: var(--surface-2); color: var(--text-2);
     }
 
     /* Sticky tabs */
@@ -315,28 +319,6 @@
     .server-card .stat .v { font-size: 17px; font-weight: 650; overflow-wrap: anywhere; line-height: 1.2; }
     .server-card .stat .l { font-size: 12px; color: var(--text-3); }
 
-    /* Participation Spotlight */
-    .part-rows { display: grid; gap: 9px; }
-    .part-row {
-      display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.1fr) auto;
-      gap: 8px 12px; align-items: center; width: 100%;
-      padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line);
-      background: var(--bg); text-align: left; cursor: pointer;
-    }
-    .part-row:hover { border-color: var(--line-2); background: var(--surface-2); }
-    .part-bar-wrap { display: grid; gap: 4px; min-width: 0; }
-    .part-bar-head { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
-    .part-track { height: 7px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
-    .part-fill { height: 100%; border-radius: 999px; background: var(--home); }
-    .part-fill.high { background: var(--up); }
-    .part-fill.mid { background: var(--home); }
-    .part-fill.low { background: var(--gold); }
-    .part-fill.zero { background: var(--line-3); }
-    @media (max-width: 700px) {
-      .part-row { grid-template-columns: minmax(0, 1fr) auto; }
-      .part-bar-wrap { grid-column: 1 / -1; order: 3; }
-    }
-
     /* Ranked Lists (.rank-list) */
     .rank-list { list-style: none; margin: 0 0 8px; padding: 0; }
     .rank-list li button {
@@ -403,17 +385,6 @@
     .hq30-pill.mid { color: var(--home-ink); border-color: color-mix(in srgb, var(--home) 42%, transparent); background: color-mix(in srgb, var(--home) 12%, transparent); }
     .hq30-pill.low { color: var(--text-2); }
     .hq30-zero { color: var(--text-3); opacity: .42; font-weight: 500; }
-
-    .part-pill {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      font-variant-numeric: tabular-nums; white-space: nowrap;
-      border: 1px solid var(--line-2); background: var(--surface-2); color: var(--text-2);
-    }
-    .part-pill.high { color: var(--up); border-color: rgba(63, 185, 80, .42); background: rgba(63, 185, 80, .10); }
-    .part-pill.mid { color: var(--home-ink); border-color: rgba(26, 163, 194, .42); background: rgba(26, 163, 194, .10); }
-    .part-pill.low { color: var(--gold); border-color: rgba(245, 185, 66, .42); background: rgba(245, 185, 66, .10); }
-    .part-pill.zero { color: var(--text-3); }
 
     /* Toolbars & segmented controls */
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
@@ -539,40 +510,6 @@
       border-radius: 18px; border: 2px solid var(--line-3);
       box-shadow: 0 6px 20px rgba(0, 0, 0, .35);
     }
-    .avatar-zoom-btn {
-      position: relative; padding: 0; border: 0; background: none;
-      border-radius: 18px; cursor: zoom-in; display: inline-flex; flex: none;
-    }
-    .avatar-zoom-btn:hover .avatar-wrap,
-    .avatar-zoom-btn:focus-visible .avatar-wrap { border-color: var(--home-ink); }
-    .avatar-zoom-btn::after {
-      content: "⤢"; position: absolute; right: 5px; bottom: 5px;
-      width: 22px; height: 22px; border-radius: 7px;
-      display: grid; place-items: center; font-size: 12px; font-weight: 700;
-      color: #fff; background: rgba(0, 0, 0, .62);
-      border: 1px solid rgba(255, 255, 255, .22); pointer-events: none;
-    }
-    .photo-lightbox {
-      position: fixed; inset: 0; z-index: 95;
-      background: rgba(0, 0, 0, .82);
-      -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
-      display: none; place-items: center; padding: 20px;
-    }
-    .photo-lightbox.open { display: grid; }
-    .lightbox-card {
-      position: relative; display: grid; gap: 10px; justify-items: center;
-      background: var(--surface); border: 1px solid var(--line-2); border-radius: 20px;
-      padding: 20px 22px 18px; box-shadow: 0 18px 48px rgba(0, 0, 0, .55);
-      max-width: min(340px, 90vw);
-    }
-    .lightbox-img {
-      width: min(260px, 72vw); height: min(260px, 72vw);
-      border-radius: 20px; object-fit: cover;
-      border: 2px solid var(--line-3); background: var(--surface-2); display: block;
-    }
-    .lightbox-name { font: 700 18px/1.2 var(--font-display); text-align: center; overflow-wrap: anywhere; }
-    .lightbox-sub { font-size: 12.5px; color: var(--text-2); text-align: center; }
-    .lightbox-close { position: absolute; top: 10px; right: 10px; }
     .drawer-head h2 { margin: 2px 0 0; font: 700 clamp(20px, 4.4vw, 23px)/1.16 var(--font-display); overflow-wrap: anywhere; }
     .drawer-back {
       display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
@@ -645,13 +582,11 @@
       <div class="event-top">
         <h1 class="event-title" id="eventTitle">Mad Vein</h1>
         <div class="segmented" role="group" id="roundSeg" aria-label="Round">
-          <button type="button" data-round="best" aria-pressed="true" data-i18n="round_best">Best</button>
-          <button type="button" data-round="combined" aria-pressed="false" data-i18n="round_combined">R1+R2</button>
+          <button type="button" data-round="combined" aria-pressed="true" data-i18n="round_combined">R1+R2</button>
           <button type="button" data-round="1" aria-pressed="false" data-i18n="round_1">Round 1</button>
           <button type="button" data-round="2" aria-pressed="false" data-i18n="round_2">Round 2</button>
         </div>
       </div>
-      <div class="event-meta" id="eventMeta"></div>
       <div class="srv-filter-bar" id="serverFilterBar"></div>
     </div>
 
@@ -714,18 +649,6 @@
     <div class="drawer-body" id="drawerBody"></div>
   </div>
 
-  <!-- Photo Zoom Lightbox -->
-  <div class="photo-lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxName" aria-hidden="true">
-    <div class="lightbox-card">
-      <button type="button" class="icon-btn lightbox-close" id="lightboxClose" aria-label="Close">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
-      <img class="lightbox-img" id="lightboxImg" alt="">
-      <div class="lightbox-name" id="lightboxName"></div>
-      <div class="lightbox-sub" id="lightboxSub"></div>
-    </div>
-  </div>
-
   <div class="tooltip" id="tooltip" role="tooltip"></div>
 
 <script>
@@ -750,10 +673,10 @@
     eventId: "",
     eventData: null,
     tab: "overview",
-    round: "best",         // "best" | "combined" | "1" | "2"
+    round: "combined",     // "combined" | "1" | "2"
     serverFilter: "all",   // "all" | "<server_id>"
     allyQuery: "",
-    allySort: "rank",
+    allySort: "score",
     includeUnrankedRoster: false,
     cmdQuery: "",
     cmdAlliance: "",
@@ -883,10 +806,21 @@
   }
 
   // ---------- Media & Shared Roster Assets (Zero Duplication) ----------
-  function bannerHtml(badgeId, size = 22, lg = false) {
-    const id = Number(badgeId || 0);
+  function sharedBannerId(srv, tag) {
+    const map = state.sharedAvatars?.banners;
+    if (!map) return 0;
+    const t = String(tag || "").trim().toLowerCase();
+    const s = String(srv || "").trim();
+    const id = Number((s && t ? map[`${s}|${t}`] : 0) || (t ? map[t] : 0) || 0);
+    return VALID_BANNERS.has(id) ? id : 0;
+  }
+
+  function bannerHtml(badgeId, size = 22, lg = false, tag = "", srv = "") {
+    let id = Number(badgeId || 0);
+    if (!VALID_BANNERS.has(id) && (tag || srv)) id = sharedBannerId(srv, tag);
     if (!VALID_BANNERS.has(id)) return "";
-    return `<img class="${lg ? "abanner-lg" : "abanner"}" src="../assets/banners/${id}.webp" width="${size}" height="${size}" alt="" loading="lazy" decoding="async">`;
+    const base = String(state.sharedAvatars?.base_banner || "assets/banners/");
+    return `<img class="${lg ? "abanner-lg" : "abanner"}" src="../${base}${id}.webp" width="${size}" height="${size}" alt="" loading="lazy" decoding="async">`;
   }
 
   function resolveSharedToken(tok) {
@@ -953,12 +887,6 @@
     const svg = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5h11M4 13.5V7l4-3.5L12 7v6.5"/><path d="M6.5 13.5v-3h3v3"/></svg>`;
     const tier = textOverride ? "mid" : "high";
     return `<span class="hq30-pill ${tier}">${svg}<span>${esc(textOverride || String(n))}</span></span>`;
-  }
-
-  function partPillHtml(pct, title = "", text = null) {
-    if (pct == null) return `<span class="dim" title="${esc(title)}">—</span>`;
-    const cls = pct >= 0.20 ? "high" : pct >= 0.10 ? "mid" : pct > 0 ? "low" : "zero";
-    return `<span class="part-pill ${cls}" title="${esc(title)}">${esc(text || fmtPct(pct, 1))}</span>`;
   }
 
   // ---------- Data Loading ----------
@@ -1280,7 +1208,7 @@
         _rank: Number(r.rank || 0),
         _aKey: ak,
         _rosterAlliance: ra,
-        _badge: ra?.badge_id || 0,
+        _badge: ra?.badge_id || sharedBannerId(r.server, r.tag) || 0,
         _rosterCount: elig.rosterTotalCount,
         _eligibleCount: elig.eligibleCount,
         _joinedAfterMembers: elig.joinedAfterMembers,
@@ -1331,7 +1259,7 @@
           _rank: 0,
           _aKey: ak,
           _rosterAlliance: { ...ra, _snapDate: rData.date },
-          _badge: ra.badge_id || 0,
+          _badge: ra.badge_id || sharedBannerId(sid, ra.tag) || 0,
           _rosterCount: elig.rosterTotalCount,
           _eligibleCount: elig.eligibleCount,
           _joinedAfterMembers: elig.joinedAfterMembers,
@@ -1384,7 +1312,7 @@
     const sp = u.searchParams;
     if (state.eventId) sp.set("event", state.eventId); else sp.delete("event");
     if (state.tab !== "overview") sp.set("tab", state.tab); else sp.delete("tab");
-    if (state.round !== "best") sp.set("round", state.round); else sp.delete("round");
+    if (state.round !== "combined") sp.set("round", state.round); else sp.delete("round");
     if (state.serverFilter && state.serverFilter !== "all") sp.set("server", state.serverFilter); else sp.delete("server");
     if (state.lang !== "en") sp.set("lang", state.lang); else sp.delete("lang");
     if (state.profile) {
@@ -1408,7 +1336,7 @@
     const tab = sp.get("tab");
     state.tab = ["overview", "alliances", "commanders", "trends", "data"].includes(tab) ? tab : "overview";
     const rnd = sp.get("round");
-    state.round = ["best", "combined", "1", "2"].includes(rnd) ? rnd : "best";
+    state.round = ["combined", "1", "2"].includes(rnd) ? rnd : "combined";
     state.serverFilter = sp.get("server") || sp.get("s") || "all";
   }
 
@@ -1461,7 +1389,7 @@
           if (h.type === "a") {
             const a = h.item;
             return `<button type="button" class="sr-item" role="option" data-idx="${i}">
-              ${bannerHtml(a._badge, 20)}
+              ${bannerHtml(a._badge, 20, false, a.tag, a.server)}
               <span class="ellipsis"><b>[${esc(a.tag)}]</b> ${esc(a.alliance_name)} <span class="dim">S${esc(a.server)}</span></span>
               <span class="sr-kind">${esc(a._score ? fmtShort(a._score) : t("unranked_badge"))} · ${esc(t("kind_alliance"))}</span>
             </button>`;
@@ -1526,29 +1454,15 @@
       b.setAttribute("aria-pressed", String(b.dataset.round === state.round))
     );
 
-    const masters = new Set((ev.master_servers || []).map(String));
     const home = String(ev.home_server || "117");
     const srvs = Array.from(new Set([...(ev.group_servers || []).map(String), ...(state.linked?.alliances || []).map(a => String(a.server))])).filter(Boolean);
     const colorMap = getServerColorMap(ev);
-
-    const linkedSrvs = Array.from(state.rostersByServer.entries());
-    const rosterPill = linkedSrvs.length
-      ? `<span class="pill pill-good">${esc(t("roster_linked_pill", { srvs: linkedSrvs.map(([s]) => `S${s}`).join(", "), date: linkedSrvs[0][1].date }))}</span>`
-      : `<span class="pill">${esc(t("roster_none_pill"))}</span>`;
-
-    document.getElementById("eventMeta").innerHTML = `
-      ${srvs.map(s => `<span class="pill ${s === home ? "pill-home" : ""}">S${esc(s)}${masters.has(s) ? ` <span class="master-tag">${esc(t("master_badge"))}</span>` : ""}</span>`).join("")}
-      ${ev.stage ? `<span class="pill pill-volcano">${esc(t("stage_badge", { n: ev.stage }))}</span>` : ""}
-      ${ev.activity_id ? `<span class="pill">${esc(t("activity_badge", { id: ev.activity_id }))}</span>` : ""}
-      ${rosterPill}
-    `;
 
     document.getElementById("serverFilterBar").innerHTML = `
       <button type="button" class="srv-chip" data-srvfilter="all" aria-pressed="${state.serverFilter === "all"}">${esc(t("all_servers"))}</button>
       ${srvs.map(s => `<button type="button" class="srv-chip ${s === home ? "home-chip" : ""}" data-srvfilter="${esc(s)}" aria-pressed="${state.serverFilter === s}">
         <i class="dot" style="background:${colorMap.get(s) || "var(--text-3)"}"></i>
         <span>S${esc(s)}</span>
-        ${masters.has(s) ? `<span class="master-tag">${esc(t("master_badge"))}</span>` : ""}
       </button>`).join("")}
     `;
   }
@@ -1569,11 +1483,6 @@
     const r2Cmds = ((ev.personal_rounds || []).find(r => r.round === 2)?.rows || []).filter(r => sf === "all" || String(r.server) === sf).length;
     const topP = players[0];
 
-    const linkedAlliances = alliances.filter(a => a._participationRate != null);
-    const avgPart = linkedAlliances.length
-      ? linkedAlliances.reduce((s, a) => s + a._participationRate, 0) / linkedAlliances.length
-      : null;
-
     const kpis = `<div class="kpis">
       <div class="card">
         <div class="tile-label">${esc(t("kpi_coins"))}</div>
@@ -1588,7 +1497,7 @@
       <div class="card">
         <div class="tile-label">${esc(t("kpi_alliances"))}</div>
         <div class="tile-value num">${fmt(alliances.length)}</div>
-        <div class="tile-sub">${avgPart != null ? esc(t("kpi_alliances_sub", { n: linkedAlliances.length, pct: fmtPct(avgPart) })) : esc(t("kpi_alliances_sub_plain", { n: ev.unique_alliances }))}</div>
+        <div class="tile-sub">${esc(t("kpi_alliances_sub_plain", { n: ev.unique_alliances }))}</div>
       </div>
       ${topP ? `<button class="card" type="button" data-open-p="${esc(topP.server)}:${esc(topP.player_id)}">
         <div class="tile-label">${esc(t("kpi_top_commander"))}</div>
@@ -1599,7 +1508,6 @@
 
     // Server balance across all matched servers (always compares the whole match group cleanly)
     const colorMap = getServerColorMap(ev);
-    const masters = new Set((ev.master_servers || []).map(String));
     const srvs = Array.from(new Set([...(ev.group_servers || []).map(String), ...L.alliances.map(a => String(a.server))])).filter(Boolean);
     const srvStats = srvs.map(sid => {
       const sA = L.alliances.filter(a => String(a.server) === sid);
@@ -1612,8 +1520,7 @@
         alliances: sA.length,
         players: sP.length,
         avgPerRanked: sP.length ? sP.reduce((s, p) => s + p._score, 0) / sP.length : 0,
-        topA: sA[0] || null,
-        master: masters.has(sid),
+        topA: [...sA].sort((a, b) => b._score - a._score)[0] || null,
       };
     }).sort((a, b) => b.coins - a.coins);
     const allGroupCoins = srvStats.reduce((s, x) => s + x.coins, 0) || 1;
@@ -1631,75 +1538,41 @@
           ${srvStats.map(s => `<button type="button" class="card server-card" style="border-left-color:${s.color};${sf === s.sid ? `border-color:${s.color};` : ""}" data-srvfilter="${esc(s.sid)}">
             <div class="server-h">
               <b>${esc(t("server_n", { n: s.sid }))}</b>
-              <span>${s.master ? `<span class="master-tag">${esc(t("master_badge"))}</span>` : ""} <span class="pill pill-xs">${esc(fmtPct(s.coins / allGroupCoins))}</span></span>
+              <span class="pill pill-xs">${esc(fmtPct(s.coins / allGroupCoins))}</span>
             </div>
             <div class="stats">
               <div class="stat"><div class="v num">${esc(fmtShort(s.coins))}</div><div class="l">${esc(t("kpi_coins"))}</div></div>
               <div class="stat"><div class="v num">${fmt(s.alliances)} / ${fmt(s.players)}</div><div class="l">${esc(t("alliances_n", { n: s.alliances }))} · ${esc(t("commanders_n", { n: s.players }))}</div></div>
               <div class="stat"><div class="v num">${esc(fmtShort(s.avgPerRanked))}</div><div class="l">${esc(t("avg_per_ranked"))}</div></div>
-              <div class="stat"><div class="v ellipsis">${s.topA ? `${bannerHtml(s.topA._badge, 16)}[${esc(s.topA.tag)}]` : "—"}</div><div class="l">${esc(t("top_alliance"))}</div></div>
+              <div class="stat"><div class="v ellipsis">${s.topA ? `${bannerHtml(s.topA._badge, 16, false, s.topA.tag, s.topA.server)}[${esc(s.topA.tag)}]` : "—"}</div><div class="l">${esc(t("top_alliance"))}</div></div>
             </div>
           </button>`).join("")}
         </div>
       </div>`;
 
-    // Roster Participation Spotlight (when roster snapshots exist for linked servers)
-    const rosterPool = [...alliances, ...(sf === "all" ? L.unrankedRosterAlliances : L.unrankedRosterAlliances.filter(a => String(a.server) === sf))]
-      .filter(a => a._eligibleCount > 0)
-      .sort((a, b) => (b._participationRate || 0) - (a._participationRate || 0) || b._score - a._score);
-
-    const spotlightHtml = rosterPool.length ? `
-      <div class="card section">
-        <div class="toolbar" style="margin-bottom:8px;">
-          <h2 style="margin:0">${esc(t("participation_spotlight_srv", { srvs: Array.from(new Set(rosterPool.map(a => `S${a.server}`))).join(", ") }))}</h2>
-          <button type="button" class="link-btn" style="margin-left:auto" id="gotoAlliancesPart">${esc(t("view_all"))}</button>
-        </div>
-        <div class="part-rows">
-          ${rosterPool.slice(0, 10).map(a => {
-            const pct = a._participationRate || 0;
-            const cls = pct >= 0.20 ? "high" : pct >= 0.10 ? "mid" : pct > 0 ? "low" : "zero";
-            const hqTxt = a._hq30Total ? `${a._hq30Ranked}/${a._hq30Total}` : "";
-            const afterTip = a._joinedAfterCount ? ` · ${t("joined_after_short", { n: a._joinedAfterCount })}` : "";
-            return `<button type="button" class="part-row" data-open-a="${esc(a.server)}:${esc(a.alliance_id)}">
-              <div class="ellipsis">
-                ${a._rank ? `<span class="rk ${rankClass(a._rank)}">#${a._rank}</span>` : `<span class="pill pill-xs">${esc(t("unranked_badge"))}</span>`}
-                ${bannerHtml(a._badge, 20)}
-                <b style="white-space:nowrap">[${esc(a.tag)}]</b>
-                <span class="name-text muted">${esc(a.alliance_name)}</span>
-              </div>
-              <div class="part-bar-wrap">
-                <div class="part-bar-head">
-                  <span class="num" title="${esc(`${a._rankedCount} / ${a._eligibleCount}${afterTip}`)}"><b>${fmtPct(pct)}</b> <span class="dim">(${a._rankedCount}/${a._eligibleCount})</span></span>
-                  <span class="dim num">${hqTxt ? `HQ30+ ${hqTxt}` : ""}</span>
-                </div>
-                <div class="part-track"><div class="part-fill ${cls}" style="width:${Math.min(100, Math.round(pct * 100))}%"></div></div>
-              </div>
-              <div class="rk-right num">
-                <b>${a._score ? esc(fmtShort(a._score)) : "—"}</b>
-              </div>
-            </button>`;
-          }).join("")}
-        </div>
-        <p class="note">${esc(t("participation_note", { r1min: fmt(L.r1MinScore), r2min: fmt(L.r2MinScore) }))}</p>
-      </div>` : "";
-
-    // Top 10 Alliances & Top 10 Commanders side-by-side
-    const top10A = alliances.slice(0, 10);
+    // Prominent Top 10 Alliances (by Jutium Coins) & Top 10 Commanders
+    const top10A = [...alliances].sort((a, b) => b._score - a._score).slice(0, 10);
     const maxA = top10A[0]?._score || 1;
     const top10P = players.slice(0, 10);
     const maxP = top10P[0]?._score || 1;
 
     const listsHtml = `<div class="grid two section">
       <div class="card">
-        <h2>${esc(t("top_alliances_n"))}</h2>
-        <ol class="rank-list">${top10A.map((a, i) => `<li>
-          <button type="button" data-open-a="${esc(a.server)}:${esc(a.alliance_id)}">
-            <span class="rk ${rankClass(a._rank || i + 1)}">#${a._rank || i + 1}</span>
-            <span class="ellipsis">${bannerHtml(a._badge, 18)}<span><b>[${esc(a.tag)}]</b> ${esc(a.alliance_name)}</span><span class="pill pill-xs">S${esc(a.server)}</span></span>
-            <span class="rk-right num">${a._participationRate != null ? partPillHtml(a._participationRate) : ""}<b>${esc(fmtShort(a._score))}</b></span>
-            <span class="bar"><span style="width:${Math.round((a._score / maxA) * 100)}%;background:${colorMap.get(String(a.server)) || "var(--home)"}"></span></span>
-          </button>
-        </li>`).join("")}</ol>
+        <h2>${esc(t("top_alliances_coins"))}</h2>
+        <ol class="rank-list">${top10A.map((a, i) => {
+          const partCnt = a._eligibleCount > 0 ? `${a._rankedCount}/${a._eligibleCount}` : (a._rankedCount > 0 ? `${a._rankedCount}` : "");
+          const partTip = a._eligibleCount > 0
+            ? (a._joinedAfterCount ? t("eligible_ratio_sub", { ranked: a._rankedCount, elig: a._eligibleCount, after: a._joinedAfterCount }) : t("top300_tip", { r: a._rankedCount, m: a._eligibleCount }))
+            : t("ranked_participants", { n: a._rankedCount });
+          return `<li>
+            <button type="button" data-open-a="${esc(a.server)}:${esc(a.alliance_id)}">
+              <span class="rk ${rankClass(i + 1)}">#${i + 1}</span>
+              <span class="ellipsis">${bannerHtml(a._badge, 20, false, a.tag, a.server)}<span><b>[${esc(a.tag)}]</b> ${esc(a.alliance_name)}</span><span class="pill pill-xs">S${esc(a.server)}</span></span>
+              <span class="rk-right num">${partCnt ? `<span class="count-chip" title="${esc(partTip)}">${esc(partCnt)}</span>` : ""}<b class="score-prom">${esc(fmtShort(a._score))}</b></span>
+              <span class="bar"><span style="width:${Math.round((a._score / maxA) * 100)}%;background:${colorMap.get(String(a.server)) || "var(--home)"}"></span></span>
+            </button>
+          </li>`;
+        }).join("")}</ol>
         <button type="button" class="link-btn" data-goto-tab="alliances">${esc(t("view_all"))} (${alliances.length})</button>
       </div>
       <div class="card">
@@ -1716,7 +1589,7 @@
       </div>
     </div>`;
 
-    el.innerHTML = kpis + serverBalanceHtml + spotlightHtml + listsHtml;
+    el.innerHTML = kpis + serverBalanceHtml + listsHtml;
 
     el.querySelectorAll("[data-srvfilter]").forEach(b => b.onclick = () => {
       state.serverFilter = state.serverFilter === b.dataset.srvfilter ? "all" : b.dataset.srvfilter;
@@ -1725,8 +1598,6 @@
       renderActiveView();
       syncUrl(false);
     });
-    const gp = document.getElementById("gotoAlliancesPart");
-    if (gp) gp.onclick = () => { state.allySort = "participation"; switchTab("alliances", true); };
     el.querySelectorAll("[data-goto-tab]").forEach(b => b.onclick = () => switchTab(b.dataset.gotoTab, true));
   }
 
@@ -1746,10 +1617,9 @@
     if (q) rows = rows.filter(a => [a.tag, a.alliance_name, a.leader_name, a.alliance_id, `s${a.server}`].some(v => String(v || "").toLowerCase().includes(q)));
 
     rows.sort((a, b) => {
-      if (state.allySort === "participation") return (b._participationRate ?? -1) - (a._participationRate ?? -1) || b._rankedCount - a._rankedCount || b._score - a._score;
-      if (state.allySort === "hq30") return (b._hq30Rate ?? -1) - (a._hq30Rate ?? -1) || (b._hq30Ranked || 0) - (a._hq30Ranked || 0) || b._score - a._score;
+      if (state.allySort === "participants") return b._rankedCount - a._rankedCount || b._score - a._score;
+      if (state.allySort === "hq30") return (b._hq30Ranked || 0) - (a._hq30Ranked || 0) || (b._hq30Total || 0) - (a._hq30Total || 0) || b._score - a._score;
       if (state.allySort === "per_member") return (b._coinsPerMember ?? -1) - (a._coinsPerMember ?? -1) || b._score - a._score;
-      if (state.allySort === "top300") return b._rankedCount - a._rankedCount || b._score - a._score;
       if (state.allySort === "r2_gain") return ((b.round2_score || 0) - (b.round1_score || 0)) - ((a.round2_score || 0) - (a.round1_score || 0));
       return (a._unranked - b._unranked) || b._score - a._score || (a._rank || 999) - (b._rank || 999);
     });
@@ -1769,11 +1639,10 @@
       <div class="toolbar">
         <input class="input" id="allySearch" type="search" value="${esc(state.allyQuery)}" placeholder="${esc(t("filter_alliances_ph"))}">
         <select class="select" id="allySortSel">
-          <option value="rank" ${state.allySort === "rank" ? "selected" : ""}>${esc(t("sort_rank"))}</option>
-          <option value="participation" ${state.allySort === "participation" ? "selected" : ""}>${esc(t("sort_participation"))}</option>
-          <option value="hq30" ${state.allySort === "hq30" ? "selected" : ""}>${esc(t("sort_hq30_rate"))}</option>
+          <option value="score" ${state.allySort === "score" ? "selected" : ""}>${esc(t("sort_score"))}</option>
+          <option value="participants" ${state.allySort === "participants" ? "selected" : ""}>${esc(t("sort_participants"))}</option>
+          <option value="hq30" ${state.allySort === "hq30" ? "selected" : ""}>${esc(t("sort_hq30_active"))}</option>
           <option value="per_member" ${state.allySort === "per_member" ? "selected" : ""}>${esc(t("sort_coins_member"))}</option>
-          <option value="top300" ${state.allySort === "top300" ? "selected" : ""}>${esc(t("sort_top300_count"))}</option>
           <option value="r2_gain" ${state.allySort === "r2_gain" ? "selected" : ""}>${esc(t("sort_r2_gain"))}</option>
         </select>
         ${hasRosterInScope ? `<button type="button" class="pill toggle" id="toggleUnranked" aria-pressed="${state.includeUnrankedRoster}"><span class="toggle-track" aria-hidden="true"><span></span></span><span>${esc(t("include_unranked_roster"))}</span></button>` : ""}
@@ -1785,42 +1654,42 @@
           <th>${esc(t("col_rank"))}</th>
           <th>${esc(t("col_alliance"))}</th>
           <th class="r">${esc(t("col_coins"))}</th>
-          <th class="r">${esc(t("col_participation"))}</th>
+          <th class="r">${esc(t("col_participants"))}</th>
           <th class="r hide-sm">${esc(t("col_hq30"))}</th>
           <th class="r hide-sm">${esc(t("col_coins_member"))}</th>
-          <th class="r hide-sm">${esc(t("col_tracked_share"))}</th>
         </tr></thead>
         <tbody>${rows.map((a, idx) => {
           const dispRk = sf !== "all" && !a._unranked ? idx + 1 : a._rank;
           const rkBadge = a._unranked
             ? `<span class="pill pill-xs">${esc(t("unranked_badge"))}</span>`
             : `<span class="rk ${rankClass(dispRk)}">#${dispRk}</span>${sf !== "all" && a._rank ? `<span class="overall ov-tip" title="${esc(t("overall_tip"))}">(#${a._rank})</span>` : ""}${rDeltaHtml(a)}`;
-          const partTip = a._joinedAfterCount
-            ? t("eligible_ratio_sub", { ranked: a._rankedCount, elig: a._eligibleCount, after: a._joinedAfterCount })
-            : t("top300_tip", { m: a._eligibleCount });
-          const partCell = a._participationRate != null
-            ? `${partPillHtml(a._participationRate, partTip)}<span class="sub num" title="${esc(partTip)}">${a._rankedCount}/${a._eligibleCount}${a._joinedAfterCount ? ` · +${a._joinedAfterCount}` : ""}</span>`
-            : (a._rankedCount > 0 ? `<span class="num" title="${esc(t("no_roster_srv", { n: a.server }))}">${a._rankedCount} <span class="dim">${esc(t("top300_suffix"))}</span></span>` : `<span class="dim" title="${esc(t("no_roster_srv", { n: a.server }))}">—</span>`);
+          const partTip = a._eligibleCount > 0
+            ? (a._joinedAfterCount
+                ? t("eligible_ratio_sub", { ranked: a._rankedCount, elig: a._eligibleCount, after: a._joinedAfterCount })
+                : t("top300_tip", { r: a._rankedCount, m: a._eligibleCount }))
+            : t("ranked_participants", { n: a._rankedCount });
+          const partCell = a._eligibleCount > 0
+            ? `<b class="num" title="${esc(partTip)}">${a._rankedCount}</b><span class="sub num" title="${esc(partTip)}">/${a._eligibleCount}${a._joinedAfterCount ? ` · +${a._joinedAfterCount}` : ""}</span>`
+            : (a._rankedCount > 0 ? `<b class="num" title="${esc(t("no_roster_srv", { n: a.server }))}">${a._rankedCount}</b><span class="sub">${esc(t("top300_suffix"))}</span>` : `<span class="dim" title="${esc(t("no_roster_srv", { n: a.server }))}">—</span>`);
           const hqCell = a._hq30Total != null
-            ? (a._hq30Total > 0 ? `${hq30BadgeHtml(30, `${a._hq30Ranked}/${a._hq30Total}`)}<span class="sub num">${fmtPct(a._hq30Rate, 0)}</span>` : `<span class="hq30-zero">—</span>`)
-            : (a._hq30Ranked > 0 ? `${hq30BadgeHtml(30, String(a._hq30Ranked))}` : `<span class="hq30-zero">—</span>`);
+            ? (a._hq30Total > 0 ? hq30BadgeHtml(30, `${a._hq30Ranked}/${a._hq30Total}`) : `<span class="hq30-zero">—</span>`)
+            : (a._hq30Ranked > 0 ? hq30BadgeHtml(30, String(a._hq30Ranked)) : `<span class="hq30-zero">—</span>`);
           return `<tr class="clickable" data-open-a="${esc(a.server)}:${esc(a.alliance_id)}">
             <td style="white-space:nowrap">${rkBadge}</td>
             <td>
-              <span class="name-with-media">${bannerHtml(a._badge, 22)}<span><button type="button" class="row-link">[${esc(a.tag)}] ${esc(a.alliance_name)}</button><span class="sub">${esc(a.leader_name || "—")} · <span class="${String(a.server) === String(state.eventData.home_server) ? "pill-home" : ""}">S${esc(a.server)}</span></span></span></span>
+              <span class="name-with-media">${bannerHtml(a._badge, 24, false, a.tag, a.server)}<span><button type="button" class="row-link">[${esc(a.tag)}] ${esc(a.alliance_name)}</button><span class="sub">${esc(a.leader_name || "—")} · <span class="${String(a.server) === String(state.eventData.home_server) ? "pill-home" : ""}">S${esc(a.server)}</span></span></span></span>
               <span class="sub sub-row show-sm num">${a._hq30Total ? `HQ30+ ${a._hq30Ranked}/${a._hq30Total} · ` : ""}${a._coinsPerMember != null ? `${esc(fmtShort(a._coinsPerMember))}/mem` : ""}</span>
             </td>
             <td class="r num">
-              <b>${a._score ? esc(fmtShort(a._score)) : "—"}</b>
+              <b class="score-prom">${a._score ? esc(fmtShort(a._score)) : "—"}</b>
               <span class="sub">${a.round1_score || a.round2_score ? `R1 ${esc(fmtShort(a.round1_score || 0))} · R2 ${esc(fmtShort(a.round2_score || 0))}` : ""}</span>
               ${a._score ? `<span class="inline-bar"><span style="width:${Math.max(2, Math.round((a._score / maxScore) * 100))}%;background:var(--volcano)"></span></span>` : ""}
             </td>
             <td class="r">${partCell}</td>
             <td class="r hide-sm">${hqCell}</td>
             <td class="r num hide-sm">${a._coinsPerMember != null ? esc(fmtShort(a._coinsPerMember)) : "—"}</td>
-            <td class="r num hide-sm">${a._score ? esc(fmtPct(a._trackedShare, 0)) : "—"}</td>
           </tr>`;
-        }).join("") || `<tr><td colspan="7" class="muted">${esc(t("no_rows"))}</td></tr>`}</tbody>
+        }).join("") || `<tr><td colspan="6" class="muted">${esc(t("no_rows"))}</td></tr>`}</tbody>
       </table></div>`;
 
     document.getElementById("allySearch").oninput = e => { state.allyQuery = e.target.value; renderAlliances(); document.getElementById("allySearch").focus(); };
@@ -2019,7 +1888,7 @@
           <button type="button" class="btn" id="trS117" style="min-height:30px;padding:0 10px;font-size:12px;">${esc(t("btn_s117"))}</button>
           <button type="button" class="btn" id="trClear" style="min-height:30px;padding:0 10px;font-size:12px;">${esc(t("btn_clear"))}</button>
           ${allA.slice(0, 20).map(a => `<button type="button" class="achip" data-ak="${esc(a._aKey)}" aria-pressed="${selSet.has(a._aKey)}">
-            <i class="dot"></i>${bannerHtml(a._badge, 14)}<span>[${esc(a.tag)}]</span><span class="dim">S${esc(a.server)}</span>
+            <i class="dot"></i>${bannerHtml(a._badge, 14, false, a.tag, a.server)}<span>[${esc(a.tag)}]</span><span class="dim">S${esc(a.server)}</span>
           </button>`).join("")}
         </div>
         <div class="legend">
@@ -2036,7 +1905,7 @@
           <div class="table-wrap" style="border:0;"><table>
             <thead><tr><th>${esc(t("col_alliance"))}</th><th class="r">${esc(t("col_rank"))}</th><th class="r">${esc(t("col_delta"))}</th></tr></thead>
             <tbody>${aMovers.map(a => `<tr class="clickable" data-open-a="${esc(a.server)}:${esc(a.alliance_id)}">
-              <td><span class="name-with-media">${bannerHtml(a._badge, 18)}<span><b>[${esc(a.tag)}]</b> <span class="dim">S${esc(a.server)}</span></span></span></td>
+              <td><span class="name-with-media">${bannerHtml(a._badge, 18, false, a.tag, a.server)}<span><b>[${esc(a.tag)}]</b> <span class="dim">S${esc(a.server)}</span></span></span></td>
               <td class="r num">#${a.round1_rank} → #${a.round2_rank}</td>
               <td class="r num"><span class="delta ${a.scoreDiff >= 0 ? "up" : "down"}">${a.scoreDiff >= 0 ? "+" : ""}${esc(fmtShort(a.scoreDiff))}</span></td>
             </tr>`).join("")}</tbody>
@@ -2151,28 +2020,9 @@
       </div>`;
   }
 
-  // ---------- Info Card Drawers & Lightbox ----------
+  // ---------- Info Card Drawers ----------
   const drawer = document.getElementById("drawer"), scrim = document.getElementById("scrim");
-  const photoLightbox = document.getElementById("photoLightbox");
   const behind = () => [document.getElementById("siteHeader"), document.getElementById("main"), document.querySelector("footer")];
-
-  function openPhotoLightbox(src, name, sub) {
-    if (!src || !photoLightbox) return;
-    document.getElementById("lightboxImg").src = src;
-    document.getElementById("lightboxName").textContent = name || "";
-    document.getElementById("lightboxSub").textContent = sub || "";
-    photoLightbox.classList.add("open");
-    photoLightbox.setAttribute("aria-hidden", "false");
-    setTimeout(() => document.getElementById("lightboxClose").focus({ preventScroll: true }), 20);
-  }
-  function closePhotoLightbox() {
-    if (!photoLightbox.classList.contains("open")) return;
-    photoLightbox.classList.remove("open");
-    photoLightbox.setAttribute("aria-hidden", "true");
-    document.getElementById("drawerAvatarZoom")?.focus({ preventScroll: true });
-  }
-  document.getElementById("lightboxClose").onclick = closePhotoLightbox;
-  photoLightbox.onclick = e => { if (e.target === photoLightbox) closePhotoLightbox(); };
 
   function noteTrail(next) {
     if (restoring) {
@@ -2210,7 +2060,6 @@
   }
 
   function closeDrawer(silent) {
-    closePhotoLightbox();
     drawer.classList.remove("open", "is-player"); scrim.classList.remove("open");
     drawer.setAttribute("aria-hidden", "true");
     behind().forEach(el => el && (el.inert = false));
@@ -2240,27 +2089,20 @@
 
     drawer.classList.add("is-player");
     document.getElementById("drawerKind").textContent = t("profile_player");
-    const avSrc = avatarSrc(p);
     const avEl = document.getElementById("drawerMedia");
-    avEl.innerHTML = avSrc
-      ? `<button type="button" class="avatar-zoom-btn" id="drawerAvatarZoom" aria-label="${esc(p.player)}">${avatarHtml(p, 116)}</button>`
-      : avatarHtml(p, 116);
-    if (avSrc) {
-      const zb = document.getElementById("drawerAvatarZoom");
-      if (zb) zb.onclick = () => openPhotoLightbox(avSrc, p.player, `S${p.server} · [${p.tag}] ${p.alliance_name}`);
-    }
+    avEl.innerHTML = avatarHtml(p, 116);
 
     const rm = p._rosterMember;
     const transferred = rm && String(rm._uid) !== String(p.alliance_id) && String(rm._tag).toUpperCase() !== String(p.tag).toUpperCase();
     document.getElementById("drawerTitle").textContent = p.player;
     document.getElementById("drawerMeta").innerHTML = `
       <span class="pill pill-home">S${esc(p.server)}</span>
-      <button type="button" class="pill" style="cursor:pointer" data-open-a="${esc(p.server)}:${esc(p.alliance_id)}">${bannerHtml(al?._badge || rm?._badge, 16)} [${esc(p.tag)}] ${esc(p.alliance_name)}</button>
+      <button type="button" class="pill" style="cursor:pointer" data-open-a="${esc(p.server)}:${esc(p.alliance_id)}">${bannerHtml(al?._badge || rm?._badge, 16, false, p.tag, p.server)} [${esc(p.tag)}] ${esc(p.alliance_name)}</button>
       ${roleBadgeHtml(p._role)}
       ${p.vip_level ? `<span class="pill">VIP ${p.vip_level}</span>` : ""}
     `;
 
-    const modeLabel = t(state.round === "1" ? "round_1" : state.round === "2" ? "round_2" : state.round === "combined" ? "round_combined" : "round_best");
+    const modeLabel = t(state.round === "1" ? "round_1" : state.round === "2" ? "round_2" : "round_combined");
     const joined = fmtJoined(rm?.join_time_ms);
     const rosterUrl = rm ? `../roster/?server=${encodeURIComponent(rm._srv)}&player=${encodeURIComponent(`${rm._srv}:${rm.player_id}`)}` : "";
 
@@ -2310,7 +2152,7 @@
 
     drawer.classList.remove("is-player");
     document.getElementById("drawerKind").textContent = t("profile_alliance");
-    document.getElementById("drawerMedia").innerHTML = bannerHtml(a._badge, 46, true);
+    document.getElementById("drawerMedia").innerHTML = bannerHtml(a._badge, 46, true, a.tag, a.server);
     document.getElementById("drawerTitle").textContent = `[${a.tag}] ${a.alliance_name}`;
     document.getElementById("drawerMeta").innerHTML = `
       <span class="pill pill-home">S${esc(a.server)}</span>
@@ -2318,15 +2160,14 @@
       ${a._rosterAlliance ? `<span class="pill pill-good">${esc(a._rosterAlliance._snapDate || "")}</span>` : `<span class="pill">${esc(t("no_roster_srv", { n: a.server }))}</span>`}
     `;
 
-    const modeLabel = t(state.round === "1" ? "round_1" : state.round === "2" ? "round_2" : state.round === "combined" ? "round_combined" : "round_best");
+    const modeLabel = t(state.round === "1" ? "round_1" : state.round === "2" ? "round_2" : "round_combined");
     const rosterUrl = a._rosterAlliance ? `../roster/?server=${encodeURIComponent(a.server)}&alliance=${encodeURIComponent(`${a.server}:${a._rosterAlliance.union_id}`)}` : "";
     const remCoins = Math.max(0, a._score - a._trackedSum);
 
     const participantsRows = a._participants.map(p => `<tr class="clickable" data-open-p="${esc(p.server)}:${esc(p.player_id)}">
       <td><span class="name-with-media">${avatarHtml(p, 24)}<span><b>${esc(p.player)}</b> ${roleBadgeHtml(p._role)}</span></span></td>
       <td class="r hide-sm">${hq30BadgeHtml(p._hq)}</td>
-      <td class="r num">${esc(fmtShort(p._score))}</td>
-      <td class="r num dim">${a._score ? esc(fmtPct(p._score / a._score, 1)) : "—"}</td>
+      <td class="r num"><b>${esc(fmtShort(p._score))}</b></td>
     </tr>`).join("");
 
     const unrankedRows = a._unrankedMembers.map(m => {
@@ -2363,9 +2204,9 @@
     document.getElementById("drawerBody").innerHTML = `
       <div class="grid tiles">
         <div class="card"><div class="tile-label">${esc(t("active_score", { mode: modeLabel }))}</div><div class="tile-value num">${a._score ? esc(fmtShort(a._score)) : "—"}</div><div class="tile-sub">${a._rank ? `#${a._rank} · ` : ""}${a._score ? fmt(a._score) : esc(t("unranked_badge"))}</div></div>
-        <div class="card"><div class="tile-label">${esc(t("top300_participation"))}</div><div class="tile-value num">${a._participationRate != null ? fmtPct(a._participationRate) : `${a._rankedCount}`}</div><div class="tile-sub">${esc(partSub)}</div></div>
-        <div class="card"><div class="tile-label">${esc(t("hq30_active"))}</div><div class="tile-value num">${a._hq30Total != null ? `${a._hq30Ranked} / ${a._hq30Total}` : (a._avgPerRanked != null ? esc(fmtShort(a._avgPerRanked)) : "—")}</div><div class="tile-sub">${a._hq30Total != null ? (a._hq30Total > 0 ? fmtPct(a._hq30Rate, 0) : "0%") : esc(t("avg_per_ranked"))}</div></div>
-        <div class="card"><div class="tile-label">${esc(t("coins_per_member"))}</div><div class="tile-value num">${a._coinsPerMember != null ? esc(fmtShort(a._coinsPerMember)) : esc(fmtPct(a._trackedShare, 0))}</div><div class="tile-sub">${a._score ? esc(t("tracked_score_sub", { p: fmtPct(a._trackedShare, 0), rem: fmtShort(remCoins) })) : ""}</div></div>
+        <div class="card"><div class="tile-label">${esc(t("participants_kpi"))}</div><div class="tile-value num">${a._rankedCount}</div><div class="tile-sub">${esc(partSub)}</div></div>
+        <div class="card"><div class="tile-label">${esc(t("hq30_active"))}</div><div class="tile-value num">${a._hq30Total != null ? `${a._hq30Ranked} / ${a._hq30Total}` : (a._avgPerRanked != null ? esc(fmtShort(a._avgPerRanked)) : "—")}</div><div class="tile-sub">${a._hq30Total != null ? esc(t("hq30_elig_sub")) : esc(t("avg_per_ranked"))}</div></div>
+        <div class="card"><div class="tile-label">${esc(t("coins_per_member"))}</div><div class="tile-value num">${a._coinsPerMember != null ? esc(fmtShort(a._coinsPerMember)) : (a._avgPerRanked != null ? esc(fmtShort(a._avgPerRanked)) : "—")}</div><div class="tile-sub">${a._score ? esc(t("below_cutoff_sub", { rem: fmtShort(remCoins) })) : ""}</div></div>
       </div>
 
       <div class="card" style="padding:0;">
@@ -2387,7 +2228,7 @@
       ${a._participants.length ? `<div class="card" style="padding:0;">
         <div style="padding:12px 14px 6px;"><h3 style="margin:0;">${esc(t("ranked_participants", { n: a._participants.length }))}</h3></div>
         <div class="table-wrap" style="border:0;"><table>
-          <thead><tr><th>${esc(t("col_commander"))}</th><th class="r hide-sm">${esc(t("col_hq"))}</th><th class="r">${esc(t("col_coins"))}</th><th class="r">${esc(t("col_tracked_share"))}</th></tr></thead>
+          <thead><tr><th>${esc(t("col_commander"))}</th><th class="r hide-sm">${esc(t("col_hq"))}</th><th class="r">${esc(t("col_coins"))}</th></tr></thead>
           <tbody>${participantsRows}</tbody>
         </table></div>
       </div>` : ""}
@@ -2520,7 +2361,6 @@
   };
   document.addEventListener("keydown", e => {
     if (e.key === "Escape") {
-      if (photoLightbox.classList.contains("open")) { closePhotoLightbox(); return; }
       if (drawer.classList.contains("open")) closeDrawer(false);
     }
   });
