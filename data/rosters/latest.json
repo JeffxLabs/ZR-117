@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "snapshot_date": "2026-12-05",
   "captured_at_utc": "2026-12-06T01:15:09+00:00",
   "captured_at_et": "2026-12-05 08:15 PM EST",
@@ -9,7 +9,6 @@
   ],
   "total_alliances": 30,
   "total_members": 2340,
-  "failed_alliance_ids": [],
   "alliances": [
     {
       "union_id": "31658",
@@ -1396,7 +1395,12 @@
           "join_time_ms": 1795048751532,
           "logout_time_ms": 1796506992391
         }
-      ]
+      ],
+      "member_power_sum": 6748849406,
+      "total_kills": 100146509,
+      "hq30_count": 17,
+      "avg_hq": 27.41,
+      "avg_level": 27.41
     },
     {
       "union_id": "31818",
@@ -2811,7 +2815,12 @@
           "join_time_ms": 1785081768554,
           "logout_time_ms": 1795853081876
         }
-      ]
+      ],
+      "member_power_sum": 4917394450,
+      "total_kills": 51775198,
+      "hq30_count": 0,
+      "avg_hq": 25.64,
+      "avg_level": 25.64
     },
     {
       "union_id": "31906",
@@ -4114,7 +4123,12 @@
           "join_time_ms": 1791951201182,
           "logout_time_ms": 1796430282666
         }
-      ]
+      ],
+      "member_power_sum": 4795432796,
+      "total_kills": 46148818,
+      "hq30_count": 3,
+      "avg_hq": 26.02,
+      "avg_level": 26.02
     },
     {
       "union_id": "31638",
@@ -5417,7 +5431,12 @@
           "join_time_ms": 1794379278576,
           "logout_time_ms": 0
         }
-      ]
+      ],
+      "member_power_sum": 4636855640,
+      "total_kills": 83752035,
+      "hq30_count": 9,
+      "avg_hq": 26.49,
+      "avg_level": 26.49
     },
     {
       "union_id": "31662",
@@ -6636,7 +6655,12 @@
           "join_time_ms": 1795677777886,
           "logout_time_ms": 1796486150223
         }
-      ]
+      ],
+      "member_power_sum": 4175262090,
+      "total_kills": 33640297,
+      "hq30_count": 2,
+      "avg_hq": 26.17,
+      "avg_level": 26.17
     },
     {
       "union_id": "31957",
@@ -8023,7 +8047,12 @@
           "join_time_ms": 1795677318037,
           "logout_time_ms": 1796508421277
         }
-      ]
+      ],
+      "member_power_sum": 4072218302,
+      "total_kills": 32480793,
+      "hq30_count": 4,
+      "avg_hq": 25.47,
+      "avg_level": 25.47
     },
     {
       "union_id": "37908",
@@ -9004,7 +9033,12 @@
           "join_time_ms": 1787072149568,
           "logout_time_ms": 1796484785892
         }
-      ]
+      ],
+      "member_power_sum": 2354727213,
+      "total_kills": 6607154,
+      "hq30_count": 1,
+      "avg_hq": 23.88,
+      "avg_level": 23.88
     },
     {
       "union_id": "32260",
@@ -10083,7 +10117,12 @@
           "join_time_ms": 1795366110521,
           "logout_time_ms": 1796134557805
         }
-      ]
+      ],
+      "member_power_sum": 2137760905,
+      "total_kills": 14101838,
+      "hq30_count": 0,
+      "avg_hq": 23.03,
+      "avg_level": 23.03
     },
     {
       "union_id": "31893",
@@ -11190,7 +11229,12 @@
           "join_time_ms": 1793033564942,
           "logout_time_ms": 1796294427049
         }
-      ]
+      ],
+      "member_power_sum": 1636651894,
+      "total_kills": 2431032,
+      "hq30_count": 0,
+      "avg_hq": 22.09,
+      "avg_level": 22.09
     },
     {
       "union_id": "31944",
@@ -11779,7 +11823,12 @@
           "join_time_ms": 1796351848281,
           "logout_time_ms": 1796517965293
         }
-      ]
+      ],
+      "member_power_sum": 1593893785,
+      "total_kills": 12150619,
+      "hq30_count": 0,
+      "avg_hq": 24.02,
+      "avg_level": 24.02
     },
     {
       "union_id": "32221",
@@ -12354,7 +12403,12 @@
           "join_time_ms": 1796397181596,
           "logout_time_ms": 1796476942152
         }
-      ]
+      ],
+      "member_power_sum": 1250452567,
+      "total_kills": 6718291,
+      "hq30_count": 0,
+      "avg_hq": 24.07,
+      "avg_level": 24.07
     },
     {
       "union_id": "31900",
@@ -12789,7 +12843,12 @@
           "join_time_ms": 1796489015013,
           "logout_time_ms": 1796489757390
         }
-      ]
+      ],
+      "member_power_sum": 1079529756,
+      "total_kills": 4867110,
+      "hq30_count": 0,
+      "avg_hq": 23.9,
+      "avg_level": 23.9
     },
     {
       "union_id": "31639",
@@ -13546,7 +13605,12 @@
           "join_time_ms": 1796397759369,
           "logout_time_ms": 1796488975981
         }
-      ]
+      ],
+      "member_power_sum": 1054271251,
+      "total_kills": 3541181,
+      "hq30_count": 0,
+      "avg_hq": 21.42,
+      "avg_level": 21.42
     },
     {
       "union_id": "32212",
@@ -14611,7 +14675,12 @@
           "join_time_ms": 1796316720152,
           "logout_time_ms": 1796317062379
         }
-      ]
+      ],
+      "member_power_sum": 856469942,
+      "total_kills": 734242,
+      "hq30_count": 0,
+      "avg_hq": 18.09,
+      "avg_level": 18.09
     },
     {
       "union_id": "31890",
@@ -15732,7 +15801,12 @@
           "join_time_ms": 1791819388004,
           "logout_time_ms": 1792837938104
         }
-      ]
+      ],
+      "member_power_sum": 811918478,
+      "total_kills": 1288269,
+      "hq30_count": 0,
+      "avg_hq": 18.1,
+      "avg_level": 18.1
     },
     {
       "union_id": "33544",
@@ -17119,7 +17193,12 @@
           "join_time_ms": 1795850414137,
           "logout_time_ms": 1796407771311
         }
-      ]
+      ],
+      "member_power_sum": 5525657980,
+      "total_kills": 128546184,
+      "hq30_count": 12,
+      "avg_hq": 27.91,
+      "avg_level": 27.91
     },
     {
       "union_id": "33492",
@@ -18436,7 +18515,12 @@
           "join_time_ms": 1792862608506,
           "logout_time_ms": 0
         }
-      ]
+      ],
+      "member_power_sum": 5371136561,
+      "total_kills": 136821132,
+      "hq30_count": 8,
+      "avg_hq": 27.16,
+      "avg_level": 27.16
     },
     {
       "union_id": "33561",
@@ -19795,7 +19879,12 @@
           "join_time_ms": 1793518028889,
           "logout_time_ms": 1796499589322
         }
-      ]
+      ],
+      "member_power_sum": 5350511658,
+      "total_kills": 102643252,
+      "hq30_count": 5,
+      "avg_hq": 27.41,
+      "avg_level": 27.41
     },
     {
       "union_id": "33795",
@@ -21014,7 +21103,12 @@
           "join_time_ms": 1793203459649,
           "logout_time_ms": 1796511430918
         }
-      ]
+      ],
+      "member_power_sum": 4816589077,
+      "total_kills": 105007066,
+      "hq30_count": 3,
+      "avg_hq": 27.15,
+      "avg_level": 27.15
     },
     {
       "union_id": "33554",
@@ -22415,7 +22509,12 @@
           "join_time_ms": 1794304809070,
           "logout_time_ms": 1796508133628
         }
-      ]
+      ],
+      "member_power_sum": 4576564767,
+      "total_kills": 80714517,
+      "hq30_count": 2,
+      "avg_hq": 26.35,
+      "avg_level": 26.35
     },
     {
       "union_id": "34443",
@@ -23690,7 +23789,12 @@
           "join_time_ms": 1790175086448,
           "logout_time_ms": 1796496990652
         }
-      ]
+      ],
+      "member_power_sum": 4053816859,
+      "total_kills": 31976245,
+      "hq30_count": 0,
+      "avg_hq": 25.82,
+      "avg_level": 25.82
     },
     {
       "union_id": "33917",
@@ -24867,7 +24971,12 @@
           "join_time_ms": 1792333490473,
           "logout_time_ms": 1796395213938
         }
-      ]
+      ],
+      "member_power_sum": 3788680484,
+      "total_kills": 52288124,
+      "hq30_count": 1,
+      "avg_hq": 25.84,
+      "avg_level": 25.84
     },
     {
       "union_id": "33765",
@@ -26072,7 +26181,12 @@
           "join_time_ms": 1794240639608,
           "logout_time_ms": 1796500636201
         }
-      ]
+      ],
+      "member_power_sum": 3496381073,
+      "total_kills": 26422653,
+      "hq30_count": 0,
+      "avg_hq": 25.51,
+      "avg_level": 25.51
     },
     {
       "union_id": "34338",
@@ -27207,7 +27321,12 @@
           "join_time_ms": 1794328178434,
           "logout_time_ms": 1796126852087
         }
-      ]
+      ],
+      "member_power_sum": 3391742684,
+      "total_kills": 53661597,
+      "hq30_count": 0,
+      "avg_hq": 25.09,
+      "avg_level": 25.09
     },
     {
       "union_id": "33654",
@@ -28524,7 +28643,12 @@
           "join_time_ms": 1796503050314,
           "logout_time_ms": 1796516399907
         }
-      ]
+      ],
+      "member_power_sum": 2862418708,
+      "total_kills": 17267356,
+      "hq30_count": 0,
+      "avg_hq": 23.72,
+      "avg_level": 23.72
     },
     {
       "union_id": "34275",
@@ -29393,7 +29517,12 @@
           "join_time_ms": 1795781306274,
           "logout_time_ms": 1796443510045
         }
-      ]
+      ],
+      "member_power_sum": 2802475483,
+      "total_kills": 48661403,
+      "hq30_count": 0,
+      "avg_hq": 26.13,
+      "avg_level": 26.13
     },
     {
       "union_id": "33872",
@@ -30346,7 +30475,12 @@
           "join_time_ms": 1796403515796,
           "logout_time_ms": 1796505342192
         }
-      ]
+      ],
+      "member_power_sum": 2741716056,
+      "total_kills": 30572176,
+      "hq30_count": 0,
+      "avg_hq": 24.87,
+      "avg_level": 24.87
     },
     {
       "union_id": "33532",
@@ -31425,7 +31559,12 @@
           "join_time_ms": 1795249254960,
           "logout_time_ms": 1796466935209
         }
-      ]
+      ],
+      "member_power_sum": 2252105207,
+      "total_kills": 9811678,
+      "hq30_count": 0,
+      "avg_hq": 23.71,
+      "avg_level": 23.71
     },
     {
       "union_id": "33512",
@@ -32280,7 +32419,12 @@
           "join_time_ms": 1789491059250,
           "logout_time_ms": 0
         }
-      ]
+      ],
+      "member_power_sum": 2204272656,
+      "total_kills": 24739628,
+      "hq30_count": 0,
+      "avg_hq": 25.32,
+      "avg_level": 25.32
     },
     {
       "union_id": "33521",
@@ -33219,7 +33363,12 @@
           "join_time_ms": 1796442582332,
           "logout_time_ms": 1796515388878
         }
-      ]
+      ],
+      "member_power_sum": 2068231236,
+      "total_kills": 10907541,
+      "hq30_count": 0,
+      "avg_hq": 23.39,
+      "avg_level": 23.39
     }
   ]
 }

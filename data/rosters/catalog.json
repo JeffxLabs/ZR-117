@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "updated_at_utc": "2026-12-06T01:15:09+00:00",
+  "updated_at_et": "2026-12-05 08:15 PM EST",
+  "servers": [
+    {
+      "server_id": "117",
+      "latest_date": "2026-12-05",
+      "captured_at_utc": "2026-12-06T01:15:09+00:00",
+      "captured_at_et": "2026-12-05 08:15 PM EST",
+      "total_alliances": 15,
+      "total_members": 1107,
+      "total_power": 42121688475,
+      "total_kills": 400383386,
+      "hq30_count": 36,
+      "top10_power": 1397097886,
+      "history": [
+        "2026-12-05"
+      ]
+    },
+    {
+      "server_id": "121",
+      "latest_date": "2026-12-05",
+      "captured_at_utc": "2026-12-06T01:15:09+00:00",
+      "captured_at_et": "2026-12-05 08:15 PM EST",
+      "total_alliances": 15,
+      "total_members": 1233,
+      "total_power": 55302300489,
+      "total_kills": 860040552,
+      "hq30_count": 31,
+      "top10_power": 1157487468,
+      "history": [
+        "2026-12-05"
+      ]
+    }
+  ]
+}

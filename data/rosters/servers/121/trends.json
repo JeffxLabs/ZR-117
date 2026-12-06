@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "server_id": "121",
+  "snapshots": [
+    {
+      "date": "2026-12-05",
+      "captured_at_utc": "2026-12-06T01:15:09+00:00",
+      "captured_at_et": "2026-12-05 08:15 PM EST",
+      "total_alliances": 15,
+      "total_members": 1233,
+      "total_power": 55302300489,
+      "total_kills": 860040552,
+      "hq30_count": 31,
+      "top10_power": 1157487468,
+      "alliances": [
+        {
+          "union_id": "33544",
+          "tag": "Irb",
+          "name": "злыеРусскиемeдведи",
+          "power_rank": 1,
+          "battle_power": 5525657980,
+          "member_count": 98,
+          "total_kills": 128546184,
+          "hq30_count": 12
+        },
+        {
+          "union_id": "33492",
+          "tag": "JFD",
+          "name": "JustForvarD",
+          "power_rank": 2,
+          "battle_power": 5371136561,
+          "member_count": 93,
+          "total_kills": 136821132,
+          "hq30_count": 8
+        },
+        {
+          "union_id": "33561",
+          "tag": "ERa",
+          "name": "PRiME",
+          "power_rank": 3,
+          "battle_power": 5350511658,
+          "member_count": 96,
+          "total_kills": 102643252,
+          "hq30_count": 5
+        },
+        {
+          "union_id": "33795",
+          "tag": "BaR",
+          "name": "Рюмочная18十",
+          "power_rank": 4,
+          "battle_power": 4816589077,
+          "member_count": 86,
+          "total_kills": 105007066,
+          "hq30_count": 3
+        },
+        {
+          "union_id": "33554",
+          "tag": "PATb",
+          "name": "МирныеВоины",
+          "power_rank": 5,
+          "battle_power": 4576564767,
+          "member_count": 99,
+          "total_kills": 80714517,
+          "hq30_count": 2
+        },
+        {
+          "union_id": "34443",
+          "tag": "XoX",
+          "name": "iLLuMiNaTi",
+          "power_rank": 6,
+          "battle_power": 4053816859,
+          "member_count": 90,
+          "total_kills": 31976245,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "33917",
+          "tag": "FQS",
+          "name": "Пандарены",
+          "power_rank": 7,
+          "battle_power": 3788680484,
+          "member_count": 83,
+          "total_kills": 52288124,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "33765",
+          "tag": "GRV",
+          "name": "Dementia",
+          "power_rank": 8,
+          "battle_power": 3496381073,
+          "member_count": 85,
+          "total_kills": 26422653,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "34338",
+          "tag": "ONYX",
+          "name": "OnyxEliteForce",
+          "power_rank": 9,
+          "battle_power": 3391742684,
+          "member_count": 80,
+          "total_kills": 53661597,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "33654",
+          "tag": "RFa",
+          "name": "RisenFromAshes",
+          "power_rank": 10,
+          "battle_power": 2862418708,
+          "member_count": 93,
+          "total_kills": 17267356,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "34275",
+          "tag": "Mnt",
+          "name": "Монoлит",
+          "power_rank": 11,
+          "battle_power": 2802475483,
+          "member_count": 61,
+          "total_kills": 48661403,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "33872",
+          "tag": "BiTz",
+          "name": "СвятыеГрешники",
+          "power_rank": 12,
+          "battle_power": 2741716056,
+          "member_count": 67,
+          "total_kills": 30572176,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "33532",
+          "tag": "vIP",
+          "name": "VirtusPro",
+          "power_rank": 13,
+          "battle_power": 2252105207,
+          "member_count": 76,
+          "total_kills": 9811678,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "33512",
+          "tag": "RiFT",
+          "name": "Bulwark",
+          "power_rank": 14,
+          "battle_power": 2204272656,
+          "member_count": 60,
+          "total_kills": 24739628,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "33521",
+          "tag": "RLeg",
+          "name": "RUSLegion",
+          "power_rank": 15,
+          "battle_power": 2068231236,
+          "member_count": 66,
+          "total_kills": 10907541,
+          "hq30_count": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,45 +1,140 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ZR-117 — Server Intelligence Hub</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>ZR-117 · Server 117 Hub</title>
+  <link rel="icon" href="assets/ui/chips.webp" type="image/webp">
+  <link rel="stylesheet" href="assets/zr-theme.css?v=2">
   <style>
-    :root { --bg:#0b0f17; --card:#131a26; --border:#243047; --text:#e8eef8; --muted:#8fa0bc; --accent:#4da3ff; --accent2:#35d0a3; }
-    * { box-sizing:border-box; }
-    body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; background:radial-gradient(circle at top,#141e33,#0b0f17 65%); color:var(--text); font-family:Inter,system-ui,sans-serif; }
-    .wrap { width:100%; max-width:820px; }
-    h1 { font-family:"Chakra Petch",sans-serif; font-size:clamp(28px,5vw,42px); margin:0 0 8px; letter-spacing:.02em; }
-    .sub { color:var(--muted); margin:0 0 28px; font-size:15px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
-    a.card { display:block; text-decoration:none; color:inherit; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; transition:transform .15s,border-color .15s,box-shadow .15s; }
-    a.card:hover { transform:translateY(-2px); border-color:var(--accent); box-shadow:0 12px 28px rgba(0,0,0,.35); }
-    .tag { display:inline-block; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; padding:4px 9px; border-radius:999px; margin-bottom:12px; }
-    .t-cap { background:rgba(77,163,255,.15); color:var(--accent); }
-    .t-ros { background:rgba(53,208,163,.15); color:var(--accent2); }
-    h2 { font-family:"Chakra Petch",sans-serif; margin:0 0 8px; font-size:22px; }
-    p { margin:0; color:var(--muted); font-size:14px; line-height:1.5; }
+    main { max-width: 1120px; padding-top: 18px; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 22px 2px 12px; }
+    .section-head h2 { margin: 0; font-size: 12.5px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; color: var(--faint); }
+    .tools { display: grid; gap: 12px; grid-template-columns: 1fr; }
+    @media (min-width: 680px) { .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .tool {
+      --glow: var(--accent);
+      position: relative; isolation: isolate; overflow: hidden;
+      display: grid; grid-template-columns: minmax(0, 1fr) 118px; gap: 14px; min-height: 176px;
+      padding: 20px 18px 18px 20px; border: 1px solid var(--line); border-radius: 18px;
+      text-decoration: none; color: var(--text);
+      background: linear-gradient(155deg, var(--s2), var(--s1) 55%, var(--bg));
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .tool.capitol { --glow: var(--ur); }
+    .tool.roster { --glow: var(--accent); }
+    .tool::before {
+      content: ""; position: absolute; z-index: -1; right: -70px; top: -60px;
+      width: 260px; height: 260px; border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--glow) 30%, transparent), transparent 66%);
+      opacity: .75; transition: opacity .18s ease;
+    }
+    .tool:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--glow) 50%, var(--line2));
+      box-shadow: 0 14px 40px -18px color-mix(in srgb, var(--glow) 60%, transparent);
+    }
+    .tool:hover::before { opacity: 1; }
+    .tool .txt { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+    .tool h3 { margin: 0; font-size: 19px; letter-spacing: -.015em; }
+    .tool p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.48; }
+    .tool .foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; }
+    .tool .tag {
+      display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--glow) 35%, var(--line2));
+      color: color-mix(in srgb, var(--glow) 78%, var(--text));
+      font-size: 11.5px; font-weight: 700;
+    }
+    .tool .tag img { width: 14px; height: 14px; object-fit: contain; }
+    .tool .go {
+      flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%;
+      background: color-mix(in srgb, var(--glow) 16%, var(--s3)); color: var(--text);
+      transition: transform .18s ease;
+    }
+    .tool:hover .go { transform: translateX(3px); }
+    .tool .go svg { width: 15px; height: 15px; }
+    .tool .art { position: relative; display: grid; place-items: center; }
+    .tool .art img { max-height: 112px; object-fit: contain; filter: drop-shadow(0 10px 18px rgba(0,0,0,.65)); transition: transform .25s ease; }
+    .tool:hover .art img { transform: scale(1.05); }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <h1>ZR-117 Intelligence Hub</h1>
-    <p class="sub">Server 117 &amp; 121 Capitol Frenzy leaderboards and alliance membership rosters.</p>
-    <div class="grid">
-      <a class="card" href="./capitol/">
-        <span class="tag t-cap">Capitol Frenzy</span>
-        <h2>Capitol Rankings &amp; History</h2>
-        <p>Event-by-event Capitol Frenzy personal rankings, alliance totals, matchup results, and CSV/JSON exports.</p>
-      </a>
-      <a class="card" href="./roster/">
-        <span class="tag t-ros">Server Rosters</span>
-        <h2>Alliance Member Rosters</h2>
-        <p>Top 15 alliances across S117 and S121 with player names, levels, HQ levels, combat power, and historical snapshots.</p>
-      </a>
+  <header class="app-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-current="page"><img src="assets/ui/chips.webp" alt="" width="22" height="22">ZR-117</a>
+      <span class="ver">Server 117</span>
+      <nav class="desktop-nav" aria-label="Site">
+        <a href="./" class="active" aria-current="page">Hub</a>
+        <a href="capitol/">Capitol Frenzy</a>
+        <a href="roster/">Server Rosters</a>
+      </nav>
     </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="site-title">
+      <div class="lineup" aria-hidden="true">
+        <img src="assets/heroes/cards/50012.webp" alt="">
+        <img src="assets/heroes/cards/50004.webp" alt="">
+        <img src="assets/heroes/cards/50001.webp" alt="">
+        <img src="assets/heroes/cards/50008.webp" alt="">
+        <img src="assets/heroes/cards/50006.webp" alt="">
+      </div>
+      <div class="hero-copy">
+        <span class="eyebrow"><img src="assets/heroes/ui/star.webp" alt="">Z Route: Redemption · Server 117</span>
+        <h1 id="site-title">ZR-117</h1>
+        <p class="hero-sub">Capitol Frenzy war reports and automated alliance rosters for Server 117 &amp; Server 121.</p>
+      </div>
+    </section>
+
+    <div class="section-head"><h2>Dashboards</h2></div>
+    <nav class="tools" aria-label="Dashboards">
+      <a class="tool capitol" href="capitol/">
+        <div class="txt">
+          <h3>Capitol Frenzy</h3>
+          <p>Server 117 kill scoreboards, event history, alliance contributions, and whitelist qualification tracking.</p>
+          <div class="foot">
+            <span class="tag"><img src="assets/ui/duel.webp" alt="">Kill Scoreboards</span>
+            <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </div>
+        <div class="art"><img src="assets/ui/duel.webp" alt=""></div>
+      </a>
+
+      <a class="tool roster" href="roster/">
+        <div class="txt">
+          <h3>Server Alliance Rosters</h3>
+          <p>Top 15 alliances and full member rosters across S117 and S121 — combat power, HQ levels, kills, roles, and history.</p>
+          <div class="foot">
+            <span class="tag" id="rosterTag"><img src="assets/ui/power.webp" alt="">S117 · S121 Rosters</span>
+            <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </div>
+        <div class="art"><img src="assets/buildings/1001.webp" alt=""></div>
+      </a>
+    </nav>
+
+    <footer>
+      <p>ZR-117 · Live data captured via ApparatchikBridge for Z Route: Redemption.</p>
+    </footer>
   </main>
+
+  <nav class="bottom-nav" aria-label="Site">
+    <a href="./" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Hub</span></a>
+    <a href="capitol/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>Capitol</span></a>
+    <a href="roster/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Rosters</span></a>
+  </nav>
+
+  <script>
+    fetch(`data/rosters/index.json?t=${Date.now()}`, { cache: "no-store" })
+      .then(r => r.ok ? r.json() : null)
+      .then(idx => {
+        if (!idx || !idx.total_alliances) return;
+        const tag = document.getElementById("rosterTag");
+        tag.innerHTML = `<img src="assets/ui/power.webp" alt="">${idx.total_alliances} alliances · ${Number(idx.total_members || 0).toLocaleString("en-US")} players`;
+      })
+      .catch(() => {});
+  </script>
 </body>
 </html>
