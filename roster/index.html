@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#000000">
   <title>ZR-117 · Server Alliance Rosters</title>
   <link rel="icon" href="../assets/ui/chips.webp" type="image/webp">
-  <link rel="stylesheet" href="../assets/zr-theme.css?v=4">
+  <link rel="stylesheet" href="../assets/zr-theme.css?v=5">
   <style>
     /* Compact Server-vs-Server banner */
     .svs-banner {
       position: relative; overflow: hidden;
       border: 1px solid var(--line); border-radius: 18px;
-      padding: 18px 22px;
+      padding: 16px 20px;
       display: flex; align-items: center; justify-content: space-between; gap: 18px;
       background:
         radial-gradient(52% 140% at 14% 50%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 72%),
@@ -22,7 +22,7 @@
     .svs-copy { position: relative; z-index: 2; min-width: 0; }
     .svs-copy h1 {
       margin: 4px 0 4px;
-      font: 650 clamp(24px, 4.2vw, 36px)/1.08 var(--display-face);
+      font: 650 clamp(24px, 4vw, 34px)/1.08 var(--display-face);
       letter-spacing: -.035em; color: var(--text);
     }
     .svs-copy p { margin: 0; color: var(--muted); font-size: 13px; max-width: 58ch; }
@@ -34,21 +34,19 @@
       background: rgba(10, 10, 11, .72);
     }
     .svs-node { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 44px; }
-    .svs-node img { width: 28px; height: 28px; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,.7)); }
+    .svs-node img { width: 26px; height: 26px; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,.7)); }
     .svs-node span { font-size: 11px; font-weight: 750; letter-spacing: .04em; color: var(--accent); }
     .svs-node.rhs span { color: var(--ur); }
     .svs-clash { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-    .svs-clash img { width: 32px; height: 32px; object-fit: contain; filter: drop-shadow(0 4px 14px color-mix(in srgb, var(--ur) 45%, #000)); }
+    .svs-clash img { width: 30px; height: 30px; object-fit: contain; filter: drop-shadow(0 4px 14px color-mix(in srgb, var(--ur) 45%, #000)); }
     .svs-clash span { font-size: 9.5px; font-weight: 800; letter-spacing: .12em; color: var(--faint); text-transform: uppercase; }
-    @media (max-width: 660px) {
-      .svs-banner { padding: 14px 16px; }
-      .svs-art { display: none; }
-    }
+    @media (max-width: 660px) { .svs-banner { padding: 14px 16px; } .svs-art { display: none; } }
 
     .mode-bar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 10px; margin: 14px 0 12px;
     }
+    .mode-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .seg { display: inline-flex; padding: 3px; gap: 3px; background: var(--s2); border: 1px solid var(--line); border-radius: 12px; }
     .seg button {
       border: 0; background: none; padding: 7px 14px; border-radius: 9px;
@@ -58,8 +56,66 @@
     .seg button:hover { color: var(--text); }
     .seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
 
+    .cmp-toggle {
+      display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 13px;
+      border-radius: 11px; border: 1px solid var(--line2); background: var(--s1);
+      color: var(--text); font-size: 13px; font-weight: 650; cursor: pointer;
+      transition: border-color .15s ease, background .15s ease, color .15s ease;
+    }
+    .cmp-toggle img { width: 16px; height: 16px; object-fit: contain; }
+    .cmp-toggle:hover { border-color: var(--faint); }
+    .cmp-toggle[aria-pressed="true"] {
+      background: color-mix(in srgb, var(--ur) 18%, var(--s2));
+      border-color: color-mix(in srgb, var(--ur) 65%, var(--line2));
+      color: var(--ur);
+    }
+
     .server-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .server-strip .chip .sub-date { font-size: 10.5px; opacity: .7; font-weight: 500; }
+
+    /* Inline Compare Dock (shared across Roster and Trends when Compare is ON) */
+    .cmp-dock {
+      background: linear-gradient(180deg, var(--s2), var(--s1));
+      border: 1px solid var(--line2); border-radius: 16px;
+      padding: 12px 14px; margin-bottom: 14px; display: grid; gap: 10px;
+    }
+    .cmp-dock-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .cmp-dock-grid { display: grid; gap: 10px; grid-template-columns: 1fr; }
+    @media (min-width: 780px) { .cmp-dock-grid { grid-template-columns: 1fr 1fr; } }
+    .side-box {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+      padding: 10px 12px; display: grid; gap: 8px;
+    }
+    .side-box.a { border-left: 3px solid var(--accent); }
+    .side-box.b { border-left: 3px solid var(--ur); }
+    .side-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .side-tag { font-size: 11px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    .side-box.a .side-tag { color: var(--accent); }
+    .side-box.b .side-tag { color: var(--ur); }
+    .side-stamp { font-size: 11px; color: var(--muted); }
+    .side-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .side-row .input { flex: 1 1 135px; height: 34px; font-size: 12.5px; }
+
+    /* Compare Metrics Strip */
+    .cmp-strip { display: grid; gap: 10px; grid-template-columns: 1fr; margin-bottom: 16px; }
+    @media (min-width: 780px) { .cmp-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1160px) { .cmp-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .cmp-metric { background: var(--s1); border: 1px solid var(--line); border-radius: 14px; padding: 11px 13px; }
+    .cmp-metric-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .cmp-metric-title { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .cmp-metric-title img { width: 15px; height: 15px; object-fit: contain; }
+    .cmp-delta { font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .cmp-delta.pos { color: var(--good); }
+    .cmp-delta.neg { color: var(--warn); }
+    .cmp-vals { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; margin-bottom: 7px; }
+    .cmp-val-a { font-size: 16px; font-weight: 750; color: var(--accent); }
+    .cmp-val-b { font-size: 16px; font-weight: 750; color: var(--ur); text-align: right; }
+    .cmp-vs { font-size: 10.5px; color: var(--faint); text-transform: uppercase; font-weight: 700; }
+    .cmp-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .bar-track { height: 6px; border-radius: 999px; background: var(--s3); overflow: hidden; display: flex; }
+    .bar-track.left { justify-content: flex-end; }
+    .bar-fill-a { height: 100%; background: var(--accent); border-radius: 999px; }
+    .bar-fill-b { height: 100%; background: var(--ur); border-radius: 999px; }
 
     .kpi-grid { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 10px 0 14px; }
     @media (min-width: 820px) { .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -69,8 +125,8 @@
     .section-head h2 { margin: 0; font-size: 12px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; color: var(--faint); }
     .section-head span { font-size: 12px; color: var(--muted); }
 
-    /* Alliance overview cards (clean numeric rank, no arbitrary emblems) */
-    .alliance-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(238px, 1fr)); margin-bottom: 18px; }
+    /* Alliance overview cards */
+    .alliance-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); margin-bottom: 18px; }
     .acard {
       --glow: var(--accent);
       position: relative; isolation: isolate; overflow: hidden;
@@ -81,6 +137,7 @@
     }
     .acard.top1 { --glow: var(--ur); }
     .acard.top2 { --glow: var(--ssr); }
+    .acard.side-b-accent { --glow: var(--ur); }
     .acard::before {
       content: ""; position: absolute; z-index: -1; right: -64px; top: -64px;
       width: 190px; height: 190px; border-radius: 50%;
@@ -120,13 +177,27 @@
     .cap-bar { height: 3px; border-radius: 999px; background: var(--s3); margin-top: 8px; overflow: hidden; }
     .cap-bar i { display: block; height: 100%; border-radius: 999px; background: color-mix(in srgb, var(--glow) 80%, var(--text)); }
 
+    /* Side-by-side split panels when Compare is ON */
+    .split-2 { display: grid; gap: 14px; grid-template-columns: 1fr; }
+    @media (min-width: 960px) { .split-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+    .split-col { min-width: 0; }
+    .split-col-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 8px 12px; border-radius: 10px; margin-bottom: 10px;
+      background: var(--s1); border: 1px solid var(--line);
+    }
+    .split-col-head.a { border-left: 3px solid var(--accent); }
+    .split-col-head.b { border-left: 3px solid var(--ur); }
+    .split-col-head b { font-size: 13.5px; }
+    .split-col-head span { font-size: 11.5px; color: var(--muted); }
+
     /* Table */
     .table-card { padding: 0; overflow: hidden; }
     .table-head-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
     .table-head-bar h3 { margin: 0; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-    .table-scroll { overflow-x: auto; max-height: 74vh; }
+    .table-scroll { overflow-x: auto; max-height: 70vh; }
     table.roster { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
-    table.roster th, table.roster td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+    table.roster th, table.roster td { padding: 8px 11px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
     table.roster th { position: sticky; top: 0; z-index: 5; background: var(--s1); color: var(--faint); font-size: 10.5px; font-weight: 750; text-transform: uppercase; letter-spacing: .07em; }
     table.roster th.sortable { cursor: pointer; user-select: none; }
     table.roster th.sortable:hover { color: var(--text); }
@@ -150,57 +221,20 @@
     .hq-val img, .pwr-val img, .kill-val img { width: 15px; height: 15px; object-fit: contain; }
     .pwr-val { font-weight: 650; color: var(--text); }
     .kill-val { color: var(--muted); }
-    .empty { padding: 44px 20px; text-align: center; color: var(--muted); }
+    .empty { padding: 40px 20px; text-align: center; color: var(--muted); }
     .link-btn { font-size: 12px; color: var(--accent); background: none; border: 0; cursor: pointer; padding: 0; font-weight: 650; }
     .link-btn:hover { text-decoration: underline; }
 
-    /* Compare view */
-    .cmp-pickers { display: grid; gap: 12px; grid-template-columns: 1fr; margin: 12px 0 14px; }
-    @media (min-width: 780px) { .cmp-pickers { grid-template-columns: 1fr 1fr; } }
-    .picker-card {
-      background: linear-gradient(155deg, var(--s2), var(--s1) 60%, var(--bg));
-      border: 1px solid var(--line); border-radius: 16px; padding: 14px;
-      display: grid; gap: 8px;
-    }
-    .picker-card.side-a { border-top: 2px solid var(--accent); }
-    .picker-card.side-b { border-top: 2px solid var(--ur); }
-    .picker-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .picker-label { font-size: 11px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
-    .side-a .picker-label { color: var(--accent); }
-    .side-b .picker-label { color: var(--ur); }
-    .picker-meta { font-size: 11.5px; color: var(--muted); }
-    .picker-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .picker-row .input { flex: 1 1 150px; }
-
-    .cmp-rows { display: grid; gap: 10px; }
-    .cmp-metric { background: var(--s1); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
-    .cmp-metric-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
-    .cmp-metric-title { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-    .cmp-metric-title img { width: 16px; height: 16px; object-fit: contain; }
-    .cmp-delta { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .cmp-delta.pos { color: var(--good); }
-    .cmp-delta.neg { color: var(--warn); }
-    .cmp-vals { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; font-variant-numeric: tabular-nums; margin-bottom: 8px; }
-    .cmp-val-a { font-size: 17px; font-weight: 750; color: var(--accent); }
-    .cmp-val-b { font-size: 17px; font-weight: 750; color: var(--ur); text-align: right; }
-    .cmp-vs { font-size: 11px; color: var(--faint); text-transform: uppercase; font-weight: 700; }
-    .cmp-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .bar-track { height: 7px; border-radius: 999px; background: var(--s3); overflow: hidden; display: flex; }
-    .bar-track.left { justify-content: flex-end; }
-    .bar-fill-a { height: 100%; background: var(--accent); border-radius: 999px; }
-    .bar-fill-b { height: 100%; background: var(--ur); border-radius: 999px; }
-    .cmp-split { display: grid; gap: 12px; grid-template-columns: 1fr; margin-top: 14px; }
-    @media (min-width: 860px) { .cmp-split { grid-template-columns: 1fr 1fr; } }
-
-    /* Trends view */
+    /* Trends */
     .chart-card { background: var(--s1); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
     .chart-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
     .chart-head h3 { margin: 0; font-size: 15px; font-weight: 700; }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 12px; font-weight: 650; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
     .svg-wrap { width: 100%; overflow-x: auto; }
-    .svg-wrap svg { width: 100%; min-width: 320px; height: 220px; display: block; }
+    .svg-wrap svg { width: 100%; min-width: 320px; height: 228px; display: block; }
     .trend-note { background: var(--s2); border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; color: var(--muted); font-size: 12.5px; margin-top: 10px; }
-    .diff-grid { display: grid; gap: 12px; grid-template-columns: 1fr; margin-top: 14px; }
-    @media (min-width: 820px) { .diff-grid { grid-template-columns: 1fr 1fr; } }
     .badge-up { color: var(--good); font-weight: 700; }
     .badge-dn { color: var(--bad); font-weight: 700; }
     [hidden] { display: none !important; }
@@ -224,7 +258,7 @@
       <div class="svs-copy">
         <span class="eyebrow"><img src="../assets/ui/duel.webp" alt="">Server vs Server · Alliance Intelligence</span>
         <h1 id="page-title">Server Alliance Rosters</h1>
-        <p id="bannerSub">Inspect one server at a time, compare servers, alliances, or players side by side, and track growth across snapshots.</p>
+        <p>Browse one server at a time, toggle Compare inside Roster or Trends to pit any two servers, alliances, or players head-to-head, and track growth across snapshots.</p>
       </div>
       <div class="svs-art" aria-hidden="true">
         <div class="svs-node">
@@ -243,12 +277,18 @@
     </section>
 
     <div class="mode-bar">
-      <div class="seg" role="group" aria-label="View mode" id="modeSeg">
-        <button type="button" data-mode="roster" aria-pressed="true">Roster</button>
-        <button type="button" data-mode="compare" aria-pressed="false">Compare</button>
-        <button type="button" data-mode="trends" aria-pressed="false">Trends</button>
+      <div class="mode-left">
+        <div class="seg" role="group" aria-label="View mode" id="modeSeg">
+          <button type="button" data-mode="roster" aria-pressed="true">Roster</button>
+          <button type="button" data-mode="trends" aria-pressed="false">Trends</button>
+        </div>
+        <button class="cmp-toggle" id="compareToggle" type="button" aria-pressed="false">
+          <img src="../assets/ui/duel.webp" alt="">
+          <span id="compareToggleLabel">Compare</span>
+        </button>
       </div>
-      <div class="server-strip" id="rosterServerControls">
+
+      <div class="server-strip" id="singleServerControls">
         <div class="chips" id="serverPills" role="group" aria-label="Select server"></div>
         <select class="input" id="serverDropdown" aria-label="Jump to server" hidden></select>
         <select class="input" id="historySelect" aria-label="Server snapshot date" title="Server snapshot date"></select>
@@ -256,9 +296,60 @@
       </div>
     </div>
 
-    <!-- ==================== MODE 1: SINGLE-SERVER ROSTER ==================== -->
+    <!-- ==================== SHARED INLINE COMPARE DOCK ==================== -->
+    <section class="cmp-dock" id="compareDock" hidden>
+      <div class="cmp-dock-top">
+        <div class="seg" role="group" aria-label="Compare scope" id="cmpScopeSeg">
+          <button type="button" data-cmpscope="server" aria-pressed="true">Servers</button>
+          <button type="button" data-cmpscope="alliance" aria-pressed="false">Alliances</button>
+          <button type="button" data-cmpscope="player" aria-pressed="false" id="cmpScopePlayerBtn">Players</button>
+        </div>
+        <span class="muted" style="font-size:12px;">Side A &amp; Side B each track their own server snapshot date</span>
+      </div>
+      <div class="cmp-dock-grid">
+        <div class="side-box a">
+          <div class="side-head">
+            <span class="side-tag">Side A</span>
+            <span class="side-stamp" id="dockStampA">—</span>
+          </div>
+          <div class="side-row">
+            <select class="input" id="dockSrvA" aria-label="Side A server"></select>
+            <select class="input" id="dockDateA" aria-label="Side A snapshot"></select>
+          </div>
+          <div class="side-row" id="dockAllianceRowA" hidden>
+            <select class="input" id="dockAllianceA" aria-label="Side A alliance"></select>
+          </div>
+          <div class="side-row" id="dockPlayerRowA" hidden>
+            <input class="input" id="dockPlayerSearchA" type="search" placeholder="Filter players on Side A…">
+            <select class="input" id="dockPlayerA" aria-label="Side A player"></select>
+          </div>
+        </div>
+
+        <div class="side-box b">
+          <div class="side-head">
+            <span class="side-tag">Side B</span>
+            <span class="side-stamp" id="dockStampB">—</span>
+          </div>
+          <div class="side-row">
+            <select class="input" id="dockSrvB" aria-label="Side B server"></select>
+            <select class="input" id="dockDateB" aria-label="Side B snapshot"></select>
+          </div>
+          <div class="side-row" id="dockAllianceRowB" hidden>
+            <select class="input" id="dockAllianceB" aria-label="Side B alliance"></select>
+          </div>
+          <div class="side-row" id="dockPlayerRowB" hidden>
+            <input class="input" id="dockPlayerSearchB" type="search" placeholder="Filter players on Side B…">
+            <select class="input" id="dockPlayerB" aria-label="Side B player"></select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 1: ROSTER (SINGLE OR COMPARE) ==================== -->
     <div id="viewRoster">
-      <section class="kpi-grid" aria-label="Server summary">
+      <div id="rosterCompareStrip" hidden></div>
+
+      <section class="kpi-grid" id="singleKpiGrid" aria-label="Server summary">
         <div class="tile">
           <img class="tile-ico" src="../assets/ui/world.webp" alt="">
           <div><small>Server Snapshot</small><b id="kpiServer">—</b><span class="sub" id="kpiCaptured">—</span></div>
@@ -277,7 +368,7 @@
         </div>
       </section>
 
-      <div class="controls">
+      <div class="controls" id="rosterFilterControls">
         <label class="search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <input class="input" id="search" type="search" placeholder="Search player, ID, or alliance…">
@@ -300,93 +391,47 @@
         </select>
       </div>
 
-      <div class="section-head">
-        <h2 id="alliancesHeading">Top Alliances</h2>
-        <span>Click a card to filter · click a player name to compare</span>
-      </div>
-      <section id="allianceGrid" class="alliance-grid"></section>
+      <!-- Single-server roster layout -->
+      <div id="rosterSingleBody">
+        <div class="section-head">
+          <h2 id="alliancesHeading">Top Alliances</h2>
+          <span>Click a card to filter · click a player to compare</span>
+        </div>
+        <section id="allianceGrid" class="alliance-grid"></section>
 
-      <section class="card table-card">
-        <div class="table-head-bar">
-          <h3>
-            <img src="../assets/ui/duel.webp" alt="" width="18" height="18">
-            <span id="tableTitle">Players</span>
-            <span class="faint num" id="tableCount"></span>
-          </h3>
-          <button class="link-btn" id="clearFilterBtn" type="button" hidden>Clear alliance filter</button>
-        </div>
-        <div class="table-scroll">
-          <table class="roster">
-            <thead>
-              <tr>
-                <th class="num">#</th>
-                <th class="sortable" data-sort="name">Player</th>
-                <th>Alliance</th>
-                <th class="sortable" data-sort="rank">Role</th>
-                <th class="num sortable" data-sort="hq">HQ</th>
-                <th class="num sortable" data-sort="power">Combat Power</th>
-                <th class="num sortable" data-sort="kills">Kills</th>
-              </tr>
-            </thead>
-            <tbody id="memberRows"><tr><td colspan="7" class="empty">Loading server roster…</td></tr></tbody>
-          </table>
-        </div>
-      </section>
+        <section class="card table-card">
+          <div class="table-head-bar">
+            <h3>
+              <img src="../assets/ui/duel.webp" alt="" width="18" height="18">
+              <span id="tableTitle">Players</span>
+              <span class="faint num" id="tableCount"></span>
+            </h3>
+            <button class="link-btn" id="clearFilterBtn" type="button" hidden>Clear alliance filter</button>
+          </div>
+          <div class="table-scroll">
+            <table class="roster">
+              <thead>
+                <tr>
+                  <th class="num">#</th>
+                  <th class="sortable" data-sort="name">Player</th>
+                  <th>Alliance</th>
+                  <th class="sortable" data-sort="rank">Role</th>
+                  <th class="num sortable" data-sort="hq">HQ</th>
+                  <th class="num sortable" data-sort="power">Combat Power</th>
+                  <th class="num sortable" data-sort="kills">Kills</th>
+                </tr>
+              </thead>
+              <tbody id="memberRows"><tr><td colspan="7" class="empty">Loading server roster…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- Side-by-side roster comparison layout (shown when Compare is ON) -->
+      <div id="rosterCompareBody" hidden></div>
     </div>
 
-    <!-- ==================== MODE 2: COMPARE ==================== -->
-    <div id="viewCompare" hidden>
-      <div class="mode-bar" style="margin-top:4px;">
-        <div class="seg" role="group" aria-label="Compare type" id="cmpTypeSeg">
-          <button type="button" data-cmptype="server" aria-pressed="true">Servers</button>
-          <button type="button" data-cmptype="alliance" aria-pressed="false">Alliances</button>
-          <button type="button" data-cmptype="player" aria-pressed="false">Players</button>
-        </div>
-        <span class="muted" style="font-size:12.5px;">Each side uses its own server snapshot timestamp</span>
-      </div>
-
-      <div class="cmp-pickers">
-        <div class="picker-card side-a">
-          <div class="picker-head">
-            <span class="picker-label">Side A</span>
-            <span class="picker-meta" id="cmpMetaA">—</span>
-          </div>
-          <div class="picker-row">
-            <select class="input" id="cmpSrvA" aria-label="Side A server"></select>
-            <select class="input" id="cmpDateA" aria-label="Side A snapshot"></select>
-          </div>
-          <div class="picker-row" id="cmpAllianceRowA" hidden>
-            <select class="input" id="cmpAllianceA" aria-label="Side A alliance"></select>
-          </div>
-          <div class="picker-row" id="cmpPlayerRowA" hidden>
-            <input class="input" id="cmpPlayerSearchA" type="search" placeholder="Filter players on Side A…">
-            <select class="input" id="cmpPlayerA" aria-label="Side A player"></select>
-          </div>
-        </div>
-
-        <div class="picker-card side-b">
-          <div class="picker-head">
-            <span class="picker-label">Side B</span>
-            <span class="picker-meta" id="cmpMetaB">—</span>
-          </div>
-          <div class="picker-row">
-            <select class="input" id="cmpSrvB" aria-label="Side B server"></select>
-            <select class="input" id="cmpDateB" aria-label="Side B snapshot"></select>
-          </div>
-          <div class="picker-row" id="cmpAllianceRowB" hidden>
-            <select class="input" id="cmpAllianceB" aria-label="Side B alliance"></select>
-          </div>
-          <div class="picker-row" id="cmpPlayerRowB" hidden>
-            <input class="input" id="cmpPlayerSearchB" type="search" placeholder="Filter players on Side B…">
-            <select class="input" id="cmpPlayerB" aria-label="Side B player"></select>
-          </div>
-        </div>
-      </div>
-
-      <div id="cmpResults"></div>
-    </div>
-
-    <!-- ==================== MODE 3: TRENDS ==================== -->
+    <!-- ==================== VIEW 2: TRENDS (SINGLE OR COMPARE) ==================== -->
     <div id="viewTrends" hidden>
       <div class="mode-bar" style="margin-top:4px;">
         <div class="seg" role="group" aria-label="Trend scope" id="trendScopeSeg">
@@ -395,8 +440,7 @@
           <button type="button" data-tscope="diff" aria-pressed="false">Snapshot Diff &amp; Movement</button>
         </div>
         <div class="chips">
-          <select class="input" id="trendSrv" aria-label="Trend server"></select>
-          <select class="input" id="trendAlliance" aria-label="Trend alliance" hidden></select>
+          <select class="input" id="trendAllianceSingle" aria-label="Trend alliance" hidden></select>
           <select class="input" id="trendMetric" aria-label="Trend metric">
             <option value="total_power">Total Power</option>
             <option value="total_kills">Total Kills</option>
@@ -439,26 +483,21 @@
 
     const cache = { snaps: new Map(), trends: new Map() };
     const state = {
-      mode: "roster",
+      mode: "roster",         // "roster" | "trends"
+      compareOn: false,       // overlays comparing onto Roster and Trends
+      cmpScope: "server",     // "server" | "alliance" | "player"
       catalog: null,
-      server: "",
-      date: "latest",
-      currentSnap: null,
-      allianceId: "",
-      role: "",
-      query: "",
-      sort: "power",
-      cmpType: "server",
-      cmp: {
-        srvA: "", dateA: "latest", allianceA: "", playerA: "", searchA: "",
-        srvB: "", dateB: "latest", allianceB: "", playerB: "", searchB: "",
-      },
-      trendScope: "server",
-      trendSrv: "",
-      trendAlliance: "",
+      // Primary side (Side A)
+      srvA: "", dateA: "latest", allianceA: "", playerA: "", searchA: "",
+      // Secondary side (Side B, used when compareOn)
+      srvB: "", dateB: "latest", allianceB: "", playerB: "", searchB: "",
+      // Shared table filters
+      role: "", query: "", sort: "power",
+      // Trends sub-options
+      trendScope: "server",   // "server" | "alliance" | "diff"
       trendMetric: "total_power",
-      diffFrom: "",
-      diffTo: "",
+      diffFromA: "", diffToA: "",
+      diffFromB: "", diffToB: "",
     };
 
     async function fetchJsonFresh(url) {
@@ -516,86 +555,12 @@
       return `<span class="faint">—</span>`;
     }
 
-    async function init() {
-      try {
-        state.catalog = await fetchJsonFresh("../data/rosters/catalog.json");
-      } catch (_) {
-        document.getElementById("memberRows").innerHTML = '<tr><td colspan="7" class="empty">Waiting for server roster archive.</td></tr>';
-        return;
-      }
-
-      const servers = state.catalog?.servers || [];
-      if (!servers.length) {
-        document.getElementById("memberRows").innerHTML = '<tr><td colspan="7" class="empty">No server snapshots published yet.</td></tr>';
-        return;
-      }
-
-      document.getElementById("headerServerCount").textContent = `${servers.length} Server${servers.length === 1 ? "" : "s"} Tracked`;
-      document.getElementById("svsLeftLabel").textContent = `S${servers[0].server_id}`;
-      document.getElementById("svsRightLabel").textContent = `S${(servers[1] || servers[0]).server_id}`;
-
-      state.server = servers[0].server_id;
-      state.cmp.srvA = servers[0].server_id;
-      state.cmp.srvB = (servers[1] || servers[0]).server_id;
-      state.trendSrv = servers[0].server_id;
-
-      renderServerSelector();
-      await selectServer(state.server, "latest");
-    }
-
-    function renderServerSelector() {
-      const servers = state.catalog?.servers || [];
-      const pills = document.getElementById("serverPills");
-      const dd = document.getElementById("serverDropdown");
-      if (servers.length <= 8) {
-        pills.hidden = false;
-        dd.hidden = true;
-        pills.innerHTML = servers.map(s => {
-          const pressed = String(s.server_id) === String(state.server) ? "true" : "false";
-          return `<button class="chip" type="button" aria-pressed="${pressed}" data-srv="${esc(s.server_id)}" title="Latest capture: ${esc(s.captured_at_et || s.latest_date)}">
-            <span>S${esc(s.server_id)}</span>
-            <span class="sub-date">${esc(s.latest_date || "")}</span>
-          </button>`;
-        }).join("");
-        pills.querySelectorAll("button").forEach(b => b.onclick = () => selectServer(b.dataset.srv, "latest"));
-      } else {
-        pills.hidden = true;
-        dd.hidden = false;
-        dd.innerHTML = servers.map(s =>
-          `<option value="${esc(s.server_id)}" ${String(s.server_id) === String(state.server) ? "selected" : ""}>Server ${esc(s.server_id)} (${esc(s.latest_date)})</option>`
-        ).join("");
-        dd.onchange = e => selectServer(e.target.value, "latest");
-      }
-    }
-
-    async function selectServer(sid, date = "latest") {
-      state.server = String(sid);
-      state.date = date;
-      state.allianceId = "";
-      renderServerSelector();
-
-      const meta = getServerMeta(sid);
-      const histSel = document.getElementById("historySelect");
-      const hist = meta?.history || [];
-      histSel.innerHTML = `<option value="latest">S${esc(sid)} Latest (${esc(meta?.latest_date || "—")})</option>` +
-        hist.map(d => `<option value="${esc(d)}" ${date === d ? "selected" : ""}>S${esc(sid)} · ${esc(d)}</option>`).join("");
-
-      document.getElementById("memberRows").innerHTML = '<tr><td colspan="7" class="empty">Loading Server ' + esc(sid) + '…</td></tr>';
-      try {
-        state.currentSnap = await loadServerSnap(sid, date);
-        renderRoster();
-      } catch (_) {
-        document.getElementById("memberRows").innerHTML = `<tr><td colspan="7" class="empty">Failed to load Server ${esc(sid)} snapshot.</td></tr>`;
-      }
-    }
-
-    function filteredMembers() {
-      const snap = state.currentSnap;
+    function filterMembersForSnap(snap, allianceId) {
       if (!snap) return [];
       const q = state.query.trim().toLowerCase();
       const rows = [];
       for (const a of (snap.alliances || [])) {
-        if (state.allianceId && String(a.union_id) !== state.allianceId) continue;
+        if (allianceId && String(a.union_id) !== String(allianceId)) continue;
         for (const m of (a.members || [])) {
           if (state.role && (m.rank_label || "") !== state.role) continue;
           if (q) {
@@ -615,12 +580,334 @@
       return rows;
     }
 
-    function renderRoster() {
-      const snap = state.currentSnap;
-      if (!snap) return;
+    function cmpBarRow(title, icon, valA, valB, formatter = fmtShort, higherBetter = true) {
+      const a = Number(valA || 0), b = Number(valB || 0);
+      const max = Math.max(a, b, 1);
+      const pctA = Math.max(2, Math.round((a / max) * 100));
+      const pctB = Math.max(2, Math.round((b / max) * 100));
+      const diff = a - b;
+      const pctDiff = b ? ((diff / b) * 100) : 0;
+      const deltaText = diff === 0 ? "Even" :
+        `${diff > 0 ? "+" : ""}${formatter(diff)}${b ? ` (${diff > 0 ? "+" : ""}${pctDiff.toFixed(1)}%)` : ""}`;
+      const cls = diff === 0 ? "" : ((diff > 0) === higherBetter ? "pos" : "neg");
+      return `<div class="cmp-metric">
+        <div class="cmp-metric-head">
+          <span class="cmp-metric-title">${icon ? `<img src="${icon}" alt="">` : ""}${esc(title)}</span>
+          <span class="cmp-delta ${cls}">${esc(deltaText)}</span>
+        </div>
+        <div class="cmp-vals">
+          <div class="cmp-val-a" title="${fmt(a)}">${esc(formatter(a))}</div>
+          <div class="cmp-vs">vs</div>
+          <div class="cmp-val-b" title="${fmt(b)}">${esc(formatter(b))}</div>
+        </div>
+        <div class="cmp-bars">
+          <div class="bar-track left"><div class="bar-fill-a" style="width:${pctA}%"></div></div>
+          <div class="bar-track"><div class="bar-fill-b" style="width:${pctB}%"></div></div>
+        </div>
+      </div>`;
+    }
+
+    async function init() {
+      try {
+        state.catalog = await fetchJsonFresh("../data/rosters/catalog.json");
+      } catch (_) {
+        document.getElementById("memberRows").innerHTML = '<tr><td colspan="7" class="empty">Waiting for server roster archive.</td></tr>';
+        return;
+      }
+
+      const servers = state.catalog?.servers || [];
+      if (!servers.length) {
+        document.getElementById("memberRows").innerHTML = '<tr><td colspan="7" class="empty">No server snapshots published yet.</td></tr>';
+        return;
+      }
+
+      document.getElementById("headerServerCount").textContent = `${servers.length} Server${servers.length === 1 ? "" : "s"} Tracked`;
+      state.srvA = servers[0].server_id;
+      state.srvB = (servers[1] || servers[0]).server_id;
+      await renderAll();
+    }
+
+    function renderSingleServerBar() {
+      const servers = state.catalog?.servers || [];
+      const bar = document.getElementById("singleServerControls");
+      bar.hidden = state.compareOn;
+      document.getElementById("historySelect").hidden = state.mode !== "roster";
+      document.getElementById("csvBtn").hidden = state.mode !== "roster";
+
+      const pills = document.getElementById("serverPills");
+      const dd = document.getElementById("serverDropdown");
+      if (servers.length <= 8) {
+        pills.hidden = false;
+        dd.hidden = true;
+        pills.innerHTML = servers.map(s => {
+          const pressed = String(s.server_id) === String(state.srvA) ? "true" : "false";
+          return `<button class="chip" type="button" aria-pressed="${pressed}" data-srv="${esc(s.server_id)}" title="Latest capture: ${esc(s.captured_at_et || s.latest_date)}">
+            <span>S${esc(s.server_id)}</span>
+            <span class="sub-date">${esc(s.latest_date || "")}</span>
+          </button>`;
+        }).join("");
+        pills.querySelectorAll("button").forEach(b => b.onclick = async () => {
+          state.srvA = b.dataset.srv;
+          state.dateA = "latest";
+          state.allianceA = "";
+          await renderAll();
+        });
+      } else {
+        pills.hidden = true;
+        dd.hidden = false;
+        dd.innerHTML = servers.map(s =>
+          `<option value="${esc(s.server_id)}" ${String(s.server_id) === String(state.srvA) ? "selected" : ""}>Server ${esc(s.server_id)} (${esc(s.latest_date)})</option>`
+        ).join("");
+      }
+
+      const meta = getServerMeta(state.srvA);
+      const histSel = document.getElementById("historySelect");
+      const hist = meta?.history || [];
+      histSel.innerHTML = `<option value="latest">S${esc(state.srvA)} Latest (${esc(meta?.latest_date || "—")})</option>` +
+        hist.map(d => `<option value="${esc(d)}" ${state.dateA === d ? "selected" : ""}>S${esc(state.srvA)} · ${esc(d)}</option>`).join("");
+    }
+
+    function syncCompareDock(snapA, snapB) {
+      const dock = document.getElementById("compareDock");
+      dock.hidden = !state.compareOn;
+      if (!state.compareOn) return;
+
+      const isTrends = state.mode === "trends";
+      // In Trends mode, scope follows trendScope (server or alliance; no player trend yet)
+      const effectiveScope = isTrends ? (state.trendScope === "alliance" ? "alliance" : "server") : state.cmpScope;
+      document.getElementById("cmpScopePlayerBtn").hidden = isTrends;
+      document.querySelectorAll("#cmpScopeSeg button").forEach(b => {
+        b.setAttribute("aria-pressed", String(b.dataset.cmpscope === effectiveScope));
+      });
+
+      const servers = state.catalog?.servers || [];
+      for (const [side, snap] of [["A", snapA], ["B", snapB]]) {
+        const curSrv = state[`srv${side}`];
+        const curDate = state[`date${side}`];
+        const srvSel = document.getElementById(`dockSrv${side}`);
+        srvSel.innerHTML = servers.map(s =>
+          `<option value="${esc(s.server_id)}" ${String(s.server_id) === String(curSrv) ? "selected" : ""}>Server ${esc(s.server_id)} (${esc(s.latest_date)})</option>`
+        ).join("");
+
+        const meta = getServerMeta(curSrv);
+        const dateSel = document.getElementById(`dockDate${side}`);
+        dateSel.hidden = isTrends;
+        dateSel.innerHTML = `<option value="latest">Latest (${esc(meta?.latest_date || "—")})</option>` +
+          (meta?.history || []).map(d => `<option value="${esc(d)}" ${curDate === d ? "selected" : ""}>${esc(d)}</option>`).join("");
+
+        document.getElementById(`dockStamp${side}`).textContent = isTrends
+          ? `S${curSrv} · ${(meta?.history || []).length} snapshot${(meta?.history || []).length === 1 ? "" : "s"} (latest ${meta?.latest_date || "—"})`
+          : `S${snap.server_id} · ${snap.captured_at_et || snap.snapshot_date}`;
+
+        const aRow = document.getElementById(`dockAllianceRow${side}`);
+        const pRow = document.getElementById(`dockPlayerRow${side}`);
+        aRow.hidden = effectiveScope !== "alliance";
+        pRow.hidden = effectiveScope !== "player";
+
+        if (effectiveScope === "alliance") {
+          const list = snap.alliances || [];
+          if (!list.some(a => String(a.union_id) === String(state[`alliance${side}`]))) {
+            state[`alliance${side}`] = list[side === "B" && snapA === snapB && list[1] ? 1 : 0]?.union_id || "";
+          }
+          document.getElementById(`dockAlliance${side}`).innerHTML = list.map(a =>
+            `<option value="${esc(a.union_id)}" ${String(a.union_id) === String(state[`alliance${side}`]) ? "selected" : ""}>#${a.power_rank} [${esc(a.tag)}] ${esc(a.name)} (${fmtShort(a.battle_power)})</option>`
+          ).join("");
+        }
+
+        if (effectiveScope === "player") {
+          const all = flattenPlayers(snap);
+          const q = (state[`search${side}`] || "").trim().toLowerCase();
+          const filtered = q ? all.filter(p => `${p.name} ${p.player_id} ${p._tag}`.toLowerCase().includes(q)) : all;
+          if (!filtered.some(p => String(p.player_id) === String(state[`player${side}`]))) {
+            state[`player${side}`] = filtered[side === "B" && snapA === snapB && filtered[1] ? 1 : 0]?.player_id || "";
+          }
+          document.getElementById(`dockPlayer${side}`).innerHTML = filtered.slice(0, 250).map(p =>
+            `<option value="${esc(p.player_id)}" ${String(p.player_id) === String(state[`player${side}`]) ? "selected" : ""}>${esc(p.name)} [${esc(p._tag)}] · ${fmtShort(p.battle_power)}</option>`
+          ).join("");
+        }
+      }
+    }
+
+    async function renderAll() {
+      document.querySelectorAll("#modeSeg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === state.mode)));
+      const cmpBtn = document.getElementById("compareToggle");
+      cmpBtn.setAttribute("aria-pressed", String(state.compareOn));
+      document.getElementById("compareToggleLabel").textContent = state.compareOn ? "Comparing" : "Compare";
+      document.getElementById("viewRoster").hidden = state.mode !== "roster";
+      document.getElementById("viewTrends").hidden = state.mode !== "trends";
+
+      document.getElementById("svsLeftLabel").textContent = `S${state.srvA}`;
+      document.getElementById("svsRightLabel").textContent = `S${state.srvB}`;
+
+      renderSingleServerBar();
+
+      const snapA = await loadServerSnap(state.srvA, state.dateA);
+      const snapB = state.compareOn ? await loadServerSnap(state.srvB, state.dateB) : null;
+      syncCompareDock(snapA, snapB);
+
+      if (state.mode === "roster") {
+        renderRosterView(snapA, snapB);
+      } else {
+        await renderTrendsView(snapA, snapB);
+      }
+    }
+
+    function renderRosterView(snapA, snapB) {
+      const isCmp = state.compareOn && !!snapB;
+      document.getElementById("singleKpiGrid").hidden = isCmp;
+      document.getElementById("rosterSingleBody").hidden = isCmp;
+      document.getElementById("rosterCompareStrip").hidden = !isCmp;
+      document.getElementById("rosterCompareBody").hidden = !isCmp;
+      document.getElementById("allianceSelect").hidden = isCmp;
+      document.getElementById("rosterFilterControls").hidden = isCmp && state.cmpScope === "player";
+
+      if (!isCmp) {
+        renderSingleRoster(snapA);
+        return;
+      }
+
+      document.getElementById("footerStamp").textContent =
+        `S${snapA.server_id} (${snapA.captured_at_et || snapA.snapshot_date}) vs S${snapB.server_id} (${snapB.captured_at_et || snapB.snapshot_date})`;
+
+      const strip = document.getElementById("rosterCompareStrip");
+      const body = document.getElementById("rosterCompareBody");
+
+      if (state.cmpScope === "server") {
+        const mA = flattenPlayers(snapA), mB = flattenPlayers(snapB);
+        const avgA = mA.length ? Math.round(mA.reduce((s, m) => s + (m.battle_power || 0), 0) / mA.length) : 0;
+        const avgB = mB.length ? Math.round(mB.reduce((s, m) => s + (m.battle_power || 0), 0) / mB.length) : 0;
+        const top10A = mA.slice(0, 10).reduce((s, m) => s + (m.battle_power || 0), 0);
+        const top10B = mB.slice(0, 10).reduce((s, m) => s + (m.battle_power || 0), 0);
+
+        strip.innerHTML = `<div class="cmp-strip">
+          ${cmpBarRow("Total Alliance Power", "../assets/ui/power.webp", snapA.total_power, snapB.total_power)}
+          ${cmpBarRow("Top-10 Player Power", "../assets/heroes/ui/star.webp", top10A, top10B)}
+          ${cmpBarRow("Combined Kills", "../assets/ui/duel.webp", snapA.total_kills, snapB.total_kills)}
+          ${cmpBarRow("HQ 30+ Players", "../assets/buildings/1001.webp", snapA.hq30_count, snapB.hq30_count, fmt)}
+          ${cmpBarRow("Avg Member Power", "../assets/ui/power.webp", avgA, avgB)}
+          ${cmpBarRow("Roster Members", "../assets/ui/world.webp", snapA.total_members, snapB.total_members, fmt)}
+        </div>`;
+
+        const rowsA = filterMembersForSnap(snapA, "");
+        const rowsB = filterMembersForSnap(snapB, "");
+        body.innerHTML = `<div class="split-2">
+          ${renderCompareColumn("a", snapA, snapA.alliances || [], rowsA, null)}
+          ${renderCompareColumn("b", snapB, snapB.alliances || [], rowsB, null)}
+        </div>`;
+        wireCompareColumnClicks(body);
+        return;
+      }
+
+      if (state.cmpScope === "alliance") {
+        const aA = (snapA.alliances || []).find(a => String(a.union_id) === String(state.allianceA));
+        const aB = (snapB.alliances || []).find(a => String(a.union_id) === String(state.allianceB));
+        if (!aA || !aB) {
+          strip.innerHTML = "";
+          body.innerHTML = '<div class="card empty">Select an alliance on Side A and Side B to compare.</div>';
+          return;
+        }
+        const avgA = aA.member_count ? Math.round((aA.member_power_sum || aA.battle_power) / aA.member_count) : 0;
+        const avgB = aB.member_count ? Math.round((aB.member_power_sum || aB.battle_power) / aB.member_count) : 0;
+        const top5A = (aA.members || []).slice(0, 5).reduce((s, m) => s + (m.battle_power || 0), 0);
+        const top5B = (aB.members || []).slice(0, 5).reduce((s, m) => s + (m.battle_power || 0), 0);
+
+        strip.innerHTML = `<div class="cmp-strip">
+          ${cmpBarRow("Alliance Power", "../assets/ui/power.webp", aA.battle_power, aB.battle_power)}
+          ${cmpBarRow("Top-5 Member Power", "../assets/heroes/ui/star.webp", top5A, top5B)}
+          ${cmpBarRow("Avg Member Power", "../assets/ui/power.webp", avgA, avgB)}
+          ${cmpBarRow("Combined Kills", "../assets/ui/duel.webp", aA.total_kills, aB.total_kills)}
+          ${cmpBarRow("HQ 30+ Members", "../assets/buildings/1001.webp", aA.hq30_count, aB.hq30_count, fmt)}
+          ${cmpBarRow("Members", "../assets/ui/world.webp", aA.member_count, aB.member_count, fmt)}
+        </div>`;
+
+        const rowsA = filterMembersForSnap(snapA, aA.union_id);
+        const rowsB = filterMembersForSnap(snapB, aB.union_id);
+        body.innerHTML = `<div class="split-2">
+          ${renderCompareColumn("a", snapA, [], rowsA, aA)}
+          ${renderCompareColumn("b", snapB, [], rowsB, aB)}
+        </div>`;
+        wireCompareColumnClicks(body);
+        return;
+      }
+
+      // Player compare inside Roster view
+      const pA = flattenPlayers(snapA).find(p => String(p.player_id) === String(state.playerA));
+      const pB = flattenPlayers(snapB).find(p => String(p.player_id) === String(state.playerB));
+      if (!pA || !pB) {
+        strip.innerHTML = "";
+        body.innerHTML = '<div class="card empty">Select two players above to compare.</div>';
+        return;
+      }
+      strip.innerHTML = `<div class="split-2" style="margin-bottom:12px;">
+        <div class="tile" style="border-left:3px solid var(--accent);"><img class="tile-ico" src="../assets/heroes/ui/star.webp" alt=""><div><small>Side A · S${esc(pA._srv)} (${esc(snapA.captured_at_et || snapA.snapshot_date)})</small><b>${esc(pA.name)}</b><span class="sub">[${esc(pA._tag)}] ${esc(pA._aname)} · ${esc(pA.rank_label || "Member")}</span></div></div>
+        <div class="tile" style="border-left:3px solid var(--ur);"><img class="tile-ico" src="../assets/heroes/ui/star_red.webp" alt=""><div><small>Side B · S${esc(pB._srv)} (${esc(snapB.captured_at_et || snapB.snapshot_date)})</small><b>${esc(pB.name)}</b><span class="sub">[${esc(pB._tag)}] ${esc(pB._aname)} · ${esc(pB.rank_label || "Member")}</span></div></div>
+      </div>
+      <div class="cmp-strip">
+        ${cmpBarRow("Combat Power", "../assets/ui/power.webp", pA.battle_power, pB.battle_power)}
+        ${cmpBarRow("Total Kills", "../assets/ui/duel.webp", pA.kill_count, pB.kill_count)}
+        ${cmpBarRow("HQ Level", "../assets/buildings/1001.webp", hqOf(pA), hqOf(pB), fmt)}
+      </div>`;
+      body.innerHTML = "";
+    }
+
+    function renderCompareColumn(side, snap, alliances, members, activeAlliance) {
+      const label = activeAlliance
+        ? `[S${snap.server_id}] [${activeAlliance.tag}] ${activeAlliance.name}`
+        : `Server ${snap.server_id} (${alliances.length} alliances)`;
+      const stamp = snap.captured_at_et || snap.snapshot_date;
+      const allianceMini = alliances.length ? `
+        <div class="card table-card" style="margin-bottom:12px;">
+          <div class="table-head-bar"><h3>Top Alliances · S${esc(snap.server_id)}</h3><span class="faint">Click to compare alliances</span></div>
+          <div class="table-scroll" style="max-height:260px;"><table class="roster"><tbody>
+            ${alliances.map(a => `<tr class="cmp-alliance-row" data-side="${side}" data-uid="${esc(a.union_id)}" style="cursor:pointer;">
+              <td>${rankPillHtml(a.power_rank)}</td>
+              <td><b>[${esc(a.tag)}]</b> <span class="muted">${esc(a.name)}</span></td>
+              <td class="num muted">${a.member_count}</td>
+              <td class="num" title="${fmt(a.battle_power)}"><b>${fmtShort(a.battle_power)}</b></td>
+            </tr>`).join("")}
+          </tbody></table></div>
+        </div>` : "";
+
+      return `<div class="split-col">
+        <div class="split-col-head ${side}"><b>${esc(label)}</b><span>${esc(stamp)}</span></div>
+        ${allianceMini}
+        <div class="card table-card">
+          <div class="table-head-bar"><h3>Players <span class="faint num">(${fmt(members.length)})</span></h3></div>
+          <div class="table-scroll" style="max-height:54vh;"><table class="roster">
+            <thead><tr><th class="num">#</th><th>Player</th>${activeAlliance ? "" : "<th>Alliance</th>"}<th>Role</th><th class="num">HQ</th><th class="num">Power</th><th class="num">Kills</th></tr></thead>
+            <tbody>${members.slice(0, 150).map((m, i) => `<tr>
+              <td class="num faint">${i + 1}</td>
+              <td><button class="player-btn cmp-player-pick" type="button" data-side="${side}" data-pid="${esc(m.player_id)}">${esc(m.name)}</button></td>
+              ${activeAlliance ? "" : `<td class="alliance-cell"><b>[${esc(m._tag)}]</b></td>`}
+              <td>${roleBadgeHtml(m.rank_label)}</td>
+              <td class="num">${hqOf(m)}</td>
+              <td class="num" title="${fmt(m.battle_power)}"><b>${fmtShort(m.battle_power)}</b></td>
+              <td class="num muted" title="${fmt(m.kill_count)}">${fmtShort(m.kill_count)}</td>
+            </tr>`).join("") || `<tr><td colspan="${activeAlliance ? 6 : 7}" class="empty">No matching players.</td></tr>`}</tbody>
+          </table></div>
+        </div>
+      </div>`;
+    }
+
+    function wireCompareColumnClicks(root) {
+      root.querySelectorAll(".cmp-alliance-row").forEach(tr => tr.onclick = async () => {
+        const s = tr.dataset.side === "b" ? "B" : "A";
+        state.cmpScope = "alliance";
+        state[`alliance${s}`] = tr.dataset.uid;
+        await renderAll();
+      });
+      root.querySelectorAll(".cmp-player-pick").forEach(btn => btn.onclick = async () => {
+        const s = btn.dataset.side === "b" ? "B" : "A";
+        state.cmpScope = "player";
+        state[`player${s}`] = btn.dataset.pid;
+        await renderAll();
+      });
+    }
+
+    function renderSingleRoster(snap) {
       const alliances = snap.alliances || [];
-      const selectedAlliance = alliances.find(a => String(a.union_id) === state.allianceId) || null;
-      const members = filteredMembers();
+      const selectedAlliance = alliances.find(a => String(a.union_id) === String(state.allianceA)) || null;
+      const members = filterMembersForSnap(snap, state.allianceA);
 
       const totalPower = members.reduce((s, m) => s + Number(m.battle_power || 0), 0);
       const avgPower = members.length ? Math.round(totalPower / members.length) : 0;
@@ -641,11 +928,11 @@
 
       const sel = document.getElementById("allianceSelect");
       sel.innerHTML = `<option value="">All alliances (${alliances.length})</option>` +
-        alliances.map(a => `<option value="${esc(a.union_id)}" ${state.allianceId === String(a.union_id) ? "selected" : ""}>#${a.power_rank || "—"} [${esc(a.tag)}] ${esc(a.name)} (${a.member_count})</option>`).join("");
+        alliances.map(a => `<option value="${esc(a.union_id)}" ${String(state.allianceA) === String(a.union_id) ? "selected" : ""}>#${a.power_rank || "—"} [${esc(a.tag)}] ${esc(a.name)} (${a.member_count})</option>`).join("");
 
       const grid = document.getElementById("allianceGrid");
       grid.innerHTML = alliances.map(a => {
-        const isSel = state.allianceId === String(a.union_id);
+        const isSel = String(state.allianceA) === String(a.union_id);
         const capMax = Math.max(a.max_member_count || 100, a.member_count || 1);
         const pct = Math.min(100, Math.round(((a.member_count || 0) / capMax) * 100));
         const cls = ["acard", a.power_rank === 1 ? "top1" : (a.power_rank === 2 ? "top2" : ""), isSel ? "selected" : ""].filter(Boolean).join(" ");
@@ -664,8 +951,8 @@
         </button>`;
       }).join("");
       grid.querySelectorAll(".acard").forEach(el => el.onclick = () => {
-        state.allianceId = state.allianceId === el.dataset.uid ? "" : el.dataset.uid;
-        renderRoster();
+        state.allianceA = String(state.allianceA) === el.dataset.uid ? "" : el.dataset.uid;
+        renderSingleRoster(snap);
       });
 
       document.getElementById("tableTitle").textContent = selectedAlliance
@@ -684,7 +971,7 @@
       tbody.innerHTML = members.map((m, i) => `
         <tr>
           <td class="num faint">${i + 1}</td>
-          <td><button class="player-btn" type="button" data-pid="${esc(m.player_id)}" data-srv="${esc(m._srv)}" title="Compare this player">${esc(m.name)}</button></td>
+          <td><button class="player-btn" type="button" data-pid="${esc(m.player_id)}" title="Compare this player">${esc(m.name)}</button></td>
           <td class="alliance-cell"><b>[${esc(m._tag)}]</b> ${esc(m._aname)}</td>
           <td>${roleBadgeHtml(m.rank_label)}</td>
           <td class="num"><span class="hq-val"><img src="../assets/buildings/1001.webp" alt="">${hqOf(m)}</span></td>
@@ -694,326 +981,202 @@
       `).join("");
 
       tbody.querySelectorAll(".player-btn").forEach(btn => btn.onclick = async () => {
-        state.cmpType = "player";
-        state.cmp.srvA = btn.dataset.srv;
-        state.cmp.dateA = state.date;
-        state.cmp.playerA = btn.dataset.pid;
-        await setMode("compare");
+        state.compareOn = true;
+        state.cmpScope = "player";
+        state.playerA = btn.dataset.pid;
+        await renderAll();
       });
     }
 
-    /* ==================== COMPARE MODE ==================== */
-    function populateCompareServerSelects() {
-      const servers = state.catalog?.servers || [];
-      for (const side of ["A", "B"]) {
-        const srvSel = document.getElementById(`cmpSrv${side}`);
-        const curSrv = state.cmp[`srv${side}`] || servers[0]?.server_id || "";
-        srvSel.innerHTML = servers.map(s =>
-          `<option value="${esc(s.server_id)}" ${String(s.server_id) === String(curSrv) ? "selected" : ""}>Server ${esc(s.server_id)} (${esc(s.latest_date)})</option>`
-        ).join("");
-        const meta = getServerMeta(curSrv);
-        const dateSel = document.getElementById(`cmpDate${side}`);
-        const curDate = state.cmp[`date${side}`] || "latest";
-        dateSel.innerHTML = `<option value="latest">Latest (${esc(meta?.latest_date || "—")})</option>` +
-          (meta?.history || []).map(d => `<option value="${esc(d)}" ${curDate === d ? "selected" : ""}>${esc(d)}</option>`).join("");
-      }
-    }
+    /* ==================== TRENDS (SINGLE OR OVERLAY COMPARE) ==================== */
+    function renderMultiLineChartSvg(seriesList, formatter = fmtShort) {
+      const W = 780, H = 228, padL = 64, padR = 26, padT = 22, padB = 34;
+      const allDates = [...new Set(seriesList.flatMap(s => s.points.map(p => p.date)))].sort();
+      const allVals = seriesList.flatMap(s => s.points.map(p => Number(p.value || 0)));
+      if (!allDates.length) return '<div class="empty">No snapshot points available.</div>';
 
-    function cmpBarRow(title, icon, valA, valB, formatter = fmtShort, higherBetter = true) {
-      const a = Number(valA || 0), b = Number(valB || 0);
-      const max = Math.max(a, b, 1);
-      const pctA = Math.max(2, Math.round((a / max) * 100));
-      const pctB = Math.max(2, Math.round((b / max) * 100));
-      const diff = a - b;
-      const pctDiff = b ? ((diff / b) * 100) : 0;
-      const deltaText = diff === 0 ? "Even" :
-        `${diff > 0 ? "+" : ""}${formatter(diff)}${b ? ` (${diff > 0 ? "+" : ""}${pctDiff.toFixed(1)}%)` : ""}`;
-      const cls = diff === 0 ? "" : ((diff > 0) === higherBetter ? "pos" : "neg");
-      return `<div class="cmp-metric">
-        <div class="cmp-metric-head">
-          <span class="cmp-metric-title">${icon ? `<img src="${icon}" alt="">` : ""}${esc(title)}</span>
-          <span class="cmp-delta ${cls}">A vs B: ${esc(deltaText)}</span>
-        </div>
-        <div class="cmp-vals">
-          <div class="cmp-val-a" title="${fmt(a)}">${esc(formatter(a))}</div>
-          <div class="cmp-vs">vs</div>
-          <div class="cmp-val-b" title="${fmt(b)}">${esc(formatter(b))}</div>
-        </div>
-        <div class="cmp-bars">
-          <div class="bar-track left"><div class="bar-fill-a" style="width:${pctA}%"></div></div>
-          <div class="bar-track"><div class="bar-fill-b" style="width:${pctB}%"></div></div>
-        </div>
-      </div>`;
-    }
-
-    async function renderCompare() {
-      populateCompareServerSelects();
-      document.querySelectorAll("#cmpTypeSeg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cmptype === state.cmpType)));
-      const showA = state.cmpType === "alliance";
-      const showP = state.cmpType === "player";
-      for (const s of ["A", "B"]) {
-        document.getElementById(`cmpAllianceRow${s}`).hidden = !showA;
-        document.getElementById(`cmpPlayerRow${s}`).hidden = !showP;
-      }
-
-      const [snapA, snapB] = await Promise.all([
-        loadServerSnap(state.cmp.srvA, state.cmp.dateA),
-        loadServerSnap(state.cmp.srvB, state.cmp.dateB),
-      ]);
-      document.getElementById("svsLeftLabel").textContent = `S${snapA.server_id}`;
-      document.getElementById("svsRightLabel").textContent = `S${snapB.server_id}`;
-      document.getElementById("cmpMetaA").textContent = `S${snapA.server_id} · ${snapA.captured_at_et || snapA.snapshot_date}`;
-      document.getElementById("cmpMetaB").textContent = `S${snapB.server_id} · ${snapB.captured_at_et || snapB.snapshot_date}`;
-      document.getElementById("footerStamp").textContent = `S${snapA.server_id} (${snapA.captured_at_et || snapA.snapshot_date}) vs S${snapB.server_id} (${snapB.captured_at_et || snapB.snapshot_date})`;
-
-      const out = document.getElementById("cmpResults");
-
-      if (state.cmpType === "server") {
-        const mA = flattenPlayers(snapA), mB = flattenPlayers(snapB);
-        const avgPwrA = mA.length ? Math.round(mA.reduce((s, m) => s + (m.battle_power || 0), 0) / mA.length) : 0;
-        const avgPwrB = mB.length ? Math.round(mB.reduce((s, m) => s + (m.battle_power || 0), 0) / mB.length) : 0;
-        const top10A = mA.slice(0, 10).reduce((s, m) => s + (m.battle_power || 0), 0);
-        const top10B = mB.slice(0, 10).reduce((s, m) => s + (m.battle_power || 0), 0);
-        const top1A = snapA.alliances?.[0]?.battle_power || 0;
-        const top1B = snapB.alliances?.[0]?.battle_power || 0;
-
-        out.innerHTML = `<div class="cmp-rows">
-          ${cmpBarRow("Total Top-Alliance Power", "../assets/ui/power.webp", snapA.total_power, snapB.total_power)}
-          ${cmpBarRow("Top-10 Player Power", "../assets/heroes/ui/star.webp", top10A, top10B)}
-          ${cmpBarRow("#1 Alliance Power", "../assets/ui/power.webp", top1A, top1B)}
-          ${cmpBarRow("Combined Member Kills", "../assets/ui/duel.webp", snapA.total_kills, snapB.total_kills)}
-          ${cmpBarRow("HQ 30+ Players", "../assets/buildings/1001.webp", snapA.hq30_count, snapB.hq30_count, fmt)}
-          ${cmpBarRow("Average Member Power", "../assets/ui/power.webp", avgPwrA, avgPwrB)}
-          ${cmpBarRow("Total Roster Members", "../assets/ui/world.webp", snapA.total_members, snapB.total_members, fmt)}
-        </div>
-        <div class="cmp-split">
-          <div class="card table-card">
-            <div class="table-head-bar"><h3>S${esc(snapA.server_id)} Top 5 Alliances</h3><span class="faint">${esc(snapA.captured_at_et || snapA.snapshot_date)}</span></div>
-            <table class="roster"><tbody>${(snapA.alliances || []).slice(0, 5).map(a =>
-              `<tr><td>${rankPillHtml(a.power_rank)}</td><td><b>[${esc(a.tag)}]</b> ${esc(a.name)}</td><td class="num">${a.member_count}</td><td class="num" title="${fmt(a.battle_power)}">${fmtShort(a.battle_power)}</td></tr>`
-            ).join("")}</tbody></table>
-          </div>
-          <div class="card table-card">
-            <div class="table-head-bar"><h3>S${esc(snapB.server_id)} Top 5 Alliances</h3><span class="faint">${esc(snapB.captured_at_et || snapB.snapshot_date)}</span></div>
-            <table class="roster"><tbody>${(snapB.alliances || []).slice(0, 5).map(a =>
-              `<tr><td>${rankPillHtml(a.power_rank)}</td><td><b>[${esc(a.tag)}]</b> ${esc(a.name)}</td><td class="num">${a.member_count}</td><td class="num" title="${fmt(a.battle_power)}">${fmtShort(a.battle_power)}</td></tr>`
-            ).join("")}</tbody></table>
-          </div>
-        </div>`;
-        return;
-      }
-
-      if (state.cmpType === "alliance") {
-        for (const [side, snap] of [["A", snapA], ["B", snapB]]) {
-          const sel = document.getElementById(`cmpAlliance${side}`);
-          const list = snap.alliances || [];
-          if (!list.some(a => String(a.union_id) === String(state.cmp[`alliance${side}`]))) {
-            state.cmp[`alliance${side}`] = list[side === "B" && snapA === snapB && list[1] ? 1 : 0]?.union_id || "";
-          }
-          sel.innerHTML = list.map(a =>
-            `<option value="${esc(a.union_id)}" ${String(a.union_id) === String(state.cmp[`alliance${side}`]) ? "selected" : ""}>#${a.power_rank} [${esc(a.tag)}] ${esc(a.name)} (${fmtShort(a.battle_power)})</option>`
-          ).join("");
-        }
-        const aA = (snapA.alliances || []).find(a => String(a.union_id) === String(state.cmp.allianceA));
-        const aB = (snapB.alliances || []).find(a => String(a.union_id) === String(state.cmp.allianceB));
-        if (!aA || !aB) { out.innerHTML = '<div class="card empty">Select two alliances to compare.</div>'; return; }
-
-        const avgA = aA.member_count ? Math.round((aA.member_power_sum || aA.battle_power) / aA.member_count) : 0;
-        const avgB = aB.member_count ? Math.round((aB.member_power_sum || aB.battle_power) / aB.member_count) : 0;
-        const top5A = (aA.members || []).slice(0, 5).reduce((s, m) => s + (m.battle_power || 0), 0);
-        const top5B = (aB.members || []).slice(0, 5).reduce((s, m) => s + (m.battle_power || 0), 0);
-        out.innerHTML = `<div class="cmp-rows">
-          ${cmpBarRow("Alliance Power", "../assets/ui/power.webp", aA.battle_power, aB.battle_power)}
-          ${cmpBarRow("Top-5 Member Power", "../assets/heroes/ui/star.webp", top5A, top5B)}
-          ${cmpBarRow("Average Member Power", "../assets/ui/power.webp", avgA, avgB)}
-          ${cmpBarRow("Combined Kills", "../assets/ui/duel.webp", aA.total_kills, aB.total_kills)}
-          ${cmpBarRow("HQ 30+ Members", "../assets/buildings/1001.webp", aA.hq30_count, aB.hq30_count, fmt)}
-          ${cmpBarRow("Member Count", "../assets/ui/world.webp", aA.member_count, aB.member_count, fmt)}
-        </div>
-        <div class="cmp-split">
-          <div class="card table-card">
-            <div class="table-head-bar"><h3>[S${esc(snapA.server_id)}] [${esc(aA.tag)}] Top 8</h3><span class="faint">${esc(snapA.snapshot_date)}</span></div>
-            <table class="roster"><tbody>${(aA.members || []).slice(0, 8).map((m, i) =>
-              `<tr><td class="num faint">${i + 1}</td><td>${esc(m.name)}</td><td>${roleBadgeHtml(m.rank_label)}</td><td class="num">HQ ${hqOf(m)}</td><td class="num" title="${fmt(m.battle_power)}">${fmtShort(m.battle_power)}</td></tr>`
-            ).join("")}</tbody></table>
-          </div>
-          <div class="card table-card">
-            <div class="table-head-bar"><h3>[S${esc(snapB.server_id)}] [${esc(aB.tag)}] Top 8</h3><span class="faint">${esc(snapB.snapshot_date)}</span></div>
-            <table class="roster"><tbody>${(aB.members || []).slice(0, 8).map((m, i) =>
-              `<tr><td class="num faint">${i + 1}</td><td>${esc(m.name)}</td><td>${roleBadgeHtml(m.rank_label)}</td><td class="num">HQ ${hqOf(m)}</td><td class="num" title="${fmt(m.battle_power)}">${fmtShort(m.battle_power)}</td></tr>`
-            ).join("")}</tbody></table>
-          </div>
-        </div>`;
-        return;
-      }
-
-      // Player compare
-      const pMap = {};
-      for (const [side, snap] of [["A", snapA], ["B", snapB]]) {
-        const all = flattenPlayers(snap);
-        const q = (state.cmp[`search${side}`] || "").trim().toLowerCase();
-        const filtered = q ? all.filter(p => `${p.name} ${p.player_id} ${p._tag}`.toLowerCase().includes(q)) : all;
-        const sel = document.getElementById(`cmpPlayer${side}`);
-        if (!filtered.some(p => String(p.player_id) === String(state.cmp[`player${side}`]))) {
-          state.cmp[`player${side}`] = filtered[side === "B" && snapA === snapB && filtered[1] ? 1 : 0]?.player_id || "";
-        }
-        sel.innerHTML = filtered.slice(0, 250).map(p =>
-          `<option value="${esc(p.player_id)}" ${String(p.player_id) === String(state.cmp[`player${side}`]) ? "selected" : ""}>${esc(p.name)} [${esc(p._tag)}] · ${fmtShort(p.battle_power)}</option>`
-        ).join("");
-        pMap[side] = all.find(p => String(p.player_id) === String(state.cmp[`player${side}`])) || null;
-      }
-      const pA = pMap.A, pB = pMap.B;
-      if (!pA || !pB) { out.innerHTML = '<div class="card empty">Select two players to compare.</div>'; return; }
-
-      out.innerHTML = `<div class="cmp-split" style="margin-top:0;margin-bottom:12px;">
-        <div class="tile"><img class="tile-ico" src="../assets/heroes/ui/star.webp" alt=""><div><small>Side A · S${esc(pA._srv)} (${esc(snapA.snapshot_date)})</small><b>${esc(pA.name)}</b><span class="sub">[${esc(pA._tag)}] ${esc(pA._aname)} · ${esc(pA.rank_label || "Member")}</span></div></div>
-        <div class="tile"><img class="tile-ico" src="../assets/heroes/ui/star_red.webp" alt=""><div><small>Side B · S${esc(pB._srv)} (${esc(snapB.snapshot_date)})</small><b>${esc(pB.name)}</b><span class="sub">[${esc(pB._tag)}] ${esc(pB._aname)} · ${esc(pB.rank_label || "Member")}</span></div></div>
-      </div>
-      <div class="cmp-rows">
-        ${cmpBarRow("Combat Power", "../assets/ui/power.webp", pA.battle_power, pB.battle_power, fmtShort)}
-        ${cmpBarRow("Total Kills", "../assets/ui/duel.webp", pA.kill_count, pB.kill_count, fmtShort)}
-        ${cmpBarRow("HQ Level", "../assets/buildings/1001.webp", hqOf(pA), hqOf(pB), fmt)}
-      </div>`;
-    }
-
-    /* ==================== TRENDS MODE ==================== */
-    function renderLineChartSvg(points, label, color, formatter = fmtShort, invertY = false) {
-      const W = 760, H = 210, padL = 62, padR = 24, padT = 20, padB = 34;
-      const vals = points.map(p => Number(p.value || 0));
-      let minV = Math.min(...vals), maxV = Math.max(...vals);
-      if (minV === maxV) { minV = Math.max(0, minV * 0.9); maxV = maxV * 1.1 || 1; }
-      const xFor = i => points.length === 1 ? (padL + (W - padL - padR) / 2) : padL + (i / (points.length - 1)) * (W - padL - padR);
-      const yFor = v => {
-        const norm = (v - minV) / (maxV - minV);
-        const t = invertY ? norm : (1 - norm);
-        return padT + t * (H - padT - padB);
+      let minV = Math.min(...allVals), maxV = Math.max(...allVals);
+      if (minV === maxV) { minV = Math.max(0, minV * 0.88); maxV = maxV * 1.12 || 1; }
+      const xForDate = d => {
+        const i = allDates.indexOf(d);
+        return allDates.length === 1 ? (padL + (W - padL - padR) / 2) : padL + (i / (allDates.length - 1)) * (W - padL - padR);
       };
-      const path = points.map((p, i) => `${i === 0 ? "M" : "L"}${xFor(i).toFixed(1)},${yFor(p.value).toFixed(1)}`).join(" ");
-      const area = points.length > 1
-        ? `${path} L${xFor(points.length - 1).toFixed(1)},${H - padB} L${xFor(0).toFixed(1)},${H - padB} Z`
-        : "";
+      const yFor = v => padT + (1 - (v - minV) / (maxV - minV)) * (H - padT - padB);
       const yTicks = [minV, (minV + maxV) / 2, maxV];
 
-      return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">
-        <defs>
-          <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="${color}" stop-opacity="0.28"/>
-            <stop offset="100%" stop-color="${color}" stop-opacity="0.01"/>
-          </linearGradient>
-        </defs>
+      return `<svg viewBox="0 0 ${W} ${H}" role="img">
         ${yTicks.map(v => {
           const y = yFor(v).toFixed(1);
           return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#1d1d20" stroke-width="1"/>
             <text x="${padL - 8}" y="${Number(y) + 4}" fill="#71717a" font-size="11" text-anchor="end">${esc(formatter(Math.round(v)))}</text>`;
         }).join("")}
-        ${area ? `<path d="${area}" fill="url(#areaGrad)"/>` : ""}
-        ${points.length > 1 ? `<path d="${path}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>` : ""}
-        ${points.map((p, i) => {
-          const x = xFor(i).toFixed(1), y = yFor(p.value).toFixed(1);
-          return `<circle cx="${x}" cy="${y}" r="4.5" fill="${color}" stroke="#000" stroke-width="2"><title>${esc(p.date)}: ${esc(fmt(p.value))}</title></circle>
-            <text x="${x}" y="${Number(y) - 10}" fill="#f4f4f5" font-size="11" font-weight="600" text-anchor="middle">${esc(formatter(p.value))}</text>
-            <text x="${x}" y="${H - 10}" fill="#a1a1aa" font-size="11" text-anchor="middle">${esc(p.date)}</text>`;
+        ${allDates.map(d => `<text x="${xForDate(d).toFixed(1)}" y="${H - 10}" fill="#a1a1aa" font-size="11" text-anchor="middle">${esc(d)}</text>`).join("")}
+        ${seriesList.map((ser, sIdx) => {
+          const pts = ser.points;
+          const path = pts.map((p, i) => `${i === 0 ? "M" : "L"}${xForDate(p.date).toFixed(1)},${yFor(p.value).toFixed(1)}`).join(" ");
+          const yLabelOff = seriesList.length > 1 ? (sIdx === 0 ? -11 : 18) : -11;
+          return `${pts.length > 1 ? `<path d="${path}" fill="none" stroke="${ser.color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>` : ""}
+            ${pts.map(p => {
+              const x = xForDate(p.date).toFixed(1), y = yFor(p.value).toFixed(1);
+              return `<circle cx="${x}" cy="${y}" r="4.5" fill="${ser.color}" stroke="#000" stroke-width="2"><title>${esc(ser.label)} · ${esc(p.date)}: ${esc(fmt(p.value))}</title></circle>
+                <text x="${x}" y="${Number(y) + yLabelOff}" fill="${ser.color}" font-size="11" font-weight="700" text-anchor="middle">${esc(formatter(p.value))}</text>`;
+            }).join("")}`;
         }).join("")}
       </svg>`;
     }
 
-    async function renderTrends() {
-      const servers = state.catalog?.servers || [];
+    async function renderTrendsView(snapA, snapB) {
       document.querySelectorAll("#trendScopeSeg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tscope === state.trendScope)));
-      const srvSel = document.getElementById("trendSrv");
-      srvSel.innerHTML = servers.map(s =>
-        `<option value="${esc(s.server_id)}" ${String(s.server_id) === String(state.trendSrv) ? "selected" : ""}>Server ${esc(s.server_id)} (${(s.history || []).length} snapshot${(s.history || []).length === 1 ? "" : "s"} · latest ${esc(s.latest_date)})</option>`
-      ).join("");
-
-      const trends = await loadServerTrends(state.trendSrv);
-      const snaps = trends.snapshots || [];
-      const latestSnap = snaps[snaps.length - 1];
-      document.getElementById("footerStamp").textContent =
-        `S${state.trendSrv} history: ${snaps.length} snapshot${snaps.length === 1 ? "" : "s"} (latest ${latestSnap?.captured_at_et || latestSnap?.date || "—"})`;
-
-      const aSel = document.getElementById("trendAlliance");
+      const aSingle = document.getElementById("trendAllianceSingle");
       const mSel = document.getElementById("trendMetric");
-      aSel.hidden = state.trendScope !== "alliance";
+      aSingle.hidden = state.trendScope !== "alliance" || state.compareOn;
       mSel.hidden = state.trendScope === "diff";
+
+      const trendsA = await loadServerTrends(state.srvA);
+      const trendsB = state.compareOn ? await loadServerTrends(state.srvB) : null;
+      const snapsA = trendsA.snapshots || [];
+      const snapsB = trendsB?.snapshots || [];
+
+      const lastA = snapsA[snapsA.length - 1], lastB = snapsB[snapsB.length - 1];
+      document.getElementById("footerStamp").textContent = state.compareOn
+        ? `S${state.srvA} (${snapsA.length} snap · latest ${lastA?.date || "—"}) vs S${state.srvB} (${snapsB.length} snap · latest ${lastB?.date || "—"})`
+        : `S${state.srvA} history: ${snapsA.length} snapshot${snapsA.length === 1 ? "" : "s"} (latest ${lastA?.captured_at_et || lastA?.date || "—"})`;
 
       const main = document.getElementById("trendMain");
 
       if (state.trendScope === "server") {
-        const metricMeta = {
-          total_power: ["Total Alliance Power", "#5ab4ff", fmtShort, false],
-          total_kills: ["Combined Kills", "#f5b301", fmtShort, false],
-          hq30_count: ["HQ 30+ Players", "#22c55e", fmt, false],
-          total_members: ["Total Roster Members", "#b77cff", fmt, false],
-          top10_power: ["Top-10 Player Power", "#f5b301", fmtShort, false],
-        }[state.trendMetric] || ["Total Alliance Power", "#5ab4ff", fmtShort, false];
-        const pts = snaps.map(s => ({ date: s.date, value: s[state.trendMetric] || 0 }));
-        const first = pts[0], last = pts[pts.length - 1];
-        const delta = (last?.value || 0) - (first?.value || 0);
+        const meta = {
+          total_power: ["Total Alliance Power", fmtShort],
+          total_kills: ["Combined Kills", fmtShort],
+          hq30_count: ["HQ 30+ Players", fmt],
+          total_members: ["Total Roster Members", fmt],
+          top10_power: ["Top-10 Player Power", fmtShort],
+        }[state.trendMetric] || ["Total Alliance Power", fmtShort];
+
+        const series = [{
+          label: `Server ${state.srvA}`,
+          color: "#5ab4ff",
+          points: snapsA.map(s => ({ date: s.date, value: s[state.trendMetric] || 0 })),
+        }];
+        if (state.compareOn && trendsB) {
+          series.push({
+            label: `Server ${state.srvB}`,
+            color: "#f5b301",
+            points: snapsB.map(s => ({ date: s.date, value: s[state.trendMetric] || 0 })),
+          });
+        }
+
         main.innerHTML = `<div class="chart-card">
           <div class="chart-head">
-            <h3>Server ${esc(state.trendSrv)} · ${esc(metricMeta[0])}</h3>
-            <span class="chip">${snaps.length} snapshot${snaps.length === 1 ? "" : "s"}${snaps.length > 1 ? ` · Δ ${delta >= 0 ? "+" : ""}${metricMeta[2](delta)}` : " (Baseline)"}</span>
+            <h3>${state.compareOn ? `S${esc(state.srvA)} vs S${esc(state.srvB)}` : `Server ${esc(state.srvA)}`} · ${esc(meta[0])}</h3>
+            <div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.label)}</span>`).join("")}</div>
           </div>
-          <div class="svg-wrap">${renderLineChartSvg(pts, metricMeta[0], metricMeta[1], metricMeta[2], metricMeta[3])}</div>
-          ${snaps.length < 2 ? `<div class="trend-note">Baseline for S${esc(state.trendSrv)} recorded on <b>${esc(last?.date || "—")}</b>. Each subsequent capture for S${esc(state.trendSrv)} appends a new point here automatically.</div>` : ""}
+          <div class="svg-wrap">${renderMultiLineChartSvg(series, meta[1])}</div>
+          ${snapsA.length < 2 && (!state.compareOn || snapsB.length < 2) ? `<div class="trend-note">Baseline captured. Additional scheduled or manual captures automatically extend each server's trendline independently.</div>` : ""}
         </div>
-        <div class="card table-card">
-          <div class="table-head-bar"><h3>Server ${esc(state.trendSrv)} Snapshot Archive</h3></div>
-          <div class="table-scroll"><table class="roster">
-            <thead><tr><th>Date</th><th>Captured (ET)</th><th class="num">Alliances</th><th class="num">Members</th><th class="num">Total Power</th><th class="num">Kills</th><th class="num">HQ 30+</th></tr></thead>
-            <tbody>${snaps.slice().reverse().map(s =>
-              `<tr><td><b>${esc(s.date)}</b></td><td class="muted">${esc(s.captured_at_et)}</td><td class="num">${s.total_alliances}</td><td class="num">${fmt(s.total_members)}</td><td class="num" title="${fmt(s.total_power)}">${fmtShort(s.total_power)}</td><td class="num" title="${fmt(s.total_kills)}">${fmtShort(s.total_kills)}</td><td class="num">${fmt(s.hq30_count)}</td></tr>`
-            ).join("")}</tbody>
-          </table></div>
+        <div class="${state.compareOn ? "split-2" : ""}">
+          ${renderArchiveTable(state.srvA, snapsA, "a")}
+          ${state.compareOn ? renderArchiveTable(state.srvB, snapsB, "b") : ""}
         </div>`;
         return;
       }
 
       if (state.trendScope === "alliance") {
-        const latestAlliances = latestSnap?.alliances || [];
-        if (!latestAlliances.some(a => String(a.union_id) === String(state.trendAlliance))) {
-          state.trendAlliance = latestAlliances[0]?.union_id || "";
+        const latestAllA = lastA?.alliances || [];
+        if (!latestAllA.some(a => String(a.union_id) === String(state.allianceA))) {
+          state.allianceA = latestAllA[0]?.union_id || "";
         }
-        aSel.innerHTML = latestAlliances.map(a =>
-          `<option value="${esc(a.union_id)}" ${String(a.union_id) === String(state.trendAlliance) ? "selected" : ""}>#${a.power_rank} [${esc(a.tag)}] ${esc(a.name)}</option>`
+        aSingle.innerHTML = latestAllA.map(a =>
+          `<option value="${esc(a.union_id)}" ${String(a.union_id) === String(state.allianceA) ? "selected" : ""}>#${a.power_rank} [${esc(a.tag)}] ${esc(a.name)}</option>`
         ).join("");
-        const fieldMap = {
-          total_power: ["battle_power", "Alliance Power", "#5ab4ff", fmtShort],
-          total_kills: ["total_kills", "Alliance Kills", "#f5b301", fmtShort],
-          hq30_count: ["hq30_count", "HQ 30+ Members", "#22c55e", fmt],
-          total_members: ["member_count", "Member Count", "#b77cff", fmt],
-          top10_power: ["battle_power", "Alliance Power", "#5ab4ff", fmtShort],
-        }[state.trendMetric] || ["battle_power", "Alliance Power", "#5ab4ff", fmtShort];
-        const pts = snaps.map(s => {
-          const al = (s.alliances || []).find(x => String(x.union_id) === String(state.trendAlliance));
-          return al ? { date: s.date, value: al[fieldMap[0]] || 0, al } : null;
-        }).filter(Boolean);
-        const curAl = latestAlliances.find(a => String(a.union_id) === String(state.trendAlliance));
+
+        const fMap = {
+          total_power: ["battle_power", "Alliance Power", fmtShort],
+          total_kills: ["total_kills", "Alliance Kills", fmtShort],
+          hq30_count: ["hq30_count", "HQ 30+ Members", fmt],
+          total_members: ["member_count", "Member Count", fmt],
+          top10_power: ["battle_power", "Alliance Power", fmtShort],
+        }[state.trendMetric] || ["battle_power", "Alliance Power", fmtShort];
+
+        const curA = latestAllA.find(a => String(a.union_id) === String(state.allianceA));
+        const series = [{
+          label: `[S${state.srvA}] [${curA?.tag || "?"}] ${curA?.name || ""}`,
+          color: "#5ab4ff",
+          points: snapsA.map(s => {
+            const al = (s.alliances || []).find(x => String(x.union_id) === String(state.allianceA));
+            return al ? { date: s.date, value: al[fMap[0]] || 0 } : null;
+          }).filter(Boolean),
+        }];
+
+        if (state.compareOn && trendsB) {
+          const latestAllB = lastB?.alliances || [];
+          const curB = latestAllB.find(a => String(a.union_id) === String(state.allianceB));
+          series.push({
+            label: `[S${state.srvB}] [${curB?.tag || "?"}] ${curB?.name || ""}`,
+            color: "#f5b301",
+            points: snapsB.map(s => {
+              const al = (s.alliances || []).find(x => String(x.union_id) === String(state.allianceB));
+              return al ? { date: s.date, value: al[fMap[0]] || 0 } : null;
+            }).filter(Boolean),
+          });
+        }
+
         main.innerHTML = `<div class="chart-card">
           <div class="chart-head">
-            <h3>[S${esc(state.trendSrv)}] [${esc(curAl?.tag || "?")}] ${esc(curAl?.name || "")} · ${esc(fieldMap[1])}</h3>
-            <span class="chip">${pts.length} snapshot${pts.length === 1 ? "" : "s"}</span>
+            <h3>${esc(fMap[1])}</h3>
+            <div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.label)}</span>`).join("")}</div>
           </div>
-          <div class="svg-wrap">${pts.length ? renderLineChartSvg(pts, fieldMap[1], fieldMap[2], fieldMap[3]) : '<div class="empty">No data</div>'}</div>
-          ${pts.length < 2 ? `<div class="trend-note">Baseline captured on <b>${esc(pts[0]?.date || "—")}</b>. Future S${esc(state.trendSrv)} snapshots will chart power, kills, HQ 30+, and roster changes for [${esc(curAl?.tag || "")}].</div>` : ""}
+          <div class="svg-wrap">${renderMultiLineChartSvg(series, fMap[2])}</div>
+          ${series.every(s => s.points.length < 2) ? `<div class="trend-note">Baseline captured. Future snapshots will chart power, kills, HQ 30+, and member trends over time.</div>` : ""}
         </div>`;
         return;
       }
 
-      // Snapshot diff & movement
-      const dates = snaps.map(s => s.date);
-      if (dates.length < 2) {
-        main.innerHTML = `<div class="card">
-          <h3 style="margin:0 0 8px;">Snapshot Diff &amp; Roster Movement</h3>
-          <p class="muted" style="margin:0;">Server ${esc(state.trendSrv)} currently has <b>${dates.length}</b> snapshot (${esc(dates[0] || "none")}). Once a second snapshot is captured for S${esc(state.trendSrv)}, this view automatically highlights top power &amp; kill gainers, joins, departures, and alliance transfers.</p>
-        </div>`;
-        return;
+      // Snapshot Diff & Movement (supports Side A solo or Side A & Side B side-by-side)
+      const panelA = await renderDiffPanel("A", state.srvA, snapsA);
+      if (!state.compareOn) {
+        main.innerHTML = panelA;
+      } else {
+        const panelB = await renderDiffPanel("B", state.srvB, snapsB);
+        main.innerHTML = `<div class="split-2">${panelA}${panelB}</div>`;
       }
-      if (!dates.includes(state.diffFrom)) state.diffFrom = dates[dates.length - 2];
-      if (!dates.includes(state.diffTo)) state.diffTo = dates[dates.length - 1];
+      for (const s of ["A", "B"]) {
+        const f = document.getElementById(`diffFrom${s}`);
+        const t = document.getElementById(`diffTo${s}`);
+        if (f) f.onchange = e => { state[`diffFrom${s}`] = e.target.value; renderAll(); };
+        if (t) t.onchange = e => { state[`diffTo${s}`] = e.target.value; renderAll(); };
+      }
+    }
+
+    function renderArchiveTable(sid, snaps, sideCls) {
+      return `<div class="card table-card">
+        <div class="table-head-bar" style="border-left:3px solid ${sideCls === "b" ? "var(--ur)" : "var(--accent)"};">
+          <h3>S${esc(sid)} Snapshot Archive</h3>
+          <span class="faint">${snaps.length} snapshot${snaps.length === 1 ? "" : "s"}</span>
+        </div>
+        <div class="table-scroll"><table class="roster">
+          <thead><tr><th>Date</th><th>Captured (ET)</th><th class="num">Members</th><th class="num">Power</th><th class="num">Kills</th><th class="num">HQ 30+</th></tr></thead>
+          <tbody>${snaps.slice().reverse().map(s =>
+            `<tr><td><b>${esc(s.date)}</b></td><td class="muted">${esc(s.captured_at_et)}</td><td class="num">${fmt(s.total_members)}</td><td class="num" title="${fmt(s.total_power)}">${fmtShort(s.total_power)}</td><td class="num" title="${fmt(s.total_kills)}">${fmtShort(s.total_kills)}</td><td class="num">${fmt(s.hq30_count)}</td></tr>`
+          ).join("")}</tbody>
+        </table></div>
+      </div>`;
+    }
+
+    async function renderDiffPanel(side, sid, snaps) {
+      const dates = snaps.map(s => s.date);
+      const border = side === "B" ? "var(--ur)" : "var(--accent)";
+      if (dates.length < 2) {
+        return `<div class="card" style="border-left:3px solid ${border};">
+          <h3 style="margin:0 0 8px;">Server ${esc(sid)} · Snapshot Diff</h3>
+          <p class="muted" style="margin:0;">S${esc(sid)} currently has <b>${dates.length}</b> snapshot (${esc(dates[0] || "none")}). Once S${esc(sid)} has 2+ snapshots, top power gainers, joins, departures, and alliance transfers will appear here.</p>
+        </div>`;
+      }
+      if (!dates.includes(state[`diffFrom${side}`])) state[`diffFrom${side}`] = dates[dates.length - 2];
+      if (!dates.includes(state[`diffTo${side}`])) state[`diffTo${side}`] = dates[dates.length - 1];
       const [sFrom, sTo] = await Promise.all([
-        loadServerSnap(state.trendSrv, state.diffFrom),
-        loadServerSnap(state.trendSrv, state.diffTo),
+        loadServerSnap(sid, state[`diffFrom${side}`]),
+        loadServerSnap(sid, state[`diffTo${side}`]),
       ]);
       const pFrom = new Map(flattenPlayers(sFrom).map(p => [p.player_id, p]));
       const pTo = new Map(flattenPlayers(sTo).map(p => [p.player_id, p]));
@@ -1022,86 +1185,80 @@
         const prev = pFrom.get(pid);
         if (!prev) { joined.push(cur); continue; }
         const dp = (cur.battle_power || 0) - (prev.battle_power || 0);
-        const dk = (cur.kill_count || 0) - (prev.kill_count || 0);
-        if (dp !== 0 || dk !== 0) gainers.push({ ...cur, dp, dk });
+        if (dp !== 0) gainers.push({ ...cur, dp });
         if (prev._tag !== cur._tag) transfers.push({ name: cur.name, from: prev._tag, to: cur._tag, power: cur.battle_power });
       }
-      for (const [pid, prev] of pFrom.entries()) {
-        if (!pTo.has(pid)) left.push(prev);
-      }
+      for (const [pid, prev] of pFrom.entries()) { if (!pTo.has(pid)) left.push(prev); }
       gainers.sort((a, b) => b.dp - a.dp);
 
-      main.innerHTML = `<div class="controls">
-        <span class="muted">From:</span>
-        <select class="input" id="diffFromSel">${dates.map(d => `<option value="${esc(d)}" ${d === state.diffFrom ? "selected" : ""}>S${esc(state.trendSrv)} · ${esc(d)}</option>`).join("")}</select>
-        <span class="muted">To:</span>
-        <select class="input" id="diffToSel">${dates.map(d => `<option value="${esc(d)}" ${d === state.diffTo ? "selected" : ""}>S${esc(state.trendSrv)} · ${esc(d)}</option>`).join("")}</select>
-        <span class="chip">${transfers.length} transfers · +${joined.length} joined · -${left.length} left</span>
-      </div>
-      <div class="diff-grid">
-        <div class="card table-card">
-          <div class="table-head-bar"><h3>Top Power Gainers</h3></div>
-          <table class="roster"><tbody>${gainers.slice(0, 15).map(g =>
+      return `<div class="card" style="border-left:3px solid ${border};">
+        <div class="controls" style="margin-bottom:10px;">
+          <b>S${esc(sid)}</b>
+          <select class="input" id="diffFrom${side}">${dates.map(d => `<option value="${esc(d)}" ${d === state[`diffFrom${side}`] ? "selected" : ""}>${esc(d)}</option>`).join("")}</select>
+          <span class="muted">→</span>
+          <select class="input" id="diffTo${side}">${dates.map(d => `<option value="${esc(d)}" ${d === state[`diffTo${side}`] ? "selected" : ""}>${esc(d)}</option>`).join("")}</select>
+          <span class="chip">${transfers.length} moves · +${joined.length} / -${left.length}</span>
+        </div>
+        <div class="table-scroll" style="max-height:360px;"><table class="roster">
+          <thead><tr><th>Top Power Gainers</th><th class="num">Delta</th><th class="num">Current</th></tr></thead>
+          <tbody>${gainers.slice(0, 12).map(g =>
             `<tr><td><b>${esc(g.name)}</b> <span class="muted">[${esc(g._tag)}]</span></td><td class="num ${g.dp >= 0 ? "badge-up" : "badge-dn"}" title="${fmt(g.dp)}">${g.dp >= 0 ? "+" : ""}${fmtShort(g.dp)}</td><td class="num muted" title="${fmt(g.battle_power)}">${fmtShort(g.battle_power)}</td></tr>`
-          ).join("") || '<tr><td colspan="3" class="empty">No power changes</td></tr>'}</tbody></table>
-        </div>
-        <div class="card table-card">
-          <div class="table-head-bar"><h3>Alliance Transfers (${transfers.length})</h3></div>
-          <table class="roster"><tbody>${transfers.slice(0, 15).map(t =>
-            `<tr><td><b>${esc(t.name)}</b></td><td>[${esc(t.from)}] → <b>[${esc(t.to)}]</b></td><td class="num" title="${fmt(t.power)}">${fmtShort(t.power)}</td></tr>`
-          ).join("") || '<tr><td colspan="3" class="empty">No alliance transfers</td></tr>'}</tbody></table>
-        </div>
+          ).join("") || '<tr><td colspan="3" class="empty">No power changes</td></tr>'}</tbody>
+        </table></div>
       </div>`;
-      document.getElementById("diffFromSel").onchange = e => { state.diffFrom = e.target.value; renderTrends(); };
-      document.getElementById("diffToSel").onchange = e => { state.diffTo = e.target.value; renderTrends(); };
     }
 
-    async function setMode(mode) {
-      state.mode = mode;
-      document.querySelectorAll("#modeSeg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
-      document.getElementById("viewRoster").hidden = mode !== "roster";
-      document.getElementById("viewCompare").hidden = mode !== "compare";
-      document.getElementById("viewTrends").hidden = mode !== "trends";
-      document.getElementById("rosterServerControls").hidden = mode !== "roster";
-      if (mode === "roster") renderRoster();
-      if (mode === "compare") await renderCompare();
-      if (mode === "trends") await renderTrends();
-    }
+    // Event wiring
+    document.querySelectorAll("#modeSeg button").forEach(b => b.onclick = async () => {
+      state.mode = b.dataset.mode;
+      await renderAll();
+    });
+    document.getElementById("compareToggle").onclick = async () => {
+      state.compareOn = !state.compareOn;
+      await renderAll();
+    };
+    document.querySelectorAll("#cmpScopeSeg button").forEach(b => b.onclick = async () => {
+      state.cmpScope = b.dataset.cmpscope;
+      if (state.mode === "trends" && (b.dataset.cmpscope === "server" || b.dataset.cmpscope === "alliance")) {
+        state.trendScope = b.dataset.cmpscope;
+      }
+      await renderAll();
+    });
 
-    document.querySelectorAll("#modeSeg button").forEach(b => b.onclick = () => setMode(b.dataset.mode));
-    document.getElementById("historySelect").onchange = e => selectServer(state.server, e.target.value);
-    document.getElementById("search").oninput = e => { state.query = e.target.value; renderRoster(); };
-    document.getElementById("allianceSelect").onchange = e => { state.allianceId = e.target.value; renderRoster(); };
-    document.getElementById("roleSelect").onchange = e => { state.role = e.target.value; renderRoster(); };
-    document.getElementById("sortSelect").onchange = e => { state.sort = e.target.value; renderRoster(); };
-    document.getElementById("clearFilterBtn").onclick = () => { state.allianceId = ""; renderRoster(); };
-    document.querySelectorAll("th.sortable").forEach(th => th.onclick = () => { state.sort = th.dataset.sort; renderRoster(); });
+    document.getElementById("serverDropdown").onchange = async e => { state.srvA = e.target.value; state.dateA = "latest"; state.allianceA = ""; await renderAll(); };
+    document.getElementById("historySelect").onchange = async e => { state.dateA = e.target.value; await renderAll(); };
 
-    document.querySelectorAll("#cmpTypeSeg button").forEach(b => b.onclick = () => { state.cmpType = b.dataset.cmptype; renderCompare(); });
     for (const s of ["A", "B"]) {
-      document.getElementById(`cmpSrv${s}`).onchange = e => { state.cmp[`srv${s}`] = e.target.value; state.cmp[`date${s}`] = "latest"; state.cmp[`alliance${s}`] = ""; state.cmp[`player${s}`] = ""; renderCompare(); };
-      document.getElementById(`cmpDate${s}`).onchange = e => { state.cmp[`date${s}`] = e.target.value; renderCompare(); };
-      document.getElementById(`cmpAlliance${s}`).onchange = e => { state.cmp[`alliance${s}`] = e.target.value; renderCompare(); };
-      document.getElementById(`cmpPlayer${s}`).onchange = e => { state.cmp[`player${s}`] = e.target.value; renderCompare(); };
-      document.getElementById(`cmpPlayerSearch${s}`).oninput = e => { state.cmp[`search${s}`] = e.target.value; renderCompare(); };
+      document.getElementById(`dockSrv${s}`).onchange = async e => { state[`srv${s}`] = e.target.value; state[`date${s}`] = "latest"; state[`alliance${s}`] = ""; state[`player${s}`] = ""; await renderAll(); };
+      document.getElementById(`dockDate${s}`).onchange = async e => { state[`date${s}`] = e.target.value; await renderAll(); };
+      document.getElementById(`dockAlliance${s}`).onchange = async e => { state[`alliance${s}`] = e.target.value; await renderAll(); };
+      document.getElementById(`dockPlayer${s}`).onchange = async e => { state[`player${s}`] = e.target.value; await renderAll(); };
+      document.getElementById(`dockPlayerSearch${s}`).oninput = async e => { state[`search${s}`] = e.target.value; await renderAll(); };
     }
 
-    document.querySelectorAll("#trendScopeSeg button").forEach(b => b.onclick = () => { state.trendScope = b.dataset.tscope; renderTrends(); });
-    document.getElementById("trendSrv").onchange = e => { state.trendSrv = e.target.value; state.trendAlliance = ""; renderTrends(); };
-    document.getElementById("trendAlliance").onchange = e => { state.trendAlliance = e.target.value; renderTrends(); };
-    document.getElementById("trendMetric").onchange = e => { state.trendMetric = e.target.value; renderTrends(); };
+    document.getElementById("search").oninput = e => { state.query = e.target.value; renderAll(); };
+    document.getElementById("allianceSelect").onchange = e => { state.allianceA = e.target.value; renderAll(); };
+    document.getElementById("roleSelect").onchange = e => { state.role = e.target.value; renderAll(); };
+    document.getElementById("sortSelect").onchange = e => { state.sort = e.target.value; renderAll(); };
+    document.getElementById("clearFilterBtn").onclick = () => { state.allianceA = ""; renderAll(); };
+    document.querySelectorAll("th.sortable").forEach(th => th.onclick = () => { state.sort = th.dataset.sort; renderAll(); });
 
-    document.getElementById("csvBtn").onclick = () => {
-      const rows = filteredMembers();
+    document.querySelectorAll("#trendScopeSeg button").forEach(b => b.onclick = async () => { state.trendScope = b.dataset.tscope; await renderAll(); });
+    document.getElementById("trendAllianceSingle").onchange = async e => { state.allianceA = e.target.value; await renderAll(); };
+    document.getElementById("trendMetric").onchange = async e => { state.trendMetric = e.target.value; await renderAll(); };
+
+    document.getElementById("csvBtn").onclick = async () => {
+      const snap = await loadServerSnap(state.srvA, state.dateA);
+      const rows = filterMembersForSnap(snap, state.allianceA);
       const header = ["Server","SnapshotDate","AllianceTag","AllianceName","PlayerID","Name","Role","HQ","CombatPower","Kills"];
-      const snapDate = state.currentSnap?.snapshot_date || "latest";
+      const snapDate = snap?.snapshot_date || "latest";
       const csv = [header.join(",")].concat(rows.map(m => [
         "S" + m._srv, snapDate, m._tag, m._aname, m.player_id, m.name, m.rank_label, hqOf(m), m.battle_power, m.kill_count
       ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))).join("\n");
       const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `zr117-S${state.server}-${snapDate}.csv`;
+      a.download = `zr117-S${state.srvA}-${snapDate}.csv`;
       a.click();
     };
 
