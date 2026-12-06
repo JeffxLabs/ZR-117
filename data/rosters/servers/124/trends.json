@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "server_id": "124",
+  "snapshots": [
+    {
+      "date": "2026-12-06",
+      "captured_at_utc": "2026-12-06T14:24:40+00:00",
+      "captured_at_et": "2026-12-06 09:24 AM EST",
+      "total_alliances": 15,
+      "total_members": 1105,
+      "total_power": 42345631578,
+      "total_kills": 348170056,
+      "hq30_count": 39,
+      "top10_power": 1318278760,
+      "alliances": [
+        {
+          "union_id": "35146",
+          "tag": "BoSS",
+          "name": "KoreanBoss",
+          "badge_id": 104,
+          "power_rank": 1,
+          "battle_power": 5542446782,
+          "member_count": 96,
+          "total_kills": 65351527,
+          "hq30_count": 25
+        },
+        {
+          "union_id": "35758",
+          "tag": "FUSE",
+          "name": "FearUsSillyEnemy",
+          "badge_id": 106,
+          "power_rank": 2,
+          "battle_power": 5359721093,
+          "member_count": 100,
+          "total_kills": 61943179,
+          "hq30_count": 3
+        },
+        {
+          "union_id": "35543",
+          "tag": "Zeus",
+          "name": "OlympusKorea",
+          "badge_id": 103,
+          "power_rank": 3,
+          "battle_power": 4332867203,
+          "member_count": 86,
+          "total_kills": 72993300,
+          "hq30_count": 6
+        },
+        {
+          "union_id": "35903",
+          "tag": "Kof",
+          "name": "kingsofruin",
+          "badge_id": 104,
+          "power_rank": 4,
+          "battle_power": 4106893351,
+          "member_count": 87,
+          "total_kills": 27325503,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "35432",
+          "tag": "DEZN",
+          "name": "DEADZONE",
+          "badge_id": 102,
+          "power_rank": 5,
+          "battle_power": 3906047918,
+          "member_count": 86,
+          "total_kills": 23431119,
+          "hq30_count": 4
+        },
+        {
+          "union_id": "35330",
+          "tag": "GUR",
+          "name": "Gauri",
+          "badge_id": 106,
+          "power_rank": 6,
+          "battle_power": 2853668410,
+          "member_count": 83,
+          "total_kills": 24580909,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "36038",
+          "tag": "DOCK",
+          "name": "DOCKS",
+          "badge_id": 104,
+          "power_rank": 7,
+          "battle_power": 2750900638,
+          "member_count": 77,
+          "total_kills": 17070550,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "35792",
+          "tag": "REDZ",
+          "name": "RebelEliteDivision",
+          "badge_id": 106,
+          "power_rank": 8,
+          "battle_power": 2424728448,
+          "member_count": 74,
+          "total_kills": 9854737,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "35644",
+          "tag": "TVNG",
+          "name": "TheVanguard",
+          "badge_id": 104,
+          "power_rank": 9,
+          "battle_power": 2329482270,
+          "member_count": 64,
+          "total_kills": 8799127,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "50247",
+          "tag": "SKYM",
+          "name": "SUPERVIVIENTESKYMOS",
+          "badge_id": 102,
+          "power_rank": 10,
+          "battle_power": 1706833381,
+          "member_count": 77,
+          "total_kills": 3818793,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "36298",
+          "tag": "PLn",
+          "name": "POLSKAHUSARIA",
+          "badge_id": 101,
+          "power_rank": 11,
+          "battle_power": 1667352033,
+          "member_count": 56,
+          "total_kills": 18395809,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "35154",
+          "tag": "SAVN",
+          "name": "SafeHaven",
+          "badge_id": 104,
+          "power_rank": 12,
+          "battle_power": 1605206486,
+          "member_count": 47,
+          "total_kills": 5040070,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "35690",
+          "tag": "SO4",
+          "name": "SonsOfAnarcy",
+          "badge_id": 101,
+          "power_rank": 13,
+          "battle_power": 1512775418,
+          "member_count": 44,
+          "total_kills": 2150157,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "35911",
+          "tag": "IRUS",
+          "name": "ДЕРЕВНЯЖНЕЦОВ",
+          "badge_id": 104,
+          "power_rank": 14,
+          "battle_power": 1228922315,
+          "member_count": 60,
+          "total_kills": 4127655,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "36336",
+          "tag": "FBRA",
+          "name": "Fúria",
+          "badge_id": 106,
+          "power_rank": 15,
+          "battle_power": 1017785832,
+          "member_count": 68,
+          "total_kills": 3287621,
+          "hq30_count": 0
+        }
+      ]
+    }
+  ]
+}

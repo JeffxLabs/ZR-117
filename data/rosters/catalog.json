@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at_utc": "2026-12-06T02:28:35+00:00",
-  "updated_at_et": "2026-12-05 09:28 PM EST",
+  "updated_at_utc": "2026-12-06T14:24:40+00:00",
+  "updated_at_et": "2026-12-06 09:24 AM EST",
   "servers": [
     {
       "server_id": "113",
@@ -16,6 +16,36 @@
       "top10_power": 1335345401,
       "history": [
         "2026-12-05"
+      ]
+    },
+    {
+      "server_id": "115",
+      "latest_date": "2026-12-06",
+      "captured_at_utc": "2026-12-06T14:24:40+00:00",
+      "captured_at_et": "2026-12-06 09:24 AM EST",
+      "total_alliances": 15,
+      "total_members": 1242,
+      "total_power": 49624548240,
+      "total_kills": 473131485,
+      "hq30_count": 33,
+      "top10_power": 1197855287,
+      "history": [
+        "2026-12-06"
+      ]
+    },
+    {
+      "server_id": "116",
+      "latest_date": "2026-12-06",
+      "captured_at_utc": "2026-12-06T14:24:40+00:00",
+      "captured_at_et": "2026-12-06 09:24 AM EST",
+      "total_alliances": 15,
+      "total_members": 1327,
+      "total_power": 63054122100,
+      "total_kills": 781130232,
+      "hq30_count": 46,
+      "top10_power": 1035197522,
+      "history": [
+        "2026-12-06"
       ]
     },
     {
@@ -46,6 +76,36 @@
       "top10_power": 1147665673,
       "history": [
         "2026-12-05"
+      ]
+    },
+    {
+      "server_id": "124",
+      "latest_date": "2026-12-06",
+      "captured_at_utc": "2026-12-06T14:24:40+00:00",
+      "captured_at_et": "2026-12-06 09:24 AM EST",
+      "total_alliances": 15,
+      "total_members": 1105,
+      "total_power": 42345631578,
+      "total_kills": 348170056,
+      "hq30_count": 39,
+      "top10_power": 1318278760,
+      "history": [
+        "2026-12-06"
+      ]
+    },
+    {
+      "server_id": "128",
+      "latest_date": "2026-12-06",
+      "captured_at_utc": "2026-12-06T14:24:40+00:00",
+      "captured_at_et": "2026-12-06 09:24 AM EST",
+      "total_alliances": 15,
+      "total_members": 1148,
+      "total_power": 37168033287,
+      "total_kills": 374162549,
+      "hq30_count": 17,
+      "top10_power": 1138851360,
+      "history": [
+        "2026-12-06"
       ]
     }
   ]
