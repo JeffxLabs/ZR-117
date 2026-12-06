@@ -13,6 +13,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import unicodedata
 import urllib.request
 from zoneinfo import ZoneInfo
 
@@ -26,6 +27,8 @@ ET = ZoneInfo("America/New_York")
 RANK_LABELS = {105: "R5", 104: "R4", 103: "R3", 102: "R2", 101: "R1"}
 GAME_CDN_HOST = "k3plus-storage.hwrescdn.com"
 AVATAR_TOKEN_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_./-]{0,255}$")
+AVATAR_THUMB_PX = 180
+VALID_BUILTIN_AVATARS = {90001, 90002, 90007, 90008, 90017, 100000}
 MAX_AVATAR_DOWNLOAD_BYTES = 524_288
 MAX_RAW_FALLBACK_BYTES = 131_072
 HAS_SIPS = shutil.which("sips") is not None
@@ -51,7 +54,7 @@ def _detect_image_ext(data: bytes) -> str | None:
 
 
 def _encode_avatar(raw_bytes: bytes, dest_stem: Path) -> str | None:
-    """Convert raw CDN image into a compact 96px thumbnail under dest_stem.<ext>. Return ext or None."""
+    """Convert raw CDN image into a compact 180px thumbnail under dest_stem.<ext>. Return ext or None."""
     ext = _detect_image_ext(raw_bytes)
     if ext is None:
         return None
@@ -61,7 +64,7 @@ def _encode_avatar(raw_bytes: bytes, dest_stem: Path) -> str | None:
             with Image.open(io.BytesIO(raw_bytes)) as im:
                 if im.mode not in ("RGB", "RGBA"):
                     im = im.convert("RGBA" if "A" in im.getbands() else "RGB")
-                im.thumbnail((96, 96), Image.Resampling.LANCZOS)
+                im.thumbnail((AVATAR_THUMB_PX, AVATAR_THUMB_PX), Image.Resampling.LANCZOS)
                 out_path = dest_stem.with_suffix(".webp")
                 out_path.parent.mkdir(parents=True, exist_ok=True)
                 im.save(out_path, "WEBP", quality=82, method=6)
@@ -76,7 +79,7 @@ def _encode_avatar(raw_bytes: bytes, dest_stem: Path) -> str | None:
                 dst = Path(td) / "out.jpg"
                 src.write_bytes(raw_bytes)
                 res = subprocess.run(
-                    ["sips", "-Z", "96", "-s", "format", "jpeg", "-s", "formatOptions", "82", str(src), "--out", str(dst)],
+                    ["sips", "-Z", str(AVATAR_THUMB_PX), "-s", "format", "jpeg", "-s", "formatOptions", "82", str(src), "--out", str(dst)],
                     capture_output=True,
                     timeout=10,
                 )
@@ -420,6 +423,91 @@ def rebuild_server_trends(srv_dir: Path) -> dict:
     return trends
 
 
+def _norm_avatar_name(name: str) -> str:
+    return "".join(ch for ch in unicodedata.normalize("NFKC", str(name or "")).casefold() if ch.isalnum())
+
+
+def _avatar_ref(avatar_file: str, icon_id: int, avatars_dir: Path) -> str:
+    rel = str(avatar_file or "").strip().lstrip("/")
+    if rel:
+        if not rel.startswith("custom/"):
+            rel_check = avatars_dir / rel
+            basename = rel
+        else:
+            rel_check = avatars_dir / rel
+            basename = rel[len("custom/"):]
+        if basename and "/" not in basename and ".." not in basename and rel_check.is_file():
+            return f"c:{basename}"
+    if int(icon_id or 0) in VALID_BUILTIN_AVATARS:
+        return f"b:{int(icon_id)}"
+    return ""
+
+
+def write_shared_avatar_index(rosters_dir: Path, snap_date: str = "") -> Path:
+    """Build compact cross-site avatars/shared.json from ZR-117 avatar cache & server snapshots."""
+    avatars_dir = rosters_dir / "avatars"
+    avatars_dir.mkdir(parents=True, exist_ok=True)
+    index_path = avatars_dir / "index.json"
+    index = json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else {}
+    players_meta = index.get("players") or {}
+
+    by_id: dict[str, str] = {}
+    by_key: dict[str, str] = {}
+    latest_date = str(snap_date or "")
+
+    def set_pref(mapping: dict[str, str], k: str, ref: str) -> None:
+        if not k or not ref:
+            return
+        cur = mapping.get(k, "")
+        if not cur or (cur.startswith("b:") and ref.startswith("c:")):
+            mapping[k] = ref
+
+    for pid, meta in players_meta.items():
+        if not isinstance(meta, dict):
+            continue
+        ref = _avatar_ref(str(meta.get("file") or ""), int(meta.get("icon_id") or 0), avatars_dir)
+        set_pref(by_id, str(pid).strip(), ref)
+        if not snap_date:
+            d = str(meta.get("updated_date") or "")
+            if d > latest_date:
+                latest_date = d
+
+    servers_root = rosters_dir / "servers"
+    if servers_root.exists():
+        for srv_dir in sorted(servers_root.iterdir()):
+            latest_path = srv_dir / "latest.json"
+            if not srv_dir.is_dir() or not latest_path.is_file():
+                continue
+            snap = json.loads(latest_path.read_text(encoding="utf-8"))
+            if not snap_date:
+                d = str(snap.get("snapshot_date") or "")
+                if d > latest_date:
+                    latest_date = d
+            for al in snap.get("alliances") or []:
+                tag_l = str(al.get("tag") or "").strip().casefold()
+                for m in al.get("members") or []:
+                    pid = str(m.get("player_id") or "").strip()
+                    ref = _avatar_ref(str(m.get("avatar_file") or ""), int(m.get("avatar_icon") or 0), avatars_dir)
+                    if not ref and pid:
+                        ref = by_id.get(pid, "")
+                    set_pref(by_id, pid, ref)
+                    nk = _norm_avatar_name(str(m.get("name") or ""))
+                    if tag_l and nk:
+                        set_pref(by_key, f"{tag_l}|{nk}", ref)
+
+    shared = {
+        "v": 1,
+        "updated": latest_date or datetime.now(ET).strftime("%Y-%m-%d"),
+        "base_custom": "data/rosters/avatars/custom/",
+        "base_builtin": "assets/avatars/builtin/",
+        "by_id": dict(sorted(by_id.items())),
+        "by_key": dict(sorted(by_key.items())),
+    }
+    out_path = avatars_dir / "shared.json"
+    out_path.write_text(json.dumps(shared, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
+    return out_path
+
+
 def rebuild_catalog_and_merged(rosters_dir: Path, latest_dt_et: str, latest_dt_utc: str, latest_date: str) -> dict:
     servers_root = rosters_dir / "servers"
     servers_root.mkdir(parents=True, exist_ok=True)
@@ -493,14 +581,30 @@ def rebuild_catalog_and_merged(rosters_dir: Path, latest_dt_et: str, latest_dt_u
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--input", required=True, help="Path to raw capture_server_rosters JSON (or existing latest.json)")
+    ap.add_argument("--input", help="Path to raw capture_server_rosters JSON (or existing latest.json)")
     ap.add_argument("--repo", default=str(Path(__file__).resolve().parents[1]))
     ap.add_argument("--push", action="store_true")
     ap.add_argument("--allow-empty", action="store_true")
     ap.add_argument("--skip-avatar-fetch", action="store_true")
+    ap.add_argument("--rebuild-shared-avatars", action="store_true", help="Only rebuild data/rosters/avatars/shared.json from existing cache/snapshots")
     args = ap.parse_args()
 
     repo = Path(args.repo).resolve()
+    rosters_dir = repo / "data/rosters"
+    if args.rebuild_shared_avatars:
+        shared_path = write_shared_avatar_index(rosters_dir)
+        shared_doc = json.loads(shared_path.read_text(encoding="utf-8"))
+        print(json.dumps({
+            "ok": True,
+            "shared_path": str(shared_path),
+            "bytes": shared_path.stat().st_size,
+            "by_id": len(shared_doc.get("by_id") or {}),
+            "by_key": len(shared_doc.get("by_key") or {}),
+        }))
+        return
+
+    if not args.input:
+        ap.error("--input is required unless --rebuild-shared-avatars is specified")
     raw = json.loads(Path(args.input).read_text(encoding="utf-8"))
     doc, per_server = normalize_capture(raw)
 
@@ -546,6 +650,7 @@ def main() -> None:
         latest_dt_utc=doc["captured_at_utc"],
         latest_date=snap_date,
     )
+    write_shared_avatar_index(rosters_dir, snap_date=snap_date)
 
     if args.push:
         subprocess.run(["git", "-C", str(repo), "add", "data/rosters"], check=True)
