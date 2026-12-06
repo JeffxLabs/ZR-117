@@ -2680,7 +2680,7 @@
 
     const stepMod = cw < 420 ? 2 : 1;
     gridSvg += xBuckets.map((bk, idx) => {
-      if (stepMod > 1 && idx % 2 === 1 && idx !== xBuckets.length - 1) return "";
+      if (stepMod > 1 && ((idx % 2 === 1 && idx !== xBuckets.length - 1) || idx === xBuckets.length - 2)) return "";
       const lbl = bk === "all" ? t("filter_all") : `#${bk}`;
       return `<text x="${xForIdx(idx).toFixed(1)}" y="${H - 8}" text-anchor="middle">${esc(lbl)}</text>`;
     }).join("");
