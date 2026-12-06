@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="./i18n.js?v=1"></script>
+  <script src="./i18n.js?v=2"></script>
   <style>
     @font-face {
       font-family: 'Noto Sans Thai'; font-style: normal; font-weight: 400 700; font-display: swap;
@@ -112,6 +112,7 @@
       padding-left: clamp(12px, 3vw, 24px);
       padding-right: clamp(12px, 3vw, 24px);
     }
+    @media (min-width: 1800px) { .wrap { max-width: 1400px; } }
     .num { font-variant-numeric: tabular-nums; }
     .muted { color: var(--text-2); }
     .dim { color: var(--text-3); }
@@ -484,6 +485,8 @@
     .inline-bar span { display: block; height: 100%; border-radius: 0 2px 2px 0; }
     .more-row { display: flex; justify-content: center; padding: 12px; border-top: 1px solid var(--line); }
     .show-sm { display: none; }
+    .hide-md { }
+    @media (max-width: 960px) { .hide-md { display: none !important; } }
     @media (max-width: 720px) {
       .hide-sm { display: none !important; }
       .show-sm { display: inline; }
@@ -491,8 +494,79 @@
       .sub.sub-row.show-sm { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
       th, td { padding: 8px 9px; }
     }
-    @media (max-width: 420px) {
+    @media (max-width: 440px) {
       .rk-right .hq30-tag { display: none; }
+      .card { padding: 12px 12px; }
+      .segmented button { padding: 6px 8px; font-size: 12px; }
+      th, td { padding: 7px 7px; font-size: 12.5px; }
+      .axis-grid { grid-template-columns: 1fr; }
+    }
+
+    /* All-Servers Landing Comparison Dashboard */
+    .srv-chip-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 14px; }
+    .srv-chip {
+      display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px;
+      border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface);
+      color: var(--text-3); font-size: 12.5px; font-weight: 650; cursor: pointer; white-space: nowrap;
+      transition: border-color .14s, background .14s, color .14s;
+    }
+    .srv-chip i.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--chip-c, var(--home)); opacity: .45; flex: none; }
+    .srv-chip[aria-pressed="true"] { color: var(--text); border-color: var(--chip-c, var(--home-ink)); background: var(--surface-2); }
+    .srv-chip[aria-pressed="true"] i.dot { opacity: 1; }
+    .srv-chip:hover { border-color: var(--line-3); color: var(--text); }
+
+    .explorer-controls { display: grid; gap: 10px; margin-bottom: 12px; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .axis-grid { display: grid; gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 720px) { .axis-grid { grid-template-columns: 1fr; } }
+    .axis-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .axis-field label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--text-3); }
+    .axis-field .select { width: 100%; height: 34px; font-size: 13px; }
+
+    .viz-grid { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); margin-top: 14px; }
+    @media (min-width: 1020px) { .viz-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .chart .avg-line { stroke: var(--line-3); stroke-dasharray: 4 4; stroke-width: 1.25; }
+    .chart .iso-line { stroke: var(--line-2); stroke-dasharray: 2 4; stroke-width: 1; opacity: .8; }
+    .chart .iso-lbl { fill: var(--text-3); font-size: 10.5px; font-weight: 600; }
+    .chart .bubble { cursor: pointer; transition: opacity .14s; }
+    .chart .bubble:hover { opacity: 1 !important; stroke-width: 2.8 !important; }
+    .chart .bubble-lbl { fill: var(--text); font-size: 11.5px; font-weight: 700; pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+
+    .tier-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tier-key {
+      display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 9px;
+      border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg);
+      color: var(--text-2); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .tier-key i { width: 9px; height: 9px; border-radius: 2px; flex: none; }
+    .tier-key:hover { border-color: var(--line-3); color: var(--text); }
+    .tier-key[aria-pressed="true"] { border-color: var(--text-2); background: var(--surface-2); color: var(--text); }
+
+    .stack-list { display: grid; gap: 10px; }
+    .stack-row { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 8px 10px; align-items: center; }
+    .stack-srv {
+      all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      font-weight: 700; font-size: 13px; color: var(--text); white-space: nowrap;
+    }
+    .stack-srv:hover { color: var(--home-ink); text-decoration: underline; text-underline-offset: 2px; }
+    .stack-srv i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    .stack-bar {
+      display: flex; height: 22px; border-radius: 6px; overflow: hidden;
+      background: var(--surface-2); border: 1px solid var(--line); min-width: 0;
+    }
+    .stack-bar.scaled { background: transparent; border-color: transparent; }
+    .stack-seg {
+      height: 100%; cursor: pointer; transition: opacity .15s, filter .15s;
+      border-right: 1px solid rgba(0, 0, 0, .25); min-width: 2px;
+    }
+    .stack-seg:last-child { border-right: 0; }
+    .stack-seg.dimmed { opacity: .18; }
+    .stack-seg:hover { filter: brightness(1.15); }
+    .stack-val { font-size: 12.5px; color: var(--text-2); white-space: nowrap; text-align: right; min-width: 72px; }
+    @media (max-width: 440px) {
+      .stack-row { grid-template-columns: 46px minmax(0, 1fr); gap: 4px 8px; }
+      .stack-val { grid-column: 2; text-align: left; font-size: 11.5px; min-width: 0; }
     }
 
     /* Compare metric strip */
@@ -668,11 +742,12 @@
   <main id="main" tabindex="-1">
     <div class="wrap event-bar">
       <div class="event-top">
-        <h1 class="event-title" id="pageTitle">Server 117</h1>
+        <h1 class="event-title" id="pageTitle">All Servers · Comparison</h1>
         <button type="button" class="pill toggle" id="compareToggle" aria-pressed="false">
           <span class="toggle-track" aria-hidden="true"><span></span></span>
           <span data-i18n="compare_toggle">Compare</span>
         </button>
+        <button type="button" class="btn" id="quickCompareBtn" data-i18n="compare_two_btn" hidden>Compare 2 Servers</button>
       </div>
       <div class="event-meta" id="serverMeta"></div>
 
@@ -739,7 +814,7 @@
       </div>
     </div>
 
-    <nav class="tabs-bar" aria-label="Sections">
+    <nav class="tabs-bar" id="tabsBar" aria-label="Sections">
       <div class="wrap tabs" role="tablist" id="tabs">
         <button class="tab" role="tab" id="tab-overview" aria-controls="view-overview" data-tab="overview" data-i18n="tab_overview">Overview</button>
         <button class="tab" role="tab" id="tab-alliances" aria-controls="view-alliances" data-tab="alliances" data-i18n="tab_alliances">Alliances</button>
@@ -749,6 +824,7 @@
     </nav>
 
     <div class="wrap views">
+      <section class="view" id="view-all-servers" hidden></section>
       <section class="view" id="view-overview" role="tabpanel" aria-labelledby="tab-overview"></section>
       <section class="view" id="view-alliances" role="tabpanel" aria-labelledby="tab-alliances" hidden></section>
       <section class="view" id="view-players" role="tabpanel" aria-labelledby="tab-players" hidden></section>
@@ -839,6 +915,17 @@
     trendSrvMetric: "total_power",
     diffFromA: "", diffToA: "",
     diffFromB: "", diffToB: "",
+    allHiddenServers: new Set(),
+    scatterPreset: "pwr_pop",
+    scatterX: "total_members",
+    scatterY: "total_power",
+    scatterSize: "avg_power",
+    compMode: "pct",       // "pct" | "abs" | "pop"
+    compSort: "total_power",
+    compHighlightTier: "",
+    curveMode: "cum",      // "cum" | "nth"
+    matrixSort: "total_power",
+    matrixDir: "desc",
     profile: null,        // { type: "p" | "a", srv, id }
   };
 
@@ -914,6 +1001,8 @@
     document.getElementById("closeCompareBtn").title = t("close_compare");
     document.getElementById("drawerCopy").setAttribute("aria-label", t("copy_link"));
     document.getElementById("drawerClose").setAttribute("aria-label", t("close"));
+    const qc = document.getElementById("quickCompareBtn");
+    if (qc) qc.textContent = t("compare_two_btn");
   }
 
   function setLanguage(code, push) {
@@ -1058,25 +1147,30 @@
     if (restoring) return;
     const u = new URL(location.href);
     const sp = u.searchParams;
-    sp.set("server", state.server);
     sp.delete("s");
-    if (state.date && state.date !== "latest") sp.set("date", state.date); else sp.delete("date");
-    if (state.tab !== "overview") sp.set("tab", state.tab); else sp.delete("tab");
-    if (state.lang !== "en") sp.set("lang", state.lang); else sp.delete("lang");
-    if (state.compareOn && state.serverB) {
-      sp.set("compare", state.serverB);
-      if (state.dateB && state.dateB !== "latest") sp.set("dateB", state.dateB); else sp.delete("dateB");
-      if (state.cmpScope !== "server") sp.set("scope", state.cmpScope); else sp.delete("scope");
-      if (state.cmpScope === "alliance") {
-        if (state.cmpAllianceA) sp.set("a", state.cmpAllianceA); else sp.delete("a");
-        if (state.cmpAllianceB) sp.set("b", state.cmpAllianceB); else sp.delete("b");
-      } else if (state.cmpScope === "player") {
-        if (state.cmpPlayerA) sp.set("a", state.cmpPlayerA); else sp.delete("a");
-        if (state.cmpPlayerB) sp.set("b", state.cmpPlayerB); else sp.delete("b");
-      } else { sp.delete("a"); sp.delete("b"); }
-    } else {
+    if (!state.server) {
+      sp.delete("server"); sp.delete("date"); sp.delete("tab");
       sp.delete("compare"); sp.delete("dateB"); sp.delete("scope"); sp.delete("a"); sp.delete("b");
+    } else {
+      sp.set("server", state.server);
+      if (state.date && state.date !== "latest") sp.set("date", state.date); else sp.delete("date");
+      if (state.tab !== "overview") sp.set("tab", state.tab); else sp.delete("tab");
+      if (state.compareOn && state.serverB) {
+        sp.set("compare", state.serverB);
+        if (state.dateB && state.dateB !== "latest") sp.set("dateB", state.dateB); else sp.delete("dateB");
+        if (state.cmpScope !== "server") sp.set("scope", state.cmpScope); else sp.delete("scope");
+        if (state.cmpScope === "alliance") {
+          if (state.cmpAllianceA) sp.set("a", state.cmpAllianceA); else sp.delete("a");
+          if (state.cmpAllianceB) sp.set("b", state.cmpAllianceB); else sp.delete("b");
+        } else if (state.cmpScope === "player") {
+          if (state.cmpPlayerA) sp.set("a", state.cmpPlayerA); else sp.delete("a");
+          if (state.cmpPlayerB) sp.set("b", state.cmpPlayerB); else sp.delete("b");
+        } else { sp.delete("a"); sp.delete("b"); }
+      } else {
+        sp.delete("compare"); sp.delete("dateB"); sp.delete("scope"); sp.delete("a"); sp.delete("b");
+      }
     }
+    if (state.lang !== "en") sp.set("lang", state.lang); else sp.delete("lang");
     if (state.profile) {
       sp.delete("player"); sp.delete("alliance");
       sp.set(state.profile.type === "p" ? "player" : "alliance", `${state.profile.srv}:${state.profile.id}`);
@@ -1093,21 +1187,29 @@
     const servers = (state.catalog?.servers || []).map(s => String(s.server_id));
     const hashSrv = (location.hash.match(/^#s(\d+)$/i) || [])[1];
     const reqSrv = sp.get("server") || sp.get("s") || hashSrv;
+    const pDeep = (sp.get("player") || "").split(":")[0];
+    const aDeep = (sp.get("alliance") || "").split(":")[0];
+    const cmp = sp.get("compare");
     if (reqSrv && servers.includes(String(reqSrv))) {
       state.server = String(reqSrv);
+    } else if (pDeep && servers.includes(String(pDeep))) {
+      state.server = String(pDeep);
+    } else if (aDeep && servers.includes(String(aDeep))) {
+      state.server = String(aDeep);
+    } else if (cmp && servers.includes(String(cmp))) {
+      state.server = servers.includes("117") && String(cmp) !== "117" ? "117" : (servers.find(s => s !== String(cmp)) || String(cmp));
     } else {
-      state.server = servers.includes("117") ? "117" : (servers[0] || "117");
+      state.server = "";
     }
     state.date = sp.get("date") || "latest";
     const tab = sp.get("tab");
     state.tab = ["overview", "alliances", "players", "trends"].includes(tab) ? tab : "overview";
-    const cmp = sp.get("compare");
-    if (cmp && servers.includes(String(cmp))) {
+    if (state.server && cmp && servers.includes(String(cmp))) {
       state.compareOn = true;
       state.serverB = String(cmp);
     } else {
       state.compareOn = false;
-      state.serverB = servers.find(s => s !== state.server) || state.server;
+      state.serverB = servers.find(s => s !== state.server) || servers[1] || servers[0] || "";
     }
     state.dateB = sp.get("dateB") || "latest";
     const sc = sp.get("scope");
@@ -1139,9 +1241,13 @@
   function populateServerSelect() {
     const servers = state.catalog?.servers || [];
     const sel = document.getElementById("serverSelect");
-    sel.innerHTML = servers.map(s =>
-      `<option value="${esc(s.server_id)}" ${String(s.server_id) === String(state.server) ? "selected" : ""}>S${esc(s.server_id)} · ${esc(s.latest_date || "")}</option>`
-    ).join("");
+    const opts = [
+      `<option value="" ${!state.server ? "selected" : ""}>${esc(t("all_servers_opt"))}</option>`,
+      ...servers.map(s =>
+        `<option value="${esc(s.server_id)}" ${String(s.server_id) === String(state.server) ? "selected" : ""}>S${esc(s.server_id)} · ${esc(s.latest_date || "")}</option>`
+      ),
+    ];
+    sel.innerHTML = opts.join("");
   }
 
   function populateLangSelect() {
@@ -1155,7 +1261,9 @@
   function updateServerHeaderAndSvs(snapA, snapB) {
     document.getElementById("pageTitle").textContent = t("server_title", { n: snapA.server_id });
     const cmpBtn = document.getElementById("compareToggle");
+    cmpBtn.hidden = false;
     cmpBtn.setAttribute("aria-pressed", String(state.compareOn));
+    document.getElementById("quickCompareBtn").hidden = true;
 
     const meta = getServerMeta(snapA.server_id);
     const hist = meta?.history || [];
@@ -1169,10 +1277,20 @@
       : `<span class="pill">${esc(t("captured_at", { time: stamp }))}</span>`;
 
     metaEl.innerHTML = `
+      <button type="button" class="pill" id="backAllServersBtn" style="cursor:pointer">← ${esc(t("all_servers_back"))}</button>
       <span class="pill pill-home">S${esc(snapA.server_id)}</span>
       ${dateControl}
       <span class="pill">${esc(t("alliances_n", { n: fmt(snapA.total_alliances) }))} · ${esc(t("players_n", { n: fmt(snapA.total_members) }))}</span>
     `;
+    const backBtn = document.getElementById("backAllServersBtn");
+    if (backBtn) {
+      backBtn.onclick = async () => {
+        state.server = "";
+        state.compareOn = false;
+        await renderAll();
+        syncUrl(true);
+      };
+    }
     const mDateSel = document.getElementById("metaDateSelect");
     if (mDateSel) {
       mDateSel.onchange = async e => {
@@ -2186,6 +2304,684 @@
     };
   }
 
+  // ---------- All-Servers Comparison Dashboard ----------
+  const TIER_VISUALS = [
+    { key: "100m_plus", label: "100M+", color: "var(--pwr-6)" },
+    { key: "70_100m", label: "70–100M", color: "var(--pwr-5)" },
+    { key: "50_70m", label: "50–70M", color: "var(--pwr-4)" },
+    { key: "35_50m", label: "35–50M", color: "var(--pwr-3)" },
+    { key: "20_35m", label: "20–35M", color: "var(--pwr-2)" },
+    { key: "under_20m", label: "<20M", color: "var(--pwr-1)" },
+  ];
+
+  const SCATTER_METRICS = {
+    total_power: { label: () => t("m_total_power"), fmt: fmtShort, axisFmt: fmtShort },
+    total_members: { label: () => t("m_population"), fmt: fmt, axisFmt: fmt },
+    avg_power: { label: () => t("m_avg_power"), fmt: fmtShort, axisFmt: fmtShort },
+    median_power: { label: () => t("m_median_power"), fmt: fmtShort, axisFmt: fmtShort },
+    top10_power: { label: () => t("m_top10_power"), fmt: fmtShort, axisFmt: fmtShort },
+    top50_power: { label: () => t("m_top50_power"), fmt: fmtShort, axisFmt: fmtShort },
+    top50_share_pct: { label: () => t("m_top50_share"), fmt: v => `${Number(v).toFixed(1)}%`, axisFmt: v => `${Number(v).toFixed(1)}%` },
+    tier_100m_count: { label: () => t("m_tier_100m"), fmt: fmt, axisFmt: fmt },
+    hq30_count: { label: () => t("m_hq30_count"), fmt: fmt, axisFmt: fmt },
+    total_kills: { label: () => t("m_total_kills"), fmt: fmtShort, axisFmt: fmtShort },
+    kills_per_member: { label: () => t("m_kills_per_pop"), fmt: fmtShort, axisFmt: fmtShort },
+    max_power: { label: () => t("m_max_power"), fmt: fmtShort, axisFmt: fmtShort },
+  };
+
+  function serverColor(sid) {
+    const id = String(sid);
+    if (id === "117") return CHART_COLORS[0];
+    const others = (state.catalog?.servers || [])
+      .map(s => String(s.server_id))
+      .filter(s => s !== "117")
+      .sort((a, b) => Number(a) - Number(b));
+    const idx = others.indexOf(id);
+    const palette = CHART_COLORS.slice(1);
+    return idx >= 0 ? palette[idx % palette.length] : CHART_COLORS[1];
+  }
+
+  function computeAnalyticsFromSnap(snap) {
+    const members = [];
+    for (const a of (snap?.alliances || [])) {
+      for (const m of (a.members || [])) members.push(m);
+    }
+    const pwrs = members.map(m => Number(m.battle_power || 0)).sort((a, b) => b - a);
+    const hqs = members.map(m => hqOf(m));
+    const n = pwrs.length;
+    const sumP = pwrs.reduce((acc, v) => acc + v, 0);
+    const avgP = n ? Math.round(sumP / n) : 0;
+    const medP = n === 0 ? 0 : (n % 2 ? pwrs[(n - 1) >> 1] : Math.round((pwrs[n / 2 - 1] + pwrs[n / 2]) / 2));
+    const maxP = n ? pwrs[0] : 0;
+    const totKills = members.reduce((acc, m) => acc + Number(m.kill_count || 0), 0);
+    const top10P = pwrs.slice(0, 10).reduce((acc, v) => acc + v, 0);
+    const top50P = pwrs.slice(0, 50).reduce((acc, v) => acc + v, 0);
+    const tierDefs = [
+      ["100m_plus", 100e6, Infinity],
+      ["70_100m", 70e6, 100e6],
+      ["50_70m", 50e6, 70e6],
+      ["35_50m", 35e6, 50e6],
+      ["20_35m", 20e6, 35e6],
+      ["under_20m", 0, 20e6],
+    ];
+    const tiers = tierDefs.map(([key, lo, hi]) => {
+      const sub = pwrs.filter(p => p >= lo && p < hi);
+      return { key, count: sub.length, power: sub.reduce((a, b) => a + b, 0) };
+    });
+    const curveRanks = [10, 25, 50, 100, 200, 300, 500, 800, 1000];
+    const curve = [];
+    for (const r of curveRanks) {
+      if (r <= n) curve.push({ rank: r, cum_power: pwrs.slice(0, r).reduce((a, b) => a + b, 0), nth_power: pwrs[r - 1] });
+    }
+    if (n > 0 && (!curve.length || curve[curve.length - 1].rank !== n)) {
+      curve.push({ rank: n, cum_power: sumP, nth_power: pwrs[n - 1] });
+    }
+    return {
+      member_power_sum: sumP,
+      avg_power: avgP,
+      median_power: medP,
+      max_power: maxP,
+      kills_per_member: n ? Math.round(totKills / n) : 0,
+      avg_hq: n ? Number((hqs.reduce((a, b) => a + b, 0) / n).toFixed(2)) : 0,
+      hq30_pct: n ? Number(((Number(snap.hq30_count || 0) / n) * 100).toFixed(1)) : 0,
+      top10_power: top10P,
+      top50_power: top50P,
+      top50_share_pct: sumP ? Number(((top50P / sumP) * 100).toFixed(1)) : 0,
+      power_tiers: tiers,
+      rank_curve: curve,
+    };
+  }
+
+  async function ensureAllServerAnalytics() {
+    const rawServers = state.catalog?.servers || [];
+    const enriched = await Promise.all(rawServers.map(async s => {
+      if (Array.isArray(s.power_tiers) && Array.isArray(s.rank_curve) && s.avg_power != null) {
+        return { ...s };
+      }
+      try {
+        const snap = await loadServerSnap(s.server_id, "latest");
+        return { ...s, ...computeAnalyticsFromSnap(snap) };
+      } catch (_) {
+        return { ...s };
+      }
+    }));
+    return enriched.map(s => {
+      const tierMap = new Map((s.power_tiers || []).map(x => [x.key, x]));
+      const mSum = Number(s.member_power_sum || s.total_power || 1);
+      const pop = Math.max(1, Number(s.total_members || 0));
+      const t100 = tierMap.get("100m_plus") || { count: 0, power: 0 };
+      const t70 = tierMap.get("70_100m") || { count: 0, power: 0 };
+      const tLo = tierMap.get("under_20m") || { count: 0, power: 0 };
+      const highCount = Number(t100.count || 0) + Number(t70.count || 0);
+      const highPower = Number(t100.power || 0) + Number(t70.power || 0);
+      return {
+        ...s,
+        _sid: String(s.server_id),
+        _color: serverColor(s.server_id),
+        _tierMap: tierMap,
+        _mSum: mSum,
+        _tier100mCount: Number(t100.count || 0),
+        _highCount: highCount,
+        _highSharePct: mSum ? (highPower / mSum) * 100 : 0,
+        _lowSharePct: mSum ? (Number(tLo.power || 0) / mSum) * 100 : 0,
+        _hq30Pct: s.hq30_pct != null ? Number(s.hq30_pct) : (Number(s.hq30_count || 0) / pop) * 100,
+      };
+    });
+  }
+
+  function srvMetricVal(s, key) {
+    if (key === "tier_100m_count") return Number(s._tier100mCount || 0);
+    return Number(s[key] || 0);
+  }
+
+  function openServerFromAll(sid) {
+    state.server = String(sid);
+    state.date = "latest";
+    state.compareOn = false;
+    state.tab = "overview";
+    state.playerAlliance = "";
+    state.playerLimit = 100;
+    state.trendSelectedAlliances = [];
+    hideTip();
+    renderAll();
+    syncUrl(true);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function drawAllServersScatterSvg(container, servers) {
+    if (!container) return;
+    if (!servers.length) {
+      container.innerHTML = `<div class="dim" style="padding:28px 0;text-align:center;">${esc(t("need_server_selected"))}</div>`;
+      return;
+    }
+    const cw = Math.max(300, container.clientWidth || 680);
+    const W = cw;
+    const H = cw < 460 ? 280 : 340;
+    const padL = cw < 460 ? 50 : 62, padR = cw < 460 ? 20 : 28, padT = 26, padB = 42;
+    const xKey = state.scatterX, yKey = state.scatterY, sKey = state.scatterSize;
+    const xCfg = SCATTER_METRICS[xKey] || SCATTER_METRICS.total_members;
+    const yCfg = SCATTER_METRICS[yKey] || SCATTER_METRICS.total_power;
+    const sCfg = SCATTER_METRICS[sKey] || SCATTER_METRICS.avg_power;
+
+    const xVals = servers.map(s => srvMetricVal(s, xKey));
+    const yVals = servers.map(s => srvMetricVal(s, yKey));
+    const sVals = servers.map(s => srvMetricVal(s, sKey));
+
+    const span = (arr, padFrac = 0.14) => {
+      let lo = Math.min(...arr), hi = Math.max(...arr);
+      if (lo === hi) { lo = Math.max(0, lo * 0.85); hi = hi * 1.15 || 1; }
+      const d = hi - lo;
+      return [Math.max(0, lo - d * padFrac), hi + d * padFrac];
+    };
+    const [xMin, xMax] = span(xVals, 0.14);
+    const [yMin, yMax] = span(yVals, 0.16);
+    const sMin = Math.min(...sVals), sMax = Math.max(...sVals);
+    const xFor = v => padL + ((v - xMin) / Math.max(1e-9, xMax - xMin)) * (W - padL - padR);
+    const yFor = v => padT + (1 - (v - yMin) / Math.max(1e-9, yMax - yMin)) * (H - padT - padB);
+    const rMin = cw < 460 ? 7 : 9, rMax = cw < 460 ? 17 : 23;
+    const rFor = v => sMax === sMin ? (rMin + rMax) / 2 : rMin + Math.sqrt((v - sMin) / (sMax - sMin)) * (rMax - rMin);
+
+    const xTicks = [xMin, (xMin + xMax) / 2, xMax];
+    const yTicks = [yMin, (yMin + yMax) / 2, yMax];
+
+    let gridSvg = yTicks.map(v => {
+      const y = yFor(v).toFixed(1);
+      return `<line class="grid-line" x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}"/><text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end">${esc(yCfg.axisFmt(Math.round(v)))}</text>`;
+    }).join("");
+    gridSvg += xTicks.map((v, idx) => {
+      const x = xFor(v).toFixed(1);
+      const anchor = idx === 0 ? "start" : idx === xTicks.length - 1 ? "end" : "middle";
+      return `<line class="grid-line" x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}"/><text x="${x}" y="${H - 22}" text-anchor="${anchor}">${esc(xCfg.axisFmt(Number(v.toFixed(1))))}</text>`;
+    }).join("");
+    gridSvg += `<text x="${((padL + W - padR) / 2).toFixed(1)}" y="${H - 5}" text-anchor="middle" style="font-weight:600;fill:var(--text-3);">${esc(xCfg.label())}</text>`;
+
+    // Diagonal iso-efficiency lines when plotting Total Power vs Population
+    let isoSvg = "";
+    if (xKey === "total_members" && yKey === "total_power") {
+      for (const slope of [30e6, 40e6, 50e6]) {
+        const rx1 = Math.max(xMin, yMin / slope);
+        const rx2 = Math.min(xMax, yMax / slope);
+        if (rx2 > rx1) {
+          const sx1 = xFor(rx1), sy1 = yFor(rx1 * slope), sx2 = xFor(rx2), sy2 = yFor(rx2 * slope);
+          isoSvg += `<line class="iso-line" x1="${sx1.toFixed(1)}" y1="${sy1.toFixed(1)}" x2="${sx2.toFixed(1)}" y2="${sy2.toFixed(1)}"/>`;
+          isoSvg += `<text class="iso-lbl" x="${(sx2 - 4).toFixed(1)}" y="${Math.max(padT + 11, sy2 + 12).toFixed(1)}" text-anchor="end">${Math.round(slope / 1e6)}M/p</text>`;
+        }
+      }
+    }
+
+    // Cross-server average dashed guides
+    const avgX = xVals.reduce((a, b) => a + b, 0) / servers.length;
+    const avgY = yVals.reduce((a, b) => a + b, 0) / servers.length;
+    const ax = xFor(avgX).toFixed(1), ay = yFor(avgY).toFixed(1);
+    const avgSvg = `
+      <line class="avg-line" x1="${ax}" y1="${padT}" x2="${ax}" y2="${H - padB}"/>
+      <line class="avg-line" x1="${padL}" y1="${ay}" x2="${W - padR}" y2="${ay}"/>
+      <text class="iso-lbl" x="${Number(ax) + 4}" y="${padT + 11}">${esc(t("avg_line_lbl"))}</text>
+    `;
+
+    // Bubbles sorted largest first so smaller bubbles render on top
+    const nodes = servers.map(s => {
+      const xv = srvMetricVal(s, xKey), yv = srvMetricVal(s, yKey), sv = srvMetricVal(s, sKey);
+      return {
+        s, xv, yv, sv,
+        cx: xFor(xv), cy: yFor(yv), r: rFor(sv),
+        lx: xFor(xv), ly: Math.max(padT + 14, yFor(yv) - rFor(sv) - 7),
+      };
+    }).sort((a, b) => b.r - a.r);
+
+    // Deterministic label collision avoidance
+    for (let iter = 0; iter < 45; iter++) {
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const a = nodes[i], b = nodes[j];
+          const dx = a.lx - b.lx, dy = a.ly - b.ly;
+          if (Math.abs(dx) < 38 && Math.abs(dy) < 16) {
+            const pushY = (dy >= 0 ? 1 : -1) * 2.5;
+            const pushX = (dx >= 0 ? 1 : -1) * 2.0;
+            a.ly += pushY; b.ly -= pushY;
+            a.lx += pushX; b.lx -= pushX;
+          }
+        }
+        // Keep labels clear of their own and neighboring bubble centers
+        const n = nodes[i];
+        n.lx = Math.max(padL + 18, Math.min(W - padR - 18, n.lx));
+        n.ly = Math.max(padT + 13, Math.min(H - padB - 6, n.ly));
+      }
+    }
+
+    const bubblesSvg = nodes.map(n => {
+      const { s, xv, yv, sv, cx, cy, r, lx, ly } = n;
+      const tip = `<b>S${esc(s._sid)}</b><br>${esc(xCfg.label())}: <b class="num">${esc(xCfg.fmt(xv))}</b><br>${esc(yCfg.label())}: <b class="num">${esc(yCfg.fmt(yv))}</b><br>${esc(sCfg.label())}: <b class="num">${esc(sCfg.fmt(sv))}</b><br>${esc(t("m_median_power"))}: <span class="num">${esc(fmtShort(s.median_power))}</span><br><span class="dim">${esc(t("click_open_srv", { n: s._sid }))}</span>`;
+      const dist = Math.hypot(lx - cx, ly - cy);
+      const leader = dist > r + 15
+        ? `<line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${lx.toFixed(1)}" y2="${(ly + 2).toFixed(1)}" stroke="${s._color}" stroke-opacity="0.45" stroke-width="1"/>`
+        : "";
+      return `
+        ${leader}
+        <circle class="bubble" data-srv-open="${esc(s._sid)}" data-tip="${esc(tip)}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${s._color}" fill-opacity="0.28" stroke="${s._color}" stroke-width="2.2"/>
+        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="2.8" fill="${s._color}" pointer-events="none"/>
+        <text class="bubble-lbl" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle">S${esc(s._sid)}</text>
+      `;
+    }).join("");
+
+    container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${gridSvg}${isoSvg}${avgSvg}${bubblesSvg}</svg>`;
+    container.querySelectorAll(".bubble").forEach(b => {
+      b.addEventListener("mouseenter", e => showTip(b.dataset.tip, e.clientX, e.clientY));
+      b.addEventListener("mousemove", e => showTip(b.dataset.tip, e.clientX, e.clientY));
+      b.addEventListener("mouseleave", hideTip);
+      b.addEventListener("click", () => openServerFromAll(b.dataset.srvOpen));
+    });
+  }
+
+  function drawAllServersCurveSvg(container, servers) {
+    if (!container) return;
+    if (!servers.length) {
+      container.innerHTML = `<div class="dim" style="padding:28px 0;text-align:center;">${esc(t("need_server_selected"))}</div>`;
+      return;
+    }
+    const mode = state.curveMode; // "cum" | "nth"
+    const stdRanks = [10, 25, 50, 100, 200, 300, 500, 800, 1000];
+    const maxPop = Math.max(...servers.map(s => Number(s.total_members || 0)));
+    const xBuckets = stdRanks.filter(r => r < maxPop);
+    xBuckets.push("all");
+
+    const pointsFor = s => {
+      const curve = s.rank_curve || [];
+      if (!curve.length) return [];
+      const byRank = new Map(curve.map(pt => [Number(pt.rank), pt]));
+      const lastPt = curve[curve.length - 1];
+      return xBuckets.map((bk, idx) => {
+        const pt = bk === "all" ? lastPt : byRank.get(bk);
+        if (!pt) return null;
+        return {
+          idx,
+          rank: Number(pt.rank),
+          label: bk === "all" ? `${t("filter_all")} (${fmt(pt.rank)})` : `#${bk}`,
+          val: Number(mode === "nth" ? pt.nth_power : pt.cum_power),
+        };
+      }).filter(Boolean);
+    };
+
+    const series = servers.map(s => ({ s, pts: pointsFor(s) })).filter(x => x.pts.length);
+    const allVals = series.flatMap(x => x.pts.map(p => p.val));
+    if (!allVals.length) {
+      container.innerHTML = `<div class="dim" style="padding:24px 0;">${esc(t("no_matches"))}</div>`;
+      return;
+    }
+
+    const cw = Math.max(300, container.clientWidth || 560);
+    const W = cw, H = cw < 460 ? 250 : 280;
+    const padL = 56, padR = 44, padT = 18, padB = 30;
+    let minV = Math.min(...allVals), maxV = Math.max(...allVals);
+    if (minV === maxV) { minV = Math.max(0, minV * 0.85); maxV = maxV * 1.15 || 1; }
+    else { minV = mode === "cum" ? 0 : Math.max(0, minV * 0.9); maxV = maxV * 1.05; }
+    const xForIdx = i => padL + (i / Math.max(1, xBuckets.length - 1)) * (W - padL - padR);
+    const yFor = v => padT + (1 - (v - minV) / Math.max(1e-9, maxV - minV)) * (H - padT - padB);
+
+    const yTicks = [minV, (minV + maxV) / 2, maxV];
+    let gridSvg = yTicks.map(v => {
+      const y = yFor(v).toFixed(1);
+      return `<line class="grid-line" x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}"/><text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end">${esc(fmtShort(Math.round(v)))}</text>`;
+    }).join("");
+
+    const stepMod = cw < 420 ? 2 : 1;
+    gridSvg += xBuckets.map((bk, idx) => {
+      if (stepMod > 1 && idx % 2 === 1 && idx !== xBuckets.length - 1) return "";
+      const lbl = bk === "all" ? t("filter_all") : `#${bk}`;
+      return `<text x="${xForIdx(idx).toFixed(1)}" y="${H - 8}" text-anchor="middle">${esc(lbl)}</text>`;
+    }).join("");
+
+    const pathsSvg = series.map(({ s, pts }) => {
+      const d = pts.map((p, k) => `${k === 0 ? "M" : "L"}${xForIdx(p.idx).toFixed(1)},${yFor(p.val).toFixed(1)}`).join(" ");
+      const dots = pts.map(p => `<circle cx="${xForIdx(p.idx).toFixed(1)}" cy="${yFor(p.val).toFixed(1)}" r="2.7" fill="${s._color}"/>`).join("");
+      return `<path d="${d}" fill="none" stroke="${s._color}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>${dots}`;
+    }).join("");
+
+    // Right-edge server labels with vertical overlap prevention
+    const endLabels = series.map(({ s, pts }) => {
+      const last = pts[pts.length - 1];
+      return { s, x: xForIdx(last.idx) + 6, y: yFor(last.val) + 4 };
+    }).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < endLabels.length; i++) {
+      if (endLabels[i].y - endLabels[i - 1].y < 13) endLabels[i].y = endLabels[i - 1].y + 13;
+    }
+    const endSvg = endLabels.map(el =>
+      `<text x="${el.x.toFixed(1)}" y="${Math.min(H - padB, el.y).toFixed(1)}" style="font-size:11px;font-weight:700;fill:${el.s._color};cursor:pointer;" data-srv-open="${esc(el.s._sid)}">S${esc(el.s._sid)}</text>`
+    ).join("");
+
+    // Vertical interactive hover columns for each rank checkpoint
+    const colW = (W - padL - padR) / Math.max(1, xBuckets.length - 1);
+    const hitsSvg = xBuckets.map((bk, idx) => {
+      const rows = series.map(({ s, pts }) => {
+        const pt = pts.find(p => p.idx === idx);
+        return pt ? { s, pt } : null;
+      }).filter(Boolean).sort((a, b) => b.pt.val - a.pt.val);
+      if (!rows.length) return "";
+      const head = bk === "all" ? t("filter_all") : t("curve_rank_lbl", { n: bk });
+      const tip = `<b>${esc(head)}</b><br>` + rows.map(r =>
+        `<span style="color:${r.s._color};font-weight:700;">S${esc(r.s._sid)}</span>: <b class="num">${esc(fmtShort(r.pt.val))}</b>`
+      ).join("<br>");
+      const hx = Math.max(padL, xForIdx(idx) - colW / 2);
+      const hw = Math.min(colW, W - padR - hx);
+      return `<rect class="hit" x="${hx.toFixed(1)}" y="${padT}" width="${Math.max(16, hw).toFixed(1)}" height="${H - padT - padB}" data-tip="${esc(tip)}"/>`;
+    }).join("");
+
+    container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${gridSvg}${pathsSvg}${endSvg}${hitsSvg}</svg>`;
+    container.querySelectorAll(".hit").forEach(h => {
+      h.addEventListener("mouseenter", e => showTip(h.dataset.tip, e.clientX, e.clientY));
+      h.addEventListener("mousemove", e => showTip(h.dataset.tip, e.clientX, e.clientY));
+      h.addEventListener("mouseleave", hideTip);
+      h.addEventListener("click", e => showTip(h.dataset.tip, e.clientX, e.clientY));
+    });
+    container.querySelectorAll("[data-srv-open]").forEach(el => {
+      el.addEventListener("click", () => openServerFromAll(el.dataset.srvOpen));
+    });
+  }
+
+  async function renderAllServers() {
+    document.getElementById("compareToggle").hidden = true;
+    document.getElementById("svsPanel").hidden = true;
+    document.getElementById("tabsBar").hidden = true;
+    ["overview", "alliances", "players", "trends"].forEach(k => {
+      document.getElementById(`view-${k}`).hidden = true;
+    });
+    const el = document.getElementById("view-all-servers");
+    el.hidden = false;
+
+    const allServers = await ensureAllServerAnalytics();
+    const qCmpBtn = document.getElementById("quickCompareBtn");
+    qCmpBtn.hidden = allServers.length < 2;
+    qCmpBtn.textContent = t("compare_two_btn");
+
+    document.getElementById("pageTitle").textContent = t("all_servers_title");
+    const totAlliances = allServers.reduce((a, s) => a + Number(s.total_alliances || 0), 0);
+    const totPlayers = allServers.reduce((a, s) => a + Number(s.total_members || 0), 0);
+    document.getElementById("serverMeta").innerHTML = `
+      <span class="pill pill-home">${esc(t("servers_n", { n: fmt(allServers.length) }))}</span>
+      <span class="pill">${esc(t("alliances_n", { n: fmt(totAlliances) }))} · ${esc(t("players_n", { n: fmt(totPlayers) }))}</span>
+      ${state.catalog?.updated_at_et ? `<span class="pill">${esc(t("captured_at", { time: state.catalog.updated_at_et }))}</span>` : ""}
+    `;
+    document.getElementById("footerStamp").textContent = state.catalog?.updated_at_et || "";
+
+    const visibleServers = allServers.filter(s => !state.allHiddenServers.has(s._sid));
+    const sortedByTotal = [...allServers].sort((a, b) => Number(b.total_power || 0) - Number(a.total_power || 0));
+    const sortedByAvg = [...allServers].sort((a, b) => Number(b.avg_power || 0) - Number(a.avg_power || 0));
+    const sortedByTop10 = [...allServers].sort((a, b) => Number(b.top10_power || 0) - Number(a.top10_power || 0));
+    const sortedByHq = [...allServers].sort((a, b) => Number(b.hq30_count || 0) - Number(a.hq30_count || 0));
+
+    const bestTotal = sortedByTotal[0];
+    const bestAvg = sortedByAvg[0];
+    const bestTop10 = sortedByTop10[0];
+    const bestHq = sortedByHq[0];
+
+    const kpisHtml = allServers.length ? `<div class="kpis">
+      <button type="button" class="card" data-open-srv="${esc(bestTotal._sid)}">
+        <div class="tile-label">${esc(t("kpi_strongest_srv"))}</div>
+        <div class="tile-value num" style="color:${bestTotal._color}">S${esc(bestTotal._sid)} · ${esc(fmtShort(bestTotal.total_power))}</div>
+        <div class="tile-sub">${esc(t("players_n", { n: fmt(bestTotal.total_members) }))} · ${esc(t("alliances_n", { n: fmt(bestTotal.total_alliances) }))}</div>
+      </button>
+      <button type="button" class="card" data-open-srv="${esc(bestAvg._sid)}">
+        <div class="tile-label">${esc(t("kpi_highest_avg"))}</div>
+        <div class="tile-value num" style="color:${bestAvg._color}">S${esc(bestAvg._sid)} · ${esc(fmtShort(bestAvg.avg_power))}</div>
+        <div class="tile-sub">${esc(t("kpi_avg_sub", { avg: fmtShort(bestAvg.avg_power), med: fmtShort(bestAvg.median_power) }))}</div>
+      </button>
+      <button type="button" class="card" data-open-srv="${esc(bestTop10._sid)}">
+        <div class="tile-label">${esc(t("kpi_strongest_top10"))}</div>
+        <div class="tile-value num" style="color:${bestTop10._color}">S${esc(bestTop10._sid)} · ${esc(fmtShort(bestTop10.top10_power))}</div>
+        <div class="tile-sub">${esc(t("kpi_top10_sub", { n: fmt(bestTop10._tier100mCount) }))}</div>
+      </button>
+      <button type="button" class="card" data-open-srv="${esc(bestHq._sid)}">
+        <div class="tile-label">${esc(t("kpi_most_hq30"))}</div>
+        <div class="tile-value num" style="color:${bestHq._color}">S${esc(bestHq._sid)} · ${fmt(bestHq.hq30_count)}</div>
+        <div class="tile-sub">${esc(t("kpi_hq30_pct_sub", { pct: bestHq._hq30Pct.toFixed(1) }))}</div>
+      </button>
+    </div>` : "";
+
+    const chipBarHtml = `<div class="srv-chip-bar" role="group" aria-label="${esc(t("server_label"))}">
+      ${allServers.map(s => {
+        const active = !state.allHiddenServers.has(s._sid);
+        return `<button type="button" class="srv-chip" data-toggle-srv="${esc(s._sid)}" aria-pressed="${active}" style="--chip-c:${s._color}">
+          <i class="dot"></i><span>S${esc(s._sid)}</span>
+        </button>`;
+      }).join("")}
+      ${state.allHiddenServers.size ? `<button type="button" class="btn" id="showAllSrvsBtn" style="min-height:30px;padding:0 10px;font-size:12px;">${esc(t("filter_all"))}</button>` : ""}
+    </div>`;
+
+    const metricOpts = sel => Object.entries(SCATTER_METRICS).map(([k, m]) =>
+      `<option value="${esc(k)}" ${sel === k ? "selected" : ""}>${esc(m.label())}</option>`
+    ).join("");
+
+    const explorerHtml = `
+      <div class="card section">
+        <div class="toolbar" style="margin-bottom:10px;">
+          <h2 style="margin:0">${esc(t("scatter_title"))}</h2>
+        </div>
+        <div class="explorer-controls">
+          <div class="preset-row" id="scatterPresets">
+            ${[
+              ["pwr_pop", "preset_pwr_pop"],
+              ["quality_top", "preset_quality_top"],
+              ["hq_pop", "preset_hq_pop"],
+              ["kills_pwr", "preset_kills_pwr"],
+            ].map(([k, lk]) => `<button type="button" class="pill toggle" data-preset="${k}" aria-pressed="${state.scatterPreset === k}" style="cursor:pointer;">${esc(t(lk))}</button>`).join("")}
+          </div>
+          <div class="axis-grid">
+            <div class="axis-field"><label for="scatterXSel">${esc(t("axis_x"))}</label><select class="select" id="scatterXSel">${metricOpts(state.scatterX)}</select></div>
+            <div class="axis-field"><label for="scatterYSel">${esc(t("axis_y"))}</label><select class="select" id="scatterYSel">${metricOpts(state.scatterY)}</select></div>
+            <div class="axis-field"><label for="scatterSizeSel">${esc(t("axis_size"))}</label><select class="select" id="scatterSizeSel">${metricOpts(state.scatterSize)}</select></div>
+          </div>
+        </div>
+        <div class="chart" id="chAllScatter"></div>
+        <p class="note">${esc(t("scatter_note"))}</p>
+      </div>`;
+
+    // Composition section (Stacked tier breakdown)
+    const compRows = visibleServers.slice().sort((a, b) => {
+      if (state.compSort === "high") return b._highSharePct - a._highSharePct || Number(b.total_power || 0) - Number(a.total_power || 0);
+      if (state.compSort === "low") return b._lowSharePct - a._lowSharePct || Number(a.total_power || 0) - Number(b.total_power || 0);
+      if (state.compSort === "avg") return Number(b.avg_power || 0) - Number(a.avg_power || 0);
+      if (state.compSort === "srv") return Number(a._sid) - Number(b._sid);
+      return Number(b.total_power || 0) - Number(a.total_power || 0);
+    });
+    const maxCompPower = Math.max(1, ...compRows.map(s => Number(s._mSum || s.total_power || 0)));
+    const maxCompPop = Math.max(1, ...compRows.map(s => Number(s.total_members || 0)));
+
+    const stackRowsHtml = compRows.map(s => {
+      const mode = state.compMode;
+      const totVal = mode === "pop" ? Math.max(1, Number(s.total_members || 0)) : Math.max(1, Number(s._mSum || s.total_power || 0));
+      const barWidthPct = mode === "pct" ? 100
+        : mode === "abs" ? Math.max(8, (Number(s._mSum || s.total_power || 0) / maxCompPower) * 100)
+        : Math.max(8, (Number(s.total_members || 0) / maxCompPop) * 100);
+      const segs = TIER_VISUALS.map(tv => {
+        const td = s._tierMap.get(tv.key) || { count: 0, power: 0 };
+        const segVal = mode === "pop" ? Number(td.count || 0) : Number(td.power || 0);
+        if (!segVal) return "";
+        const segPct = (segVal / totVal) * 100;
+        const pPct = ((Number(td.power || 0) / Math.max(1, Number(s._mSum || 0))) * 100).toFixed(1);
+        const popPct = ((Number(td.count || 0) / Math.max(1, Number(s.total_members || 0))) * 100).toFixed(1);
+        const dimCls = state.compHighlightTier && state.compHighlightTier !== tv.key ? " dimmed" : "";
+        const tip = `<b>S${esc(s._sid)} · ${esc(tv.label)}</b><br>${esc(fmtShort(td.power))} (${pPct}% ${esc(t("metric_power"))})<br>${fmt(td.count)} ${esc(t("col_pop"))} (${popPct}%)`;
+        return `<span class="stack-seg${dimCls}" style="width:${segPct.toFixed(2)}%;background:${tv.color}" data-tip="${esc(tip)}"></span>`;
+      }).join("");
+      const hiData = state.compHighlightTier ? (s._tierMap.get(state.compHighlightTier) || { count: 0, power: 0 }) : null;
+      const rightLbl = hiData
+        ? (mode === "pop"
+            ? `${fmt(hiData.count)} (${((hiData.count / Math.max(1, Number(s.total_members || 0))) * 100).toFixed(0)}%)`
+            : `${esc(fmtShort(hiData.power))} (${((hiData.power / Math.max(1, Number(s._mSum || 0))) * 100).toFixed(0)}%)`)
+        : (mode === "pct"
+            ? `${(Number(s._tierMap.get("100m_plus")?.power || 0) + Number(s._tierMap.get("70_100m")?.power || 0) + Number(s._tierMap.get("50_70m")?.power || 0)) ? (((Number(s._tierMap.get("100m_plus")?.power || 0) + Number(s._tierMap.get("70_100m")?.power || 0) + Number(s._tierMap.get("50_70m")?.power || 0)) / Math.max(1, s._mSum)) * 100).toFixed(0) : 0}% 50M+`
+            : mode === "abs" ? esc(fmtShort(s.total_power)) : fmt(s.total_members));
+      return `<div class="stack-row">
+        <button type="button" class="stack-srv" data-open-srv="${esc(s._sid)}"><i style="background:${s._color}"></i><span>S${esc(s._sid)}</span></button>
+        <div class="stack-bar${mode !== "pct" ? " scaled" : ""}"><div style="display:flex;width:${barWidthPct.toFixed(1)}%;height:100%;border-radius:6px;overflow:hidden;">${segs}</div></div>
+        <span class="stack-val num">${rightLbl}</span>
+      </div>`;
+    }).join("") || `<p class="dim" style="margin:0;">${esc(t("need_server_selected"))}</p>`;
+
+    const vizGridHtml = `
+      <div class="viz-grid">
+        <div class="card">
+          <div class="toolbar" style="margin-bottom:10px;">
+            <h2 style="margin:0">${esc(t("comp_title"))}</h2>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-left:auto;">
+              <div class="segmented" id="compModeSeg">
+                <button type="button" data-cmpmode="pct" aria-pressed="${state.compMode === "pct"}">${esc(t("comp_mode_pct"))}</button>
+                <button type="button" data-cmpmode="abs" aria-pressed="${state.compMode === "abs"}">${esc(t("comp_mode_abs"))}</button>
+                <button type="button" data-cmpmode="pop" aria-pressed="${state.compMode === "pop"}">${esc(t("comp_mode_pop"))}</button>
+              </div>
+              <select class="select" id="compSortSel" style="height:32px;font-size:12.5px;">
+                <option value="total_power" ${state.compSort === "total_power" ? "selected" : ""}>${esc(t("comp_sort_power"))}</option>
+                <option value="high" ${state.compSort === "high" ? "selected" : ""}>${esc(t("comp_sort_high"))}</option>
+                <option value="low" ${state.compSort === "low" ? "selected" : ""}>${esc(t("comp_sort_low"))}</option>
+                <option value="avg" ${state.compSort === "avg" ? "selected" : ""}>${esc(t("comp_sort_avg"))}</option>
+                <option value="srv" ${state.compSort === "srv" ? "selected" : ""}>${esc(t("comp_sort_srv"))}</option>
+              </select>
+            </div>
+          </div>
+          <div class="tier-legend" id="compLegend">
+            ${TIER_VISUALS.map(tv => `<button type="button" class="tier-key" data-tierkey="${esc(tv.key)}" aria-pressed="${state.compHighlightTier === tv.key}"><i style="background:${tv.color}"></i><span>${esc(tv.label)}</span></button>`).join("")}
+          </div>
+          <div class="stack-list" id="compStackList">${stackRowsHtml}</div>
+          <p class="note">${esc(t("comp_note"))}</p>
+        </div>
+
+        <div class="card">
+          <div class="toolbar" style="margin-bottom:10px;">
+            <h2 style="margin:0">${esc(t("curve_title"))}</h2>
+            <div class="segmented" id="curveModeSeg" style="margin-left:auto;">
+              <button type="button" data-curvemode="cum" aria-pressed="${state.curveMode === "cum"}">${esc(t("curve_mode_cum"))}</button>
+              <button type="button" data-curvemode="nth" aria-pressed="${state.curveMode === "nth"}">${esc(t("curve_mode_nth"))}</button>
+            </div>
+          </div>
+          <div class="legend">${visibleServers.map(s => `<span class="key"><i style="background:${s._color}"></i>S${esc(s._sid)}</span>`).join("")}</div>
+          <div class="chart" id="chDepthCurve"></div>
+          <p class="note">${esc(t("curve_note"))}</p>
+        </div>
+      </div>`;
+
+    // Comparison Matrix table
+    const mKey = state.matrixSort;
+    const mDir = state.matrixDir === "asc" ? 1 : -1;
+    const matrixRows = allServers.slice().sort((a, b) => {
+      const av = mKey === "server" ? Number(a._sid) : mKey === "high70" ? a._highCount : Number(a[mKey] || 0);
+      const bv = mKey === "server" ? Number(b._sid) : mKey === "high70" ? b._highCount : Number(b[mKey] || 0);
+      return (av - bv) * mDir || Number(b.total_power || 0) - Number(a.total_power || 0);
+    });
+    const maxMatPower = Math.max(1, ...allServers.map(s => Number(s.total_power || 0)));
+    const mTh = (key, label, cls = "r") =>
+      `<th class="${cls} sortable ${mKey === key ? "active-sort" : ""}" data-msort="${esc(key)}">${esc(label)}${mKey === key ? (mDir > 0 ? " ▲" : " ▼") : ""}</th>`;
+
+    const matrixHtml = `
+      <div class="card section" style="padding:0;">
+        <div style="padding:14px 16px 8px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;">
+          <h2 style="margin:0;">${esc(t("matrix_title"))}</h2>
+          <span class="dim" style="font-size:12px;">${esc(t("matrix_hint"))}</span>
+        </div>
+        <div class="table-wrap" style="border:0;"><table>
+          <thead><tr>
+            ${mTh("server", t("col_server"), "")}
+            ${mTh("total_power", t("col_power"), "r")}
+            ${mTh("total_members", t("col_pop"), "r")}
+            ${mTh("avg_power", t("col_avg"), "r")}
+            ${mTh("median_power", t("col_median"), "r hide-sm")}
+            ${mTh("top10_power", t("col_top10"), "r hide-md")}
+            ${mTh("high70", t("col_high70"), "r hide-md")}
+            ${mTh("hq30_count", t("metric_hq30"), "r hide-sm")}
+            ${mTh("total_kills", t("col_kills"), "r hide-md")}
+          </tr></thead>
+          <tbody>${matrixRows.map(s => {
+            const top10Pct = s._mSum ? ((Number(s.top10_power || 0) / s._mSum) * 100).toFixed(1) : "0.0";
+            return `<tr class="clickable" data-open-srv="${esc(s._sid)}">
+              <td>
+                <span class="name-with-media"><i style="width:9px;height:9px;border-radius:50%;background:${s._color};display:inline-block;flex:none;"></i><span><button type="button" class="row-link">S${esc(s._sid)}</button><span class="sub">${esc(s.latest_date || "")}</span></span></span>
+                <span class="sub sub-row show-sm num">${esc(t("col_top10"))} ${esc(fmtShort(s.top10_power))} · HQ30+ ${fmt(s.hq30_count)}</span>
+              </td>
+              <td class="r num">
+                <b>${esc(fmtShort(s.total_power))}</b>
+                <span class="inline-bar"><span style="width:${Math.max(4, Math.round((Number(s.total_power || 0) / maxMatPower) * 100))}%;background:${s._color}"></span></span>
+              </td>
+              <td class="r num">${fmt(s.total_members)}</td>
+              <td class="r num"><b>${esc(fmtShort(s.avg_power))}</b><span class="sub hide-sm">p90 ${esc(fmtShort(s.p90_power))}</span></td>
+              <td class="r num hide-sm">${esc(fmtShort(s.median_power))}</td>
+              <td class="r num hide-md"><b>${esc(fmtShort(s.top10_power))}</b><span class="sub">${top10Pct}%</span></td>
+              <td class="r num hide-md"><b>${fmt(s._highCount)}</b><span class="sub">${s._highSharePct.toFixed(1)}% ${esc(t("metric_power"))}</span></td>
+              <td class="r num hide-sm">${hq30BadgeHtml(s.hq30_count, s.total_members)}</td>
+              <td class="r num hide-md">${esc(fmtShort(s.total_kills))}</td>
+            </tr>`;
+          }).join("")}</tbody>
+        </table></div>
+      </div>`;
+
+    el.innerHTML = kpisHtml + chipBarHtml + explorerHtml + vizGridHtml + matrixHtml;
+
+    const drawScatter = () => drawAllServersScatterSvg(document.getElementById("chAllScatter"), visibleServers);
+    const drawCurve = () => drawAllServersCurveSvg(document.getElementById("chDepthCurve"), visibleServers);
+    chartRedraws.clear();
+    chartRedraws.add(drawScatter);
+    chartRedraws.add(drawCurve);
+    drawScatter();
+    drawCurve();
+
+    el.querySelectorAll("[data-open-srv]").forEach(btn => {
+      btn.onclick = () => openServerFromAll(btn.dataset.openSrv);
+    });
+    el.querySelectorAll("[data-toggle-srv]").forEach(btn => {
+      btn.onclick = () => {
+        const sid = btn.dataset.toggleSrv;
+        if (state.allHiddenServers.has(sid)) state.allHiddenServers.delete(sid);
+        else state.allHiddenServers.add(sid);
+        renderAllServers();
+      };
+    });
+    const showAllBtn = document.getElementById("showAllSrvsBtn");
+    if (showAllBtn) {
+      showAllBtn.onclick = () => { state.allHiddenServers.clear(); renderAllServers(); };
+    }
+    el.querySelectorAll("#scatterPresets [data-preset]").forEach(b => {
+      b.onclick = () => {
+        const p = b.dataset.preset;
+        state.scatterPreset = p;
+        if (p === "pwr_pop") { state.scatterX = "total_members"; state.scatterY = "total_power"; state.scatterSize = "avg_power"; }
+        else if (p === "quality_top") { state.scatterX = "avg_power"; state.scatterY = "top10_power"; state.scatterSize = "total_power"; }
+        else if (p === "hq_pop") { state.scatterX = "total_members"; state.scatterY = "hq30_count"; state.scatterSize = "tier_100m_count"; }
+        else if (p === "kills_pwr") { state.scatterX = "total_power"; state.scatterY = "total_kills"; state.scatterSize = "kills_per_member"; }
+        renderAllServers();
+      };
+    });
+    document.getElementById("scatterXSel").onchange = e => { state.scatterX = e.target.value; state.scatterPreset = ""; drawScatter(); renderAllServers(); };
+    document.getElementById("scatterYSel").onchange = e => { state.scatterY = e.target.value; state.scatterPreset = ""; drawScatter(); renderAllServers(); };
+    document.getElementById("scatterSizeSel").onchange = e => { state.scatterSize = e.target.value; state.scatterPreset = ""; drawScatter(); renderAllServers(); };
+
+    el.querySelectorAll("#compModeSeg [data-cmpmode]").forEach(b => {
+      b.onclick = () => { state.compMode = b.dataset.cmpmode; renderAllServers(); };
+    });
+    document.getElementById("compSortSel").onchange = e => { state.compSort = e.target.value; renderAllServers(); };
+    el.querySelectorAll("#compLegend [data-tierkey]").forEach(b => {
+      b.onclick = () => {
+        const tk = b.dataset.tierkey;
+        state.compHighlightTier = state.compHighlightTier === tk ? "" : tk;
+        renderAllServers();
+      };
+    });
+    el.querySelectorAll("#compStackList [data-tip]").forEach(seg => {
+      seg.addEventListener("mouseenter", e => showTip(seg.dataset.tip, e.clientX, e.clientY));
+      seg.addEventListener("mousemove", e => showTip(seg.dataset.tip, e.clientX, e.clientY));
+      seg.addEventListener("mouseleave", hideTip);
+      seg.addEventListener("click", e => { e.stopPropagation(); showTip(seg.dataset.tip, e.clientX, e.clientY); });
+    });
+    el.querySelectorAll("#curveModeSeg [data-curvemode]").forEach(b => {
+      b.onclick = () => { state.curveMode = b.dataset.curvemode; renderAllServers(); };
+    });
+    el.querySelectorAll("[data-msort]").forEach(th => {
+      th.onclick = () => {
+        const k = th.dataset.msort;
+        if (state.matrixSort === k) state.matrixDir = state.matrixDir === "desc" ? "asc" : "desc";
+        else { state.matrixSort = k; state.matrixDir = k === "server" ? "asc" : "desc"; }
+        renderAllServers();
+      };
+    });
+  }
+
   // ---------- Main render orchestration ----------
   async function switchTab(tab, push) {
     state.tab = tab;
@@ -2198,11 +2994,17 @@
   }
 
   async function renderAll() {
+    populateServerSelect();
+    if (!state.server) {
+      await renderAllServers();
+      return;
+    }
+    document.getElementById("view-all-servers").hidden = true;
+    document.getElementById("tabsBar").hidden = false;
     document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === state.tab)));
     ["overview", "alliances", "players", "trends"].forEach(k => {
       document.getElementById(`view-${k}`).hidden = k !== state.tab;
     });
-    populateServerSelect();
 
     const snapA = await loadServerSnap(state.server, state.date);
     const snapB = state.compareOn ? await loadServerSnap(state.serverB, state.dateB) : null;
@@ -2228,19 +3030,23 @@
     const runQuery = async () => {
       const q = inp.value.trim().toLowerCase();
       if (!q) { closeBox(); return; }
-      const snapA = await loadServerSnap(state.server, state.date);
+      const snaps = state.server
+        ? [await loadServerSnap(state.server, state.date)]
+        : await Promise.all((state.catalog?.servers || []).map(s => loadServerSnap(s.server_id, "latest").catch(() => null))).then(arr => arr.filter(Boolean));
       const hits = [];
-      for (const a of (snapA.alliances || [])) {
-        if (`${a.tag} ${a.name} ${a.leader_name}`.toLowerCase().includes(q)) {
-          hits.push({ type: "a", srv: snapA.server_id, id: a.union_id, html: `${bannerHtml(a.badge_id, 18)} <b>[${esc(a.tag)}]</b> ${esc(a.name)}`, kind: `${t("kind_alliance")} · S${snapA.server_id}` });
+      for (const snap of snaps) {
+        for (const a of (snap.alliances || [])) {
+          if (`${a.tag} ${a.name} ${a.leader_name} s${snap.server_id}`.toLowerCase().includes(q)) {
+            hits.push({ sort: Number(a.battle_power || 0), type: "a", srv: snap.server_id, id: a.union_id, html: `${bannerHtml(a.badge_id, 18)} <b>[${esc(a.tag)}]</b> ${esc(a.name)}`, kind: `${t("kind_alliance")} · S${snap.server_id}` });
+          }
+        }
+        for (const p of flattenPlayers(snap)) {
+          if (`${p.name} ${p.player_id} ${p._tag} s${snap.server_id}`.toLowerCase().includes(q)) {
+            hits.push({ sort: Number(p.battle_power || 0), type: "p", srv: snap.server_id, id: p.player_id, html: `${avatarHtml(p, 22)} <b>${esc(p.name)}</b> <span class="dim">[${esc(p._tag)}]</span> · <span class="${powerClass(p.battle_power, "player")} num">${esc(fmtShort(p.battle_power))}</span>`, kind: `${t("kind_player")} · ${state.server ? `#${p._srv_rank}` : `S${snap.server_id}`}` });
+          }
         }
       }
-      for (const p of flattenPlayers(snapA)) {
-        if (`${p.name} ${p.player_id} ${p._tag}`.toLowerCase().includes(q)) {
-          hits.push({ type: "p", srv: snapA.server_id, id: p.player_id, html: `${avatarHtml(p, 22)} <b>${esc(p.name)}</b> <span class="dim">[${esc(p._tag)}]</span> · <span class="${powerClass(p.battle_power, "player")} num">${esc(fmtShort(p.battle_power))}</span>`, kind: `${t("kind_player")} · #${p._srv_rank}` });
-          if (hits.length >= 16) break;
-        }
-      }
+      hits.sort((x, y) => y.sort - x.sort);
       items = hits.slice(0, 14);
       selIdx = items.length ? 0 : -1;
       box.innerHTML = items.length ? items.map((it, i) =>
@@ -2307,7 +3113,9 @@
     state.playerAlliance = "";
     state.playerLimit = 100;
     state.trendSelectedAlliances = [];
-    if (state.compareOn && state.serverB === state.server) {
+    if (!state.server) {
+      state.compareOn = false;
+    } else if (state.compareOn && state.serverB === state.server) {
       const alt = (state.catalog?.servers || []).find(s => String(s.server_id) !== String(state.server));
       if (alt) { state.serverB = String(alt.server_id); state.dateB = "latest"; }
     }
@@ -2320,6 +3128,17 @@
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem("s117.theme", next); } catch (_) {}
     applyStaticStrings();
+    requestAnimationFrame(() => chartRedraws.forEach(fn => fn()));
+  };
+  document.getElementById("quickCompareBtn").onclick = async () => {
+    const servers = (state.catalog?.servers || []).map(s => String(s.server_id));
+    if (servers.length < 2) return;
+    state.server = servers.includes("117") ? "117" : servers[0];
+    state.serverB = servers.find(s => s !== state.server) || servers[1];
+    state.compareOn = true;
+    state.tab = "overview";
+    await renderAll();
+    syncUrl(true);
   };
 
   document.getElementById("compareToggle").onclick = async () => {
@@ -2407,7 +3226,9 @@
     try {
       state.catalog = await fetchJsonFresh("../data/rosters/catalog.json");
     } catch (_) {
-      document.getElementById("view-overview").innerHTML = `<div class="card"><p class="muted" style="margin:0">${esc(t("loading"))}</p></div>`;
+      const target = document.getElementById("view-all-servers") || document.getElementById("view-overview");
+      target.hidden = false;
+      target.innerHTML = `<div class="card"><p class="muted" style="margin:0">${esc(t("loading"))}</p></div>`;
       return;
     }
 

@@ -33,6 +33,15 @@ VALID_BANNERS = {101, 102, 103, 104, 105, 106}
 MAX_AVATAR_DOWNLOAD_BYTES = 524_288
 MAX_RAW_FALLBACK_BYTES = 131_072
 HAS_SIPS = shutil.which("sips") is not None
+POWER_TIER_SPEC = (
+    ("100m_plus", 100_000_000, None),
+    ("70_100m", 70_000_000, 100_000_000),
+    ("50_70m", 50_000_000, 70_000_000),
+    ("35_50m", 35_000_000, 50_000_000),
+    ("20_35m", 20_000_000, 35_000_000),
+    ("under_20m", 0, 20_000_000),
+)
+RANK_CURVE_POINTS = (10, 25, 50, 100, 200, 300, 500, 800, 1000)
 
 
 def valid_avatar_token(token: str) -> str:
@@ -286,6 +295,96 @@ def _server_summary(server_id: str, alliances: list[dict], dt_utc: datetime, dt_
     }
 
 
+def _server_distribution_stats(alliances: list[dict]) -> dict:
+    """Compute per-server distribution, tier breakdown, and rank-depth curves for catalog analytics."""
+    members = [m for a in alliances for m in (a.get("members") or [])]
+    pwrs = sorted((int(m.get("battle_power") or 0) for m in members), reverse=True)
+    hqs = [int(m.get("castle_level") or m.get("level") or 0) for m in members]
+    n = len(pwrs)
+    member_power_sum = sum(pwrs)
+    avg_power = round(member_power_sum / n) if n else 0
+    if n == 0:
+        median_power = 0
+    elif n % 2 == 1:
+        median_power = pwrs[n // 2]
+    else:
+        median_power = round((pwrs[n // 2 - 1] + pwrs[n // 2]) / 2)
+    p75_power = pwrs[int(0.25 * (n - 1))] if n else 0
+    p90_power = pwrs[int(0.10 * (n - 1))] if n else 0
+    max_power = pwrs[0] if n else 0
+    total_kills = sum(int(m.get("kill_count") or 0) for m in members)
+    kills_per_member = round(total_kills / n) if n else 0
+    avg_hq = round(sum(hqs) / n, 2) if n else 0.0
+    hq30_count = sum(1 for h in hqs if h >= 30)
+    hq30_pct = round(hq30_count / n * 100.0, 1) if n else 0.0
+
+    top10_power = sum(pwrs[:10])
+    top25_power = sum(pwrs[:25])
+    top50_power = sum(pwrs[:50])
+    top100_power = sum(pwrs[:100])
+    top200_power = sum(pwrs[:200])
+    top300_power = sum(pwrs[:300])
+
+    top10_share_pct = round(top10_power / member_power_sum * 100.0, 1) if member_power_sum else 0.0
+    top50_share_pct = round(top50_power / member_power_sum * 100.0, 1) if member_power_sum else 0.0
+    top100_share_pct = round(top100_power / member_power_sum * 100.0, 1) if member_power_sum else 0.0
+
+    sorted_alliances = sorted(alliances, key=lambda a: int(a.get("battle_power") or 0), reverse=True)
+    top1_alliance_power = int(sorted_alliances[0].get("battle_power") or 0) if sorted_alliances else 0
+    top3_alliance_power = sum(int(a.get("battle_power") or 0) for a in sorted_alliances[:3])
+    top1_alliance_tag = str(sorted_alliances[0].get("tag") or "") if sorted_alliances else ""
+
+    power_tiers = []
+    for key, lo, hi in POWER_TIER_SPEC:
+        tier_pwrs = [p for p in pwrs if (p >= lo if hi is None else lo <= p < hi)]
+        power_tiers.append({
+            "key": key,
+            "count": len(tier_pwrs),
+            "power": sum(tier_pwrs),
+        })
+
+    rank_curve = []
+    for r in RANK_CURVE_POINTS:
+        if r <= n:
+            rank_curve.append({
+                "rank": r,
+                "cum_power": sum(pwrs[:r]),
+                "nth_power": pwrs[r - 1],
+            })
+    if n > 0 and (not rank_curve or rank_curve[-1]["rank"] != n):
+        rank_curve.append({
+            "rank": n,
+            "cum_power": member_power_sum,
+            "nth_power": pwrs[-1],
+        })
+
+    return {
+        "member_power_sum": member_power_sum,
+        "avg_power": avg_power,
+        "median_power": median_power,
+        "p75_power": p75_power,
+        "p90_power": p90_power,
+        "max_power": max_power,
+        "kills_per_member": kills_per_member,
+        "avg_hq": avg_hq,
+        "hq30_pct": hq30_pct,
+        "top10_power": top10_power,
+        "top25_power": top25_power,
+        "top50_power": top50_power,
+        "top100_power": top100_power,
+        "top200_power": top200_power,
+        "top300_power": top300_power,
+        "top10_share_pct": top10_share_pct,
+        "top50_share_pct": top50_share_pct,
+        "top100_share_pct": top100_share_pct,
+        "top1_alliance_power": top1_alliance_power,
+        "top3_alliance_power": top3_alliance_power,
+        "top1_alliance_tag": top1_alliance_tag,
+        "power_tiers": power_tiers,
+        "rank_curve": rank_curve,
+    }
+
+
 def normalize_capture(raw: dict) -> tuple[dict, dict[str, dict]]:
     """Accept either raw bridge capture_server_rosters JSON or normalized latest.json."""
     if "captured_at_utc" in raw and raw.get("alliances") and "union_id" in (raw["alliances"][0] or {}):
@@ -532,6 +631,7 @@ def rebuild_catalog_and_merged(rosters_dir: Path, latest_dt_et: str, latest_dt_u
         if not latest_path.exists():
             continue
         snap = json.loads(latest_path.read_text(encoding="utf-8"))
+        dist = _server_distribution_stats(snap.get("alliances") or [])
         hist_dir = srv_dir / "history"
         history_dates = sorted((p.stem for p in hist_dir.glob("*.json")), reverse=True) if hist_dir.exists() else []
         server_entries.append({
@@ -544,7 +644,8 @@ def rebuild_catalog_and_merged(rosters_dir: Path, latest_dt_et: str, latest_dt_u
             "total_power": int(snap.get("total_power") or 0),
             "total_kills": int(snap.get("total_kills") or 0),
             "hq30_count": int(snap.get("hq30_count") or 0),
-            "top10_power": int(snap.get("top10_power") or 0),
+            **dist,
+            "top10_power": max(int(snap.get("top10_power") or 0), dist["top10_power"]),
             "history": history_dates,
         })
         merged_alliances.extend(snap.get("alliances") or [])
@@ -597,10 +698,35 @@ def main() -> None:
     ap.add_argument("--allow-empty", action="store_true")
     ap.add_argument("--skip-avatar-fetch", action="store_true")
     ap.add_argument("--rebuild-shared-avatars", action="store_true", help="Only rebuild data/rosters/avatars/shared.json from existing cache/snapshots")
+    ap.add_argument("--rebuild-catalog", action="store_true", help="Rebuild catalog.json and latest.json/js from existing server latest.json snapshots")
     args = ap.parse_args()
 
     repo = Path(args.repo).resolve()
     rosters_dir = repo / "data/rosters"
+    if args.rebuild_catalog:
+        servers_root = rosters_dir / "servers"
+        newest_utc = ""
+        newest_et = ""
+        newest_date = ""
+        if servers_root.exists():
+            for srv_dir in servers_root.iterdir():
+                lp = srv_dir / "latest.json"
+                if srv_dir.is_dir() and lp.is_file():
+                    s = json.loads(lp.read_text(encoding="utf-8"))
+                    u = str(s.get("captured_at_utc") or "")
+                    if u >= newest_utc:
+                        newest_utc = u
+                        newest_et = str(s.get("captured_at_et") or "")
+                        newest_date = str(s.get("snapshot_date") or "")
+        catalog = rebuild_catalog_and_merged(
+            rosters_dir,
+            latest_dt_et=newest_et or datetime.now(ET).strftime("%Y-%m-%d %I:%M %p %Z"),
+            latest_dt_utc=newest_utc or datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            latest_date=newest_date or datetime.now(ET).strftime("%Y-%m-%d"),
+        )
+        print(json.dumps({"ok": True, "servers": [s["server_id"] for s in catalog.get("servers") or []]}))
+        return
+
     if args.rebuild_shared_avatars:
         shared_path = write_shared_avatar_index(rosters_dir)
         shared_doc = json.loads(shared_path.read_text(encoding="utf-8"))
