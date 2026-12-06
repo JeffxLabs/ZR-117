@@ -1,23 +1,253 @@
 #!/usr/bin/env python3
-"""Publish bridge capture_server_rosters JSON into ZR-117 per-server archives, trends, and catalog."""
+"""Publish bridge capture_server_rosters JSON into ZR-117 per-server archives, trends, avatars, and catalog."""
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
+import hashlib
+import io
 import json
 from pathlib import Path
+import re
+import shutil
 import subprocess
+import tempfile
+import urllib.request
 from zoneinfo import ZoneInfo
+
+try:
+    from PIL import Image
+    HAS_PIL = True
+except ImportError:
+    HAS_PIL = False
 
 ET = ZoneInfo("America/New_York")
 RANK_LABELS = {105: "R5", 104: "R4", 103: "R3", 102: "R2", 101: "R1"}
+GAME_CDN_HOST = "k3plus-storage.hwrescdn.com"
+AVATAR_TOKEN_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_./-]{0,255}$")
+MAX_AVATAR_DOWNLOAD_BYTES = 524_288
+MAX_RAW_FALLBACK_BYTES = 131_072
+HAS_SIPS = shutil.which("sips") is not None
+
+
+def valid_avatar_token(token: str) -> str:
+    t = str(token or "").strip()
+    if not t or ".." in t or "//" in t or not AVATAR_TOKEN_RE.match(t):
+        return ""
+    return t
+
+
+def _detect_image_ext(data: bytes) -> str | None:
+    if data.startswith(b"\xff\xd8\xff"):
+        return "jpg"
+    if data.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "png"
+    if len(data) >= 12 and data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return "webp"
+    if data.startswith((b"GIF87a", b"GIF89a")):
+        return "gif"
+    return None
+
+
+def _encode_avatar(raw_bytes: bytes, dest_stem: Path) -> str | None:
+    """Convert raw CDN image into a compact 96px thumbnail under dest_stem.<ext>. Return ext or None."""
+    ext = _detect_image_ext(raw_bytes)
+    if ext is None:
+        return None
+
+    if HAS_PIL:
+        try:
+            with Image.open(io.BytesIO(raw_bytes)) as im:
+                if im.mode not in ("RGB", "RGBA"):
+                    im = im.convert("RGBA" if "A" in im.getbands() else "RGB")
+                im.thumbnail((96, 96), Image.Resampling.LANCZOS)
+                out_path = dest_stem.with_suffix(".webp")
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                im.save(out_path, "WEBP", quality=82, method=6)
+                return "webp"
+        except Exception:
+            return None
+
+    if HAS_SIPS:
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                src = Path(td) / f"src.{ext}"
+                dst = Path(td) / "out.jpg"
+                src.write_bytes(raw_bytes)
+                res = subprocess.run(
+                    ["sips", "-Z", "96", "-s", "format", "jpeg", "-s", "formatOptions", "82", str(src), "--out", str(dst)],
+                    capture_output=True,
+                    timeout=10,
+                )
+                if res.returncode == 0 and dst.exists() and dst.stat().st_size > 0:
+                    out_path = dest_stem.with_suffix(".jpg")
+                    out_path.parent.mkdir(parents=True, exist_ok=True)
+                    out_path.write_bytes(dst.read_bytes())
+                    return "jpg"
+        except Exception:
+            pass
+
+    if len(raw_bytes) <= MAX_RAW_FALLBACK_BYTES:
+        out_path = dest_stem.with_suffix(f".{ext}")
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_bytes(raw_bytes)
+        return ext
+    return None
+
+
+def _fetch_one_avatar(token: str, avatars_dir: Path) -> tuple[str, str | None]:
+    url = f"https://{GAME_CDN_HOST}/{token.lstrip('/')}"
+    req = urllib.request.Request(url, headers={"User-Agent": "ZR117-RosterPublisher/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            if getattr(resp, "status", 200) != 200:
+                return token, None
+            raw = resp.read(MAX_AVATAR_DOWNLOAD_BYTES + 1)
+        if not raw or len(raw) > MAX_AVATAR_DOWNLOAD_BYTES:
+            return token, None
+        digest = hashlib.sha1(token.encode("utf-8")).hexdigest()[:12]
+        rel_stem = Path("custom") / digest
+        ext = _encode_avatar(raw, avatars_dir / rel_stem)
+        if not ext:
+            return token, None
+        return token, f"custom/{digest}.{ext}"
+    except Exception:
+        return token, None
+
+
+def resolve_avatars(
+    per_server: dict[str, dict],
+    rosters_dir: Path,
+    snap_date: str,
+    skip_fetch: bool = False,
+) -> dict[str, int]:
+    """Resolve and cache custom avatars, reusing cached files whenever unchanged across updates."""
+    avatars_dir = rosters_dir / "avatars"
+    avatars_dir.mkdir(parents=True, exist_ok=True)
+    index_path = avatars_dir / "index.json"
+    if index_path.exists():
+        try:
+            index = json.loads(index_path.read_text(encoding="utf-8"))
+        except Exception:
+            index = {}
+    else:
+        index = {}
+
+    tokens_map: dict[str, str] = dict(index.get("tokens") or {})
+    players_map: dict[str, dict] = dict(index.get("players") or {})
+
+    # Prune stale token mappings whose files are missing on disk
+    for tok in list(tokens_map.keys()):
+        rel = tokens_map[tok]
+        if not rel or not (avatars_dir / rel).is_file():
+            tokens_map.pop(tok, None)
+
+    reused_tokens: set[str] = set()
+    to_fetch: list[str] = []
+    seen_missing: set[str] = set()
+
+    for srv_doc in per_server.values():
+        for al in srv_doc.get("alliances") or []:
+            for m in al.get("members") or []:
+                tok = m.get("_avatar_token") or ""
+                if not tok:
+                    continue
+                if tok in tokens_map:
+                    reused_tokens.add(tok)
+                elif tok not in seen_missing:
+                    seen_missing.add(tok)
+                    to_fetch.append(tok)
+
+    fetched_count = 0
+    failed_count = 0
+    if to_fetch and not skip_fetch:
+        with ThreadPoolExecutor(max_workers=12) as pool:
+            futures = [pool.submit(_fetch_one_avatar, tok, avatars_dir) for tok in to_fetch]
+            for fut in as_completed(futures):
+                tok, rel = fut.result()
+                if rel:
+                    tokens_map[tok] = rel
+                    fetched_count += 1
+                else:
+                    failed_count += 1
+    elif to_fetch:
+        failed_count = len(to_fetch)
+
+    reused_player_count = 0
+    for srv_doc in per_server.values():
+        for al in srv_doc.get("alliances") or []:
+            for m in al.get("members") or []:
+                pid = str(m.get("player_id") or "")
+                tok = m.pop("_avatar_token", "")
+                icon_id = int(m.get("avatar_icon") or 0)
+                frame_id = int(m.get("avatar_frame") or 0)
+
+                avatar_file = ""
+                if tok:
+                    rel = tokens_map.get(tok, "")
+                    if rel and (avatars_dir / rel).is_file():
+                        avatar_file = rel
+                        if pid:
+                            players_map[pid] = {
+                                "icon_id": icon_id,
+                                "frame_id": frame_id,
+                                "token": tok,
+                                "file": avatar_file,
+                                "updated_date": snap_date,
+                            }
+                    elif pid and isinstance(players_map.get(pid), dict):
+                        prev = players_map[pid]
+                        prev_file = str(prev.get("file") or "")
+                        if prev_file and (avatars_dir / prev_file).is_file() and prev.get("token") == tok:
+                            avatar_file = prev_file
+                            reused_player_count += 1
+                elif icon_id > 0:
+                    if pid:
+                        players_map[pid] = {
+                            "icon_id": icon_id,
+                            "frame_id": frame_id,
+                            "token": "",
+                            "file": "",
+                            "updated_date": snap_date,
+                        }
+                elif pid and isinstance(players_map.get(pid), dict):
+                    # Preserve prior player avatar across updates when a capture omits profilePicture fields
+                    prev = players_map[pid]
+                    prev_file = str(prev.get("file") or "")
+                    if prev_file and (avatars_dir / prev_file).is_file():
+                        avatar_file = prev_file
+                    prev_icon = int(prev.get("icon_id") or 0)
+                    if prev_icon > 0:
+                        m["avatar_icon"] = prev_icon
+                    prev_frame = int(prev.get("frame_id") or 0)
+                    if prev_frame > 0 and frame_id == 0:
+                        m["avatar_frame"] = prev_frame
+                    if avatar_file or prev_icon > 0:
+                        reused_player_count += 1
+
+                m["avatar_file"] = avatar_file
+
+    new_index = {
+        "schema_version": 1,
+        "tokens": dict(sorted(tokens_map.items())),
+        "players": dict(sorted(players_map.items())),
+    }
+    index_path.write_text(json.dumps(new_index, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    return {
+        "avatars_cached": len(tokens_map),
+        "avatars_reused": len(reused_tokens) + reused_player_count,
+        "avatars_fetched": fetched_count,
+        "avatars_failed": failed_count,
+    }
 
 
 def _alliance_stats(members: list[dict]) -> dict:
     total_power = sum(int(m.get("battle_power") or 0) for m in members)
     total_kills = sum(int(m.get("kill_count") or 0) for m in members)
-    hq30 = sum(1 for m in members if int(m.get("castle_level") or 0) >= 30)
-    avg_hq = round(sum(int(m.get("castle_level") or 0) for m in members) / len(members), 2) if members else 0.0
+    hq30 = sum(1 for m in members if int(m.get("castle_level") or m.get("level") or 0) >= 30)
+    avg_hq = round(sum(int(m.get("castle_level") or m.get("level") or 0) for m in members) / len(members), 2) if members else 0.0
     avg_lv = round(sum(int(m.get("level") or 0) for m in members) / len(members), 2) if members else 0.0
     return {
         "member_power_sum": total_power,
@@ -33,7 +263,7 @@ def _server_summary(server_id: str, alliances: list[dict], dt_utc: datetime, dt_
     total_power = sum(int(a.get("battle_power") or 0) for a in alliances)
     member_power_sum = sum(int(m.get("battle_power") or 0) for m in all_members)
     total_kills = sum(int(m.get("kill_count") or 0) for m in all_members)
-    hq30 = sum(1 for m in all_members if int(m.get("castle_level") or 0) >= 30)
+    hq30 = sum(1 for m in all_members if int(m.get("castle_level") or m.get("level") or 0) >= 30)
     top10_power = sum(sorted((int(m.get("battle_power") or 0) for m in all_members), reverse=True)[:10])
     return {
         "schema_version": 2,
@@ -62,9 +292,17 @@ def normalize_capture(raw: dict) -> tuple[dict, dict[str, dict]]:
             sid = str(a.get("server_id") or "")
             if not sid:
                 continue
-            members = list(a.get("members") or [])
+            members = []
+            for m in a.get("members") or []:
+                mc = dict(m)
+                mc["avatar_icon"] = int(m.get("avatar_icon") or m.get("avatarIconId") or 0)
+                mc["avatar_frame"] = int(m.get("avatar_frame") or m.get("avatarFrameId") or 0)
+                mc["avatar_file"] = str(m.get("avatar_file") or "")
+                mc["_avatar_token"] = valid_avatar_token(m.get("avatar_token") or m.get("avatarImage") or "")
+                members.append(mc)
             st = _alliance_stats(members)
-            a_norm = {**a, **st, "member_count": len(members)}
+            badge_id = int(a.get("badge_id") or a.get("badgeId") or 0)
+            a_norm = {**a, "badge_id": badge_id, **st, "member_count": len(members), "members": members}
             by_server.setdefault(sid, []).append(a_norm)
         for sid, alist in by_server.items():
             alist.sort(key=lambda x: (x.get("power_rank") or 9999, -(x.get("battle_power") or 0)))
@@ -96,6 +334,10 @@ def normalize_capture(raw: dict) -> tuple[dict, dict[str, dict]]:
                 "kill_count": int(m.get("killCount") or 0),
                 "join_time_ms": int(m.get("joinTime") or 0),
                 "logout_time_ms": int(m.get("logoutTime") or 0),
+                "avatar_icon": int(m.get("avatarIconId") or m.get("avatar_icon") or 0),
+                "avatar_frame": int(m.get("avatarFrameId") or m.get("avatar_frame") or 0),
+                "avatar_file": "",
+                "_avatar_token": valid_avatar_token(m.get("avatarImage") or m.get("avatar_token") or ""),
             })
         members_out.sort(key=lambda x: (-x["battle_power"], -x["rank"], x["name"].casefold()))
         total_members += len(members_out)
@@ -106,6 +348,7 @@ def normalize_capture(raw: dict) -> tuple[dict, dict[str, dict]]:
             "server_id": sid,
             "tag": str(a.get("tag") or ""),
             "name": str(a.get("name") or ""),
+            "badge_id": int(a.get("badgeId") or a.get("badge_id") or 0),
             "leader_id": str(a.get("leaderId") or ""),
             "leader_name": str(a.get("leaderName") or ""),
             "level": int(a.get("level") or 0),
@@ -153,6 +396,7 @@ def rebuild_server_trends(srv_dir: Path) -> dict:
                 "union_id": a.get("union_id", ""),
                 "tag": a.get("tag", ""),
                 "name": a.get("name", ""),
+                "badge_id": int(a.get("badge_id") or 0),
                 "power_rank": int(a.get("power_rank") or 0),
                 "battle_power": int(a.get("battle_power") or 0),
                 "member_count": int(a.get("member_count") or 0),
@@ -216,7 +460,6 @@ def rebuild_catalog_and_merged(rosters_dir: Path, latest_dt_et: str, latest_dt_u
     }
     (rosters_dir / "catalog.json").write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    # Also write backward-compatible merged latest.json, latest.js, and index.json
     merged_doc = {
         "schema_version": 2,
         "snapshot_date": latest_date,
@@ -254,6 +497,7 @@ def main() -> None:
     ap.add_argument("--repo", default=str(Path(__file__).resolve().parents[1]))
     ap.add_argument("--push", action="store_true")
     ap.add_argument("--allow-empty", action="store_true")
+    ap.add_argument("--skip-avatar-fetch", action="store_true")
     args = ap.parse_args()
 
     repo = Path(args.repo).resolve()
@@ -273,7 +517,13 @@ def main() -> None:
     hist_dir.mkdir(parents=True, exist_ok=True)
     snap_date = doc["snapshot_date"]
 
-    # Write per-server latest, history, and trends so every server retains its own snapshot times
+    avatar_stats = resolve_avatars(
+        per_server,
+        rosters_dir,
+        snap_date=snap_date,
+        skip_fetch=args.skip_avatar_fetch,
+    )
+
     for sid, srv_doc in per_server.items():
         srv_dir = rosters_dir / "servers" / sid
         srv_hist = srv_dir / "history"
@@ -283,8 +533,12 @@ def main() -> None:
         (srv_hist / f"{srv_doc['snapshot_date']}.json").write_text(srv_str, encoding="utf-8")
         rebuild_server_trends(srv_dir)
 
-    # Preserve combined daily history snapshot too
-    (hist_dir / f"{snap_date}.json").write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    # Rebuild doc.alliances without private _avatar_token before writing merged archive
+    merged_input_doc = {
+        **doc,
+        "alliances": [al for sid in sorted(per_server.keys()) for al in per_server[sid]["alliances"]],
+    }
+    (hist_dir / f"{snap_date}.json").write_text(json.dumps(merged_input_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     catalog = rebuild_catalog_and_merged(
         rosters_dir,
@@ -312,6 +566,7 @@ def main() -> None:
         "catalog_servers": [s["server_id"] for s in catalog["servers"]],
         "total_alliances": total_alliances,
         "total_members": total_members,
+        **avatar_stats,
     }))
 
 

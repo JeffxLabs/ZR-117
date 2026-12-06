@@ -207,6 +207,23 @@
 
     .player-btn { background: none; border: 0; padding: 0; color: var(--text); font-weight: 600; cursor: pointer; text-align: left; }
     .player-btn:hover { color: var(--accent); text-decoration: underline; }
+    .player-cell-wrap { display: inline-flex; align-items: center; gap: 9px; vertical-align: middle; }
+    .avatar-wrap {
+      position: relative; flex: none;
+      width: var(--av, 28px); height: var(--av, 28px);
+      border-radius: 50%; overflow: hidden;
+      background: var(--s3); border: 1px solid var(--line2);
+      display: inline-grid; place-items: center;
+    }
+    .avatar-init {
+      font-size: calc(var(--av, 28px) * 0.42); font-weight: 750;
+      color: var(--muted); text-transform: uppercase; user-select: none; line-height: 1;
+    }
+    .avatar-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; display: block; background: var(--s3);
+    }
+    .abanner { object-fit: contain; flex: none; vertical-align: middle; filter: drop-shadow(0 2px 6px rgba(0,0,0,.65)); }
     .alliance-cell { color: var(--muted); }
     .alliance-cell b { color: var(--text); font-weight: 650; }
     .role-pill {
@@ -546,6 +563,29 @@
       return `<span class="${cls}">#${n || "—"}</span>`;
     }
 
+    const VALID_BANNERS = new Set([101, 102, 103, 104, 105, 106]);
+    const VALID_BUILTIN_AVATARS = new Set([90001, 90002, 90007, 90008, 90017, 100000]);
+
+    function bannerHtml(badgeId, size = 22) {
+      const id = Number(badgeId || 0);
+      if (!VALID_BANNERS.has(id)) return "";
+      return `<img class="abanner" src="../assets/banners/${id}.webp" width="${size}" height="${size}" alt="" loading="lazy" decoding="async">`;
+    }
+
+    function avatarHtml(member, size = 28) {
+      const name = String(member?.name || "?").trim();
+      const initial = esc((name[0] || "?").toUpperCase());
+      const file = String(member?.avatar_file || "").trim();
+      const iconId = Number(member?.avatar_icon || 0);
+      let src = "";
+      if (file) {
+        src = `../data/rosters/avatars/${file.split("/").map(encodeURIComponent).join("/")}`;
+      } else if (VALID_BUILTIN_AVATARS.has(iconId)) {
+        src = `../assets/avatars/builtin/${iconId}.webp`;
+      }
+      return `<span class="avatar-wrap" style="--av:${size}px"><span class="avatar-init">${initial}</span>${src ? `<img class="avatar-img" src="${esc(src)}" width="${size}" height="${size}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</span>`;
+    }
+
     function roleBadgeHtml(label) {
       const r = String(label || "").toUpperCase();
       if (r === "R5") return `<span class="role-pill r5"><img src="../assets/heroes/ui/star.webp" alt="">R5</span>`;
@@ -839,8 +879,8 @@
         return;
       }
       strip.innerHTML = `<div class="split-2" style="margin-bottom:12px;">
-        <div class="tile" style="border-left:3px solid var(--accent);"><img class="tile-ico" src="../assets/heroes/ui/star.webp" alt=""><div><small>Side A · S${esc(pA._srv)} (${esc(snapA.captured_at_et || snapA.snapshot_date)})</small><b>${esc(pA.name)}</b><span class="sub">[${esc(pA._tag)}] ${esc(pA._aname)} · ${esc(pA.rank_label || "Member")}</span></div></div>
-        <div class="tile" style="border-left:3px solid var(--ur);"><img class="tile-ico" src="../assets/heroes/ui/star_red.webp" alt=""><div><small>Side B · S${esc(pB._srv)} (${esc(snapB.captured_at_et || snapB.snapshot_date)})</small><b>${esc(pB.name)}</b><span class="sub">[${esc(pB._tag)}] ${esc(pB._aname)} · ${esc(pB.rank_label || "Member")}</span></div></div>
+        <div class="tile" style="border-left:3px solid var(--accent);">${avatarHtml(pA, 42)}<div><small>Side A · S${esc(pA._srv)} (${esc(snapA.captured_at_et || snapA.snapshot_date)})</small><b>${esc(pA.name)}</b><span class="sub">[${esc(pA._tag)}] ${esc(pA._aname)} · ${esc(pA.rank_label || "Member")}</span></div></div>
+        <div class="tile" style="border-left:3px solid var(--ur);">${avatarHtml(pB, 42)}<div><small>Side B · S${esc(pB._srv)} (${esc(snapB.captured_at_et || snapB.snapshot_date)})</small><b>${esc(pB.name)}</b><span class="sub">[${esc(pB._tag)}] ${esc(pB._aname)} · ${esc(pB.rank_label || "Member")}</span></div></div>
       </div>
       <div class="cmp-strip">
         ${cmpBarRow("Combat Power", "../assets/ui/power.webp", pA.battle_power, pB.battle_power)}
@@ -861,7 +901,7 @@
           <div class="table-scroll" style="max-height:260px;"><table class="roster"><tbody>
             ${alliances.map(a => `<tr class="cmp-alliance-row" data-side="${side}" data-uid="${esc(a.union_id)}" style="cursor:pointer;">
               <td>${rankPillHtml(a.power_rank)}</td>
-              <td><b>[${esc(a.tag)}]</b> <span class="muted">${esc(a.name)}</span></td>
+              <td><span class="player-cell-wrap">${bannerHtml(a.badge_id, 20)}<span><b>[${esc(a.tag)}]</b> <span class="muted">${esc(a.name)}</span></span></span></td>
               <td class="num muted">${a.member_count}</td>
               <td class="num" title="${fmt(a.battle_power)}"><b>${fmtShort(a.battle_power)}</b></td>
             </tr>`).join("")}
@@ -869,7 +909,7 @@
         </div>` : "";
 
       return `<div class="split-col">
-        <div class="split-col-head ${side}"><b>${esc(label)}</b><span>${esc(stamp)}</span></div>
+        <div class="split-col-head ${side}"><span class="player-cell-wrap">${activeAlliance ? bannerHtml(activeAlliance.badge_id, 22) : ""}<b>${esc(label)}</b></span><span>${esc(stamp)}</span></div>
         ${allianceMini}
         <div class="card table-card">
           <div class="table-head-bar"><h3>Players <span class="faint num">(${fmt(members.length)})</span></h3></div>
@@ -877,7 +917,7 @@
             <thead><tr><th class="num">#</th><th>Player</th>${activeAlliance ? "" : "<th>Alliance</th>"}<th>Role</th><th class="num">HQ</th><th class="num">Power</th><th class="num">Kills</th></tr></thead>
             <tbody>${members.slice(0, 150).map((m, i) => `<tr>
               <td class="num faint">${i + 1}</td>
-              <td><button class="player-btn cmp-player-pick" type="button" data-side="${side}" data-pid="${esc(m.player_id)}">${esc(m.name)}</button></td>
+              <td><div class="player-cell-wrap">${avatarHtml(m, 24)}<button class="player-btn cmp-player-pick" type="button" data-side="${side}" data-pid="${esc(m.player_id)}">${esc(m.name)}</button></div></td>
               ${activeAlliance ? "" : `<td class="alliance-cell"><b>[${esc(m._tag)}]</b></td>`}
               <td>${roleBadgeHtml(m.rank_label)}</td>
               <td class="num">${hqOf(m)}</td>
@@ -938,7 +978,7 @@
         const cls = ["acard", a.power_rank === 1 ? "top1" : (a.power_rank === 2 ? "top2" : ""), isSel ? "selected" : ""].filter(Boolean).join(" ");
         return `<button class="${cls}" type="button" data-uid="${esc(a.union_id)}">
           <div class="acard-top">
-            <span class="arank">${rankPillHtml(a.power_rank)}<span>[${esc(a.tag)}]</span></span>
+            <span class="arank">${rankPillHtml(a.power_rank)}${bannerHtml(a.badge_id, 24)}<span>[${esc(a.tag)}]</span></span>
             <span class="srv-badge">S${esc(snap.server_id)}</span>
           </div>
           <div class="aname" title="${esc(a.name)}">${esc(a.name)}</div>
@@ -971,7 +1011,7 @@
       tbody.innerHTML = members.map((m, i) => `
         <tr>
           <td class="num faint">${i + 1}</td>
-          <td><button class="player-btn" type="button" data-pid="${esc(m.player_id)}" title="Compare this player">${esc(m.name)}</button></td>
+          <td><div class="player-cell-wrap">${avatarHtml(m, 28)}<button class="player-btn" type="button" data-pid="${esc(m.player_id)}" title="Compare this player">${esc(m.name)}</button></div></td>
           <td class="alliance-cell"><b>[${esc(m._tag)}]</b> ${esc(m._aname)}</td>
           <td>${roleBadgeHtml(m.rank_label)}</td>
           <td class="num"><span class="hq-val"><img src="../assets/buildings/1001.webp" alt="">${hqOf(m)}</span></td>
@@ -1100,6 +1140,7 @@
 
         const curA = latestAllA.find(a => String(a.union_id) === String(state.allianceA));
         const series = [{
+          badgeId: curA?.badge_id || 0,
           label: `[S${state.srvA}] [${curA?.tag || "?"}] ${curA?.name || ""}`,
           color: "#5ab4ff",
           points: snapsA.map(s => {
@@ -1112,6 +1153,7 @@
           const latestAllB = lastB?.alliances || [];
           const curB = latestAllB.find(a => String(a.union_id) === String(state.allianceB));
           series.push({
+            badgeId: curB?.badge_id || 0,
             label: `[S${state.srvB}] [${curB?.tag || "?"}] ${curB?.name || ""}`,
             color: "#f5b301",
             points: snapsB.map(s => {
@@ -1124,7 +1166,7 @@
         main.innerHTML = `<div class="chart-card">
           <div class="chart-head">
             <h3>${esc(fMap[1])}</h3>
-            <div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.label)}</span>`).join("")}</div>
+            <div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${bannerHtml(s.badgeId, 18)}${esc(s.label)}</span>`).join("")}</div>
           </div>
           <div class="svg-wrap">${renderMultiLineChartSvg(series, fMap[2])}</div>
           ${series.every(s => s.points.length < 2) ? `<div class="trend-note">Baseline captured. Future snapshots will chart power, kills, HQ 30+, and member trends over time.</div>` : ""}
