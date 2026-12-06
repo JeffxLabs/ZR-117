@@ -57,6 +57,18 @@
     .tool .art { position: relative; display: grid; place-items: center; }
     .tool .art img { max-height: 112px; object-fit: contain; filter: drop-shadow(0 10px 18px rgba(0,0,0,.65)); transition: transform .25s ease; }
     .tool:hover .art img { transform: scale(1.05); }
+    .server-strip { display: flex; flex-wrap: wrap; gap: 8px; }
+    .server-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 13px; border-radius: 999px;
+      border: 1px solid var(--line2); background: var(--s1);
+      color: var(--text); text-decoration: none; font-size: 12.5px; font-weight: 600;
+      transition: border-color .16s ease, background .16s ease, transform .16s ease;
+    }
+    .server-pill:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line2)); background: var(--s2); transform: translateY(-1px); }
+    .server-pill.primary { border-color: color-mix(in srgb, var(--accent) 45%, var(--line2)); background: color-mix(in srgb, var(--accent) 10%, var(--s1)); }
+    .server-pill strong { color: var(--accent); font-weight: 800; letter-spacing: .02em; }
+    .server-pill span { color: var(--muted); font-size: 11.5px; }
   </style>
 </head>
 <body>
@@ -84,7 +96,7 @@
       <div class="hero-copy">
         <span class="eyebrow"><img src="assets/heroes/ui/star.webp" alt="">Z Route: Redemption · Server 117</span>
         <h1 id="site-title">ZR-117</h1>
-        <p class="hero-sub">Capitol Frenzy war reports and automated alliance rosters for Server 117 &amp; Server 121.</p>
+        <p class="hero-sub">Capitol Frenzy war reports and automated multi-server alliance rosters &amp; comparisons.</p>
       </div>
     </section>
 
@@ -102,18 +114,23 @@
         <div class="art"><img src="assets/ui/duel.webp" alt=""></div>
       </a>
 
-      <a class="tool roster" href="roster/">
+      <a class="tool roster" href="roster/?server=117">
         <div class="txt">
           <h3>Server Alliance Rosters</h3>
-          <p>Top 15 alliances and full member rosters across S117 and S121 — combat power, HQ levels, kills, roles, and history.</p>
+          <p>Top alliances, member rosters, cross-server comparisons, trends, and player cards starting on S117.</p>
           <div class="foot">
-            <span class="tag" id="rosterTag"><img src="assets/ui/power.webp" alt="">S117 · S121 Rosters</span>
+            <span class="tag" id="rosterTag"><img src="assets/ui/power.webp" alt="">S117 Default · Live Rosters</span>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
         <div class="art"><img src="assets/buildings/1001.webp" alt=""></div>
       </a>
     </nav>
+
+    <div id="serverLinksWrap" hidden>
+      <div class="section-head"><h2>Tracked Servers</h2></div>
+      <nav class="server-strip" id="serverStrip" aria-label="Tracked Servers"></nav>
+    </div>
 
     <footer>
       <p>ZR-117 · Live data captured via ApparatchikBridge for Z Route: Redemption.</p>
@@ -127,12 +144,27 @@
   </nav>
 
   <script>
-    fetch(`data/rosters/index.json?t=${Date.now()}`, { cache: "no-store" })
+    fetch(`data/rosters/catalog.json?t=${Date.now()}`, { cache: "no-store" })
       .then(r => r.ok ? r.json() : null)
-      .then(idx => {
-        if (!idx || !idx.total_alliances) return;
+      .then(cat => {
+        const list = (cat && Array.isArray(cat.servers) ? cat.servers : []).slice().sort((a, b) => {
+          if (String(a.server) === "117") return -1;
+          if (String(b.server) === "117") return 1;
+          return Number(a.server) - Number(b.server);
+        });
+        if (!list.length) return;
+        const totalAlliances = list.reduce((s, x) => s + Number(x.alliance_count || 0), 0);
+        const totalPlayers = list.reduce((s, x) => s + Number(x.member_count || 0), 0);
         const tag = document.getElementById("rosterTag");
-        tag.innerHTML = `<img src="assets/ui/power.webp" alt="">${idx.total_alliances} alliances · ${Number(idx.total_members || 0).toLocaleString("en-US")} players`;
+        tag.innerHTML = `<img src="assets/ui/power.webp" alt="">${list.length} servers · ${totalAlliances} alliances · ${totalPlayers.toLocaleString("en-US")} players`;
+        const wrap = document.getElementById("serverLinksWrap");
+        const strip = document.getElementById("serverStrip");
+        strip.innerHTML = list.map(s => {
+          const sid = String(s.server).replace(/[^a-zA-Z0-9_-]/g, "");
+          const isDefault = sid === "117";
+          return `<a class="server-pill${isDefault ? " primary" : ""}" href="roster/?server=${encodeURIComponent(sid)}"><strong>S${sid}</strong><span>${Number(s.alliance_count || 0)} alliances · ${Number(s.member_count || 0).toLocaleString("en-US")} players</span></a>`;
+        }).join("");
+        wrap.hidden = false;
       })
       .catch(() => {});
   </script>
