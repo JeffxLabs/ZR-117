@@ -78,11 +78,18 @@ def main() -> None:
     ap.add_argument("--input", required=True, help="Path to raw capture_server_rosters JSON")
     ap.add_argument("--repo", default=str(Path(__file__).resolve().parents[1]))
     ap.add_argument("--push", action="store_true")
+    ap.add_argument("--allow-empty", action="store_true")
     args = ap.parse_args()
 
     repo = Path(args.repo).resolve()
     raw = json.loads(Path(args.input).read_text(encoding="utf-8"))
     doc = normalize_capture(raw)
+
+    if doc["total_alliances"] == 0 and not args.allow_empty:
+        raise SystemExit(
+            f"Refusing to publish empty roster capture (0 alliances for servers={doc['servers']}). "
+            "Check that ApparatchikBridge rank listener is up to date."
+        )
 
     rosters_dir = repo / "data/rosters"
     hist_dir = rosters_dir / "history"
@@ -116,7 +123,7 @@ def main() -> None:
                 ["git", "-C", str(repo), "commit", "-m", f"Update server rosters ({snap_date})"],
                 check=True,
             )
-            subprocess.run(["git", "-C", str(repo), "pull", "--rebase", "origin", "main"], check=True)
+            subprocess.run(["git", "-C", str(repo), "pull", "--rebase", "--autostash", "origin", "main"], check=True)
             subprocess.run(["git", "-C", str(repo), "push", "origin", "main"], check=True)
 
     print(json.dumps({
