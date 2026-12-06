@@ -1,0 +1,2510 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark light">
+  <script>
+    try {
+      var th = new URLSearchParams(location.search).get("theme") || localStorage.getItem("s117.theme");
+      if (th === "light" || th === "dark") document.documentElement.dataset.theme = th;
+    } catch (e) {}
+  </script>
+  <title>ZR-117 · Mad Vein Intel</title>
+  <meta name="description" content="Mad Vein (Volcano) Round 1 & Round 2 rankings, alliance participation rates linked with S117 rosters, and commander profiles for Z Route: Redemption.">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <link rel="icon" href="../assets/ui/chips.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="./i18n.js?v=1"></script>
+  <script src="../data/mad-vein/manifest.js?v=1"></script>
+  <style>
+    @font-face {
+      font-family: 'Noto Sans Thai'; font-style: normal; font-weight: 400 700; font-display: swap;
+      src: url('../assets/fonts/noto-sans-thai.woff2') format('woff2');
+      unicode-range: U+02D7, U+0303, U+0331, U+0E01-U+0E5B, U+200C-U+200D, U+25CC;
+    }
+
+    /* OLED theme aligned with Capitol Frenzy & Roster Intel */
+    :root {
+      color-scheme: dark;
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --surface-2: #121212;
+      --line: #1f1f1f;
+      --line-2: #2e2e2e;
+      --line-3: #3d3d3d;
+      --text: #f2f2f2;
+      --text-2: #a3a3a3;
+      --text-3: #8c8c8c;
+      --home: #1aa3c2;
+      --opp: #e5484d;
+      --cross: #9b7bea;
+      --home-ink: #5fd0e8;
+      --opp-ink: #ff8a8e;
+      --cross-ink: #c3b1f6;
+      --volcano: #f97316;
+      --volcano-ink: #fb923c;
+      --gold: #f5b942;
+      --silver: #cfd6de;
+      --bronze: #d9935b;
+      --up: #3fb950;
+      --down: #f0605a;
+      --pwr-6: #ff6b6b;
+      --pwr-5: #f5b942;
+      --pwr-4: #c3b1f6;
+      --pwr-3: #5fd0e8;
+      --pwr-2: #52c97a;
+      --pwr-1: #9e9e9e;
+      --radius: 10px;
+      --header-h: 56px;
+      --header-bg: rgba(0, 0, 0, .92);
+      --tooltip-bg: #161616;
+      --scrim: rgba(0, 0, 0, .74);
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-display: 'Chakra Petch', var(--font);
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f4f4f2;
+      --surface: #ffffff;
+      --surface-2: #efefec;
+      --line: #e2e2de;
+      --line-2: #cfcfca;
+      --line-3: #a9a9a4;
+      --text: #111111;
+      --text-2: #4f4e4a;
+      --text-3: #64635e;
+      --home: #0f87a3;
+      --opp: #d93b40;
+      --cross: #7b5fd6;
+      --home-ink: #0b6f87;
+      --opp-ink: #b8262c;
+      --cross-ink: #5d43b8;
+      --volcano: #ea580c;
+      --volcano-ink: #c2410c;
+      --gold: #9a6400;
+      --silver: #6b7682;
+      --bronze: #a8602a;
+      --up: #1a7f37;
+      --down: #c4202a;
+      --pwr-6: #c92a2a;
+      --pwr-5: #9a6400;
+      --pwr-4: #6a45c7;
+      --pwr-3: #0b6f87;
+      --pwr-2: #1a7f37;
+      --pwr-1: #64635e;
+      --header-bg: rgba(244, 244, 242, .94);
+      --tooltip-bg: #ffffff;
+      --scrim: rgba(20, 20, 20, .45);
+    }
+    :root:lang(th) body, :root:lang(th) input, :root:lang(th) select, :root:lang(th) button {
+      font-family: 'Noto Sans Thai', var(--font);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 15px/1.5 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    a { color: var(--home-ink); }
+    button, input, select { font: inherit; color: inherit; }
+    .wrap {
+      max-width: 1240px; margin: 0 auto;
+      padding-left: clamp(12px, 3vw, 24px);
+      padding-right: clamp(12px, 3vw, 24px);
+    }
+    .num { font-variant-numeric: tabular-nums; }
+    .muted { color: var(--text-2); }
+    .dim { color: var(--text-3); }
+    .skip-link {
+      position: absolute; left: 12px; top: -60px; z-index: 100;
+      background: var(--surface); color: var(--text); border: 2px solid var(--home-ink);
+      border-radius: 8px; padding: 8px 14px; font-weight: 600;
+    }
+    .skip-link:focus { top: 12px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    :focus-visible { outline: 2px solid var(--home-ink); outline-offset: 2px; border-radius: 4px; }
+    [hidden] { display: none !important; }
+
+    /* Sticky header matching Capitol Frenzy & Roster */
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--header-bg); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-row {
+      display: flex; align-items: center; gap: 8px 10px; min-height: var(--header-h);
+      flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 9px; text-decoration: none;
+      color: var(--text); min-width: 0; flex: 1 1 auto;
+    }
+    .brand img { width: 22px; height: 22px; object-fit: contain; flex: none; }
+    .brand-text { min-width: 0; display: block; }
+    .brand-name {
+      display: block; font: 700 14.5px/1.15 var(--font-display);
+      letter-spacing: .02em; text-transform: uppercase;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand-sub { display: block; font-size: 11.5px; color: var(--text-3); }
+    .controls { display: flex; gap: 6px; align-items: center; flex: 0 1 auto; min-width: 0; }
+    .select, .input {
+      height: 36px; background: var(--surface); border: 1px solid var(--line-2);
+      border-radius: 8px; padding: 0 10px; color: var(--text); min-width: 0; font-size: 13px;
+    }
+    .select {
+      padding-right: 28px; appearance: none; -webkit-appearance: none; cursor: pointer;
+      max-width: 100%; text-overflow: ellipsis;
+      background-image: linear-gradient(45deg, transparent 50%, var(--text-2) 50%),
+                        linear-gradient(135deg, var(--text-2) 50%, transparent 50%);
+      background-position: calc(100% - 15px) 15px, calc(100% - 10px) 15px;
+      background-size: 5px 5px; background-repeat: no-repeat;
+    }
+    .select:hover, .input:hover { border-color: var(--line-3); }
+    .nav-pill {
+      display: inline-flex; align-items: center; height: 36px; padding: 0 10px;
+      border-radius: 8px; border: 1px solid var(--line-2); background: var(--surface);
+      color: var(--text-2); text-decoration: none; font-size: 13px; font-weight: 600; white-space: nowrap;
+    }
+    .nav-pill:hover { border-color: var(--line-3); color: var(--text); }
+    .search { position: relative; }
+    .search .input { width: clamp(160px, 16vw, 220px); padding-left: 32px; }
+    .search svg { position: absolute; left: 10px; top: 10px; color: var(--text-3); pointer-events: none; }
+    .search-results {
+      position: absolute; top: 42px; right: 0; min-width: 100%; width: max(100%, 340px);
+      max-width: calc(100vw - 24px); background: var(--surface); border: 1px solid var(--line-2);
+      border-radius: 10px; padding: 6px; display: none; z-index: 60; max-height: 60vh; overflow: auto;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+    }
+    .search-results.open { display: block; }
+    .sr-item {
+      display: flex; gap: 10px; align-items: center; width: 100%;
+      padding: 8px 10px; border-radius: 6px; background: none; border: 0;
+      text-align: left; cursor: pointer;
+    }
+    .sr-item[aria-selected="true"], .sr-item:hover { background: var(--surface-2); }
+    .sr-kind { font-size: 11px; color: var(--text-3); text-transform: uppercase; letter-spacing: .06em; margin-left: auto; flex: none; }
+    .theme-btn {
+      width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--line-2);
+      background: var(--surface); cursor: pointer; display: grid; place-items: center;
+      flex: none; color: var(--text-2);
+    }
+    .theme-btn:hover { border-color: var(--line-3); color: var(--text); }
+    .theme-btn .sun { display: none; }
+    :root[data-theme="light"] .theme-btn .sun { display: block; }
+    :root[data-theme="light"] .theme-btn .moon { display: none; }
+
+    @media (max-width: 960px) {
+      .controls { flex: 1 1 100%; flex-wrap: wrap; }
+      .search { flex: 1 1 100%; order: 1; }
+      .search .input { width: 100%; }
+      .search-results { left: 0; right: 0; width: auto; }
+      #eventSelect { flex: 1 1 0; order: 2; }
+      #langSelect { flex: 0 0 auto; order: 3; }
+      .nav-pill { order: 4; }
+      #themeToggle { order: 5; }
+      .brand-sub { display: none; }
+    }
+    @media (max-width: 440px) {
+      .brand-name { font-size: 14px; }
+      .nav-pill { padding: 0 8px; font-size: 12px; }
+    }
+
+    /* Event bar & round/server filter controls */
+    .event-bar { padding-top: clamp(14px, 2.6vw, 24px); padding-bottom: 12px; }
+    .event-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; margin-bottom: 8px; }
+    .event-title {
+      font: 700 clamp(22px, 4vw, 31px)/1.12 var(--font-display);
+      text-transform: uppercase; letter-spacing: .01em; margin: 0; overflow-wrap: anywhere;
+    }
+    .event-meta { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; border-radius: 999px;
+      padding: 3px 10px; font-size: 12.5px; font-weight: 600;
+      border: 1px solid var(--line-2); color: var(--text-2); white-space: nowrap; background: none;
+    }
+    .pill-home { color: var(--home-ink); border-color: rgba(26, 163, 194, .45); }
+    .pill-volcano { color: var(--volcano-ink); border-color: rgba(249, 115, 22, .45); }
+    .pill-opp { color: var(--opp-ink); border-color: rgba(229, 72, 77, .45); }
+    .pill-good { color: var(--up); border-color: rgba(63, 185, 80, .42); }
+    .pill-xs { font-size: 11px; padding: 1px 6px; }
+    .srv-filter-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+    .srv-chip {
+      display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px;
+      border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface);
+      color: var(--text-2); font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .srv-chip:hover { border-color: var(--line-3); color: var(--text); }
+    .srv-chip[aria-pressed="true"] { background: var(--surface-2); color: var(--text); border-color: var(--volcano-ink); }
+    .srv-chip.home-chip[aria-pressed="true"] { border-color: var(--home-ink); color: var(--home-ink); }
+    .srv-chip .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+    .master-tag {
+      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+      padding: 0 5px; border-radius: 4px; background: rgba(245, 185, 66, .14); color: var(--gold);
+    }
+
+    /* Sticky tabs */
+    .tabs-bar {
+      position: sticky; top: var(--sticky-top, var(--header-h)); z-index: 30;
+      background: var(--bg); border-bottom: 1px solid var(--line);
+    }
+    .tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+    .tabs::-webkit-scrollbar { display: none; }
+    @media (max-width: 520px) {
+      .tabs { -webkit-mask-image: linear-gradient(to right, #000 84%, transparent); mask-image: linear-gradient(to right, #000 84%, transparent); padding-right: 32px; }
+    }
+    .tab {
+      flex: none; scroll-snap-align: start; background: none; border: 0;
+      border-bottom: 2px solid transparent; padding: 13px 14px 11px;
+      font-weight: 600; color: var(--text-2); cursor: pointer; white-space: nowrap;
+    }
+    .tab:hover { color: var(--text); }
+    .tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--volcano-ink); }
+
+    main:focus { outline: none; }
+    .views { padding-top: 18px; padding-bottom: 44px; }
+
+    /* Cards, KPI tiles, sections */
+    .grid { display: grid; gap: 12px; }
+    .tiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); }
+    .two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+    .kpis { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1.15fr); }
+    .kpis > :nth-child(2), .kpis > :nth-child(3) { min-width: 120px; }
+    .kpis .tile-value { white-space: nowrap; font-size: clamp(20px, 3vw, 29px); }
+    .kpis .tile-value.name { overflow: hidden; text-overflow: ellipsis; font-size: clamp(18px, 2.4vw, 23px); }
+    @media (max-width: 680px) {
+      .kpis { grid-template-columns: 1fr 1fr; }
+      .kpis > :nth-child(1), .kpis > :nth-child(4) { grid-column: 1 / -1; }
+      .kpis .tile-value { font-size: clamp(22px, 6.5vw, 27px); }
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 15px 16px; min-width: 0; color: var(--text);
+    }
+    .card h2, .card h3 {
+      margin: 0 0 11px; font-size: 12.5px; font-weight: 600;
+      letter-spacing: .06em; text-transform: uppercase; color: var(--text-2);
+    }
+    button.card { font: inherit; width: 100%; text-align: left; cursor: pointer; }
+    button.card:hover { border-color: var(--line-2); background: var(--surface-2); }
+    .section { margin-top: 14px; }
+    .tile-label { font-size: 12.5px; color: var(--text-2); }
+    .tile-value { font-size: clamp(20px, 4.8vw, 28px); font-weight: 650; letter-spacing: -.01em; margin: 4px 0 2px; line-height: 1.2; }
+    .tile-value.name { color: var(--gold); }
+    .tile-sub { font-size: 12.5px; color: var(--text-3); }
+    .delta { font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+    .delta.up { color: var(--up); }
+    .delta.down { color: var(--down); }
+    .delta.flat { color: var(--text-3); }
+
+    /* Server Balance & Server Grid */
+    .balance-legend { display: flex; justify-content: flex-start; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 9px; font-size: 13px; }
+    .key { display: inline-flex; align-items: center; gap: 7px; }
+    .key i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; flex: none; }
+    .meter { display: flex; height: 12px; gap: 2px; border-radius: 4px; overflow: hidden; background: var(--surface-2); }
+    .meter span { display: block; height: 100%; }
+    .srv-cards { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); }
+    .server-card { border-left: 3px solid var(--line-2); text-align: left; }
+    .server-card .server-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .server-card .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+    .server-card .stat .v { font-size: 17px; font-weight: 650; overflow-wrap: anywhere; line-height: 1.2; }
+    .server-card .stat .l { font-size: 12px; color: var(--text-3); }
+
+    /* Participation Spotlight */
+    .part-rows { display: grid; gap: 9px; }
+    .part-row {
+      display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.1fr) auto;
+      gap: 8px 12px; align-items: center; width: 100%;
+      padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line);
+      background: var(--bg); text-align: left; cursor: pointer;
+    }
+    .part-row:hover { border-color: var(--line-2); background: var(--surface-2); }
+    .part-bar-wrap { display: grid; gap: 4px; min-width: 0; }
+    .part-bar-head { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
+    .part-track { height: 7px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .part-fill { height: 100%; border-radius: 999px; background: var(--home); }
+    .part-fill.high { background: var(--up); }
+    .part-fill.mid { background: var(--home); }
+    .part-fill.low { background: var(--gold); }
+    .part-fill.zero { background: var(--line-3); }
+    @media (max-width: 700px) {
+      .part-row { grid-template-columns: minmax(0, 1fr) auto; }
+      .part-bar-wrap { grid-column: 1 / -1; order: 3; }
+    }
+
+    /* Ranked Lists (.rank-list) */
+    .rank-list { list-style: none; margin: 0 0 8px; padding: 0; }
+    .rank-list li button {
+      display: grid; grid-template-columns: 2.5em minmax(0, 1fr) auto;
+      gap: 4px 10px; align-items: center; width: 100%; padding: 8px 4px;
+      background: none; border: 0; border-top: 1px solid var(--line);
+      text-align: left; cursor: pointer;
+    }
+    .rank-list li:first-child button { border-top: 0; }
+    .rank-list li button:hover { background: var(--surface-2); }
+    .rank-list .bar { grid-column: 2 / 4; height: 4px; background: var(--surface-2); border-radius: 2px; overflow: hidden; }
+    .rank-list .bar span { display: block; height: 100%; border-radius: 0 2px 2px 0; }
+    .rk { font-weight: 650; color: var(--text-2); font-variant-numeric: tabular-nums; }
+    .rk.m1 { color: var(--gold); }
+    .rk.m2 { color: var(--silver); }
+    .rk.m3 { color: var(--bronze); }
+    .ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; display: flex; align-items: center; gap: 7px; }
+    .rk-right { display: inline-flex; align-items: center; justify-content: flex-end; gap: 7px; white-space: nowrap; }
+
+    /* Media, Banners, Avatars & Badges (NO star on R5) */
+    .abanner { width: 22px; height: 22px; object-fit: contain; flex: none; vertical-align: middle; }
+    .abanner-lg { width: 42px; height: 42px; object-fit: contain; flex: none; }
+    .avatar-wrap {
+      position: relative; flex: none;
+      width: var(--av, 28px); height: var(--av, 28px);
+      border-radius: 50%; overflow: hidden;
+      background: var(--surface-2); border: 1px solid var(--line-2);
+      display: inline-grid; place-items: center;
+    }
+    .avatar-init {
+      font-size: calc(var(--av, 28px) * 0.42); font-weight: 700;
+      color: var(--text-2); text-transform: uppercase; user-select: none; line-height: 1;
+    }
+    .avatar-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: var(--surface-2); }
+    .name-with-media { display: inline-flex; align-items: center; gap: 9px; min-width: 0; max-width: 100%; }
+    .name-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+    .role-pill {
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 5px;
+      border: 1px solid var(--line-2); background: var(--surface-2); color: var(--text-2);
+      letter-spacing: .02em; white-space: nowrap;
+    }
+    .role-pill.r5 { color: var(--gold); border-color: rgba(245, 185, 66, .45); background: rgba(245, 185, 66, .10); }
+    .role-pill.r4 { color: var(--cross-ink); border-color: rgba(155, 123, 234, .42); background: rgba(155, 123, 234, .10); }
+    .role-pill.r3 { color: var(--home-ink); border-color: rgba(26, 163, 194, .38); background: rgba(26, 163, 194, .10); }
+
+    .pwr-t6 { color: var(--pwr-6); }
+    .pwr-t5 { color: var(--pwr-5); }
+    .pwr-t4 { color: var(--pwr-4); }
+    .pwr-t3 { color: var(--pwr-3); }
+    .pwr-t2 { color: var(--pwr-2); }
+    .pwr-t1 { color: var(--pwr-1); }
+
+    .hq30-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 7px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; line-height: 1.25;
+      font-variant-numeric: tabular-nums; white-space: nowrap; vertical-align: middle;
+      border: 1px solid var(--line-2); background: var(--surface-2); color: var(--text);
+    }
+    .hq30-pill svg { width: 11px; height: 11px; flex: none; opacity: .9; }
+    .hq30-pill.high { color: var(--gold); border-color: color-mix(in srgb, var(--gold) 45%, transparent); background: color-mix(in srgb, var(--gold) 14%, transparent); }
+    .hq30-pill.mid { color: var(--home-ink); border-color: color-mix(in srgb, var(--home) 42%, transparent); background: color-mix(in srgb, var(--home) 12%, transparent); }
+    .hq30-pill.low { color: var(--text-2); }
+    .hq30-zero { color: var(--text-3); opacity: .42; font-weight: 500; }
+
+    .part-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+      border: 1px solid var(--line-2); background: var(--surface-2); color: var(--text-2);
+    }
+    .part-pill.high { color: var(--up); border-color: rgba(63, 185, 80, .42); background: rgba(63, 185, 80, .10); }
+    .part-pill.mid { color: var(--home-ink); border-color: rgba(26, 163, 194, .42); background: rgba(26, 163, 194, .10); }
+    .part-pill.low { color: var(--gold); border-color: rgba(245, 185, 66, .42); background: rgba(245, 185, 66, .10); }
+    .part-pill.zero { color: var(--text-3); }
+
+    /* Toolbars & segmented controls */
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .toolbar .input { flex: 1 1 200px; max-width: 320px; }
+    .segmented { display: inline-flex; border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; max-width: 100%; background: var(--surface); }
+    .segmented button {
+      background: none; border: 0; padding: 7px 11px; color: var(--text-2);
+      cursor: pointer; font-weight: 600; font-size: 13px; white-space: nowrap;
+    }
+    .segmented button + button { border-left: 1px solid var(--line-2); }
+    .segmented button[aria-pressed="true"] { background: var(--surface-2); color: var(--text); }
+    .toggle { cursor: pointer; gap: 8px; }
+    .toggle-track {
+      width: 26px; height: 14px; border-radius: 7px; background: var(--line-2);
+      position: relative; flex: none; transition: background .15s;
+    }
+    .toggle-track span {
+      position: absolute; top: 2px; left: 2px; width: 10px; height: 10px;
+      border-radius: 50%; background: var(--text-2); transition: transform .15s;
+    }
+    .toggle[aria-pressed="true"] { color: var(--text); border-color: var(--home-ink); }
+    .toggle[aria-pressed="true"] .toggle-track { background: var(--home); }
+    .toggle[aria-pressed="true"] .toggle-track span { transform: translateX(12px); background: #fff; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 36px; padding: 0 13px; border-radius: 8px; border: 1px solid var(--line-2);
+      background: var(--surface); color: var(--text); text-decoration: none;
+      font-weight: 600; font-size: 13px; cursor: pointer; white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--line-3); background: var(--surface-2); }
+    .btn.primary { border-color: var(--home-ink); color: var(--home-ink); }
+    .count { margin-left: auto; color: var(--text-2); font-size: 13px; }
+    @media (max-width: 720px) { .toolbar .input { max-width: none; flex-basis: 100%; } .count { margin-left: 0; } }
+
+    /* Tables */
+    .table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      text-align: left; font-size: 11.5px; font-weight: 600; letter-spacing: .05em;
+      text-transform: uppercase; color: var(--text-3); padding: 9px 11px;
+      border-bottom: 1px solid var(--line); white-space: nowrap;
+    }
+    td { padding: 9px 11px; border-bottom: 1px solid var(--line); vertical-align: middle; font-size: 13.5px; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr.clickable { cursor: pointer; }
+    tbody tr.clickable:hover td { background: var(--surface-2); }
+    .r { text-align: right; }
+    .row-link { all: unset; cursor: pointer; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+    .row-link:hover { color: var(--home-ink); }
+    .sub { display: block; font-size: 12px; color: var(--text-3); font-weight: 400; margin-top: 1px; }
+    .ov-tip { cursor: help; text-decoration: underline dotted; text-decoration-color: var(--line-3); text-underline-offset: 3px; }
+    .overall { color: var(--text-3); font-size: 12px; margin-left: 4px; }
+    .inline-bar { display: block; height: 4px; margin-top: 4px; background: var(--surface-2); border-radius: 2px; min-width: 56px; }
+    .inline-bar span { display: block; height: 100%; border-radius: 0 2px 2px 0; }
+    .more-row { display: flex; justify-content: center; padding: 12px; border-top: 1px solid var(--line); }
+    .show-sm { display: none; }
+    @media (max-width: 720px) {
+      .hide-sm { display: none !important; }
+      .show-sm { display: inline; }
+      .sub.show-sm { display: block; }
+      .sub.sub-row.show-sm { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+      th, td { padding: 8px 9px; }
+    }
+
+    /* Charts & Trends */
+    .chip-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 12px; }
+    .achip {
+      display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px;
+      border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg);
+      color: var(--text-2); font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .achip:hover { border-color: var(--line-3); color: var(--text); }
+    .achip[aria-pressed="true"] { background: var(--surface-2); color: var(--text); border-color: var(--chip-c, var(--volcano-ink)); }
+    .achip i.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--chip-c, var(--text-3)); display: none; flex: none; }
+    .achip[aria-pressed="true"] i.dot { display: inline-block; }
+    .chart { width: 100%; position: relative; }
+    .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .chart .grid-line { stroke: var(--line); stroke-width: 1; }
+    .chart text { fill: var(--text-2); font-size: 11.5px; font-family: var(--font); }
+    .chart .hit { fill: transparent; cursor: pointer; }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--text-2); margin: 0 0 8px; }
+    .note { font-size: 13px; color: var(--text-3); margin: 8px 0 0; }
+    .tooltip {
+      position: fixed; z-index: 90; pointer-events: none; background: var(--tooltip-bg);
+      border: 1px solid var(--line-2); border-radius: 8px; padding: 8px 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .28); font-size: 13px; line-height: 1.4;
+      max-width: 270px; display: none;
+    }
+    details.unranked-box { margin-top: 2px; }
+    details.unranked-box summary {
+      cursor: pointer; color: var(--text-2); font-size: 13px; font-weight: 600;
+      list-style: none; display: inline-flex; align-items: center; gap: 6px; padding: 6px 0;
+    }
+    details.unranked-box summary::-webkit-details-marker { display: none; }
+    details.unranked-box summary::before { content: "▸"; font-size: 12px; transition: transform .15s; }
+    details.unranked-box[open] summary::before { transform: rotate(90deg); }
+
+    /* Info Card Drawer + Photo Lightbox (matching Roster Intel) */
+    .scrim { position: fixed; inset: 0; background: var(--scrim); z-index: 70; display: none; }
+    .scrim.open { display: block; }
+    .drawer {
+      position: fixed; z-index: 75; top: 0; right: 0; bottom: 0;
+      width: min(560px, 100vw); max-width: 100vw; overflow: hidden;
+      background: var(--bg); border-left: 1px solid var(--line-2);
+      transform: translateX(100%); transition: transform .2s ease;
+      display: flex; flex-direction: column; visibility: hidden;
+    }
+    .drawer.open { transform: none; visibility: visible; }
+    .drawer-head {
+      display: grid; gap: 10px;
+      padding: 14px 16px 16px; padding-top: calc(14px + env(safe-area-inset-top));
+      border-bottom: 1px solid var(--line);
+    }
+    .drawer-topbar { display: flex; align-items: center; gap: 10px; justify-content: space-between; min-width: 0; }
+    .drawer-topbar-left { min-width: 0; flex: 1 1 auto; }
+    .drawer-actions { display: flex; gap: 8px; flex: none; }
+    .drawer-hero { display: flex; gap: 14px; align-items: center; min-width: 0; }
+    .drawer-hero-meta { min-width: 0; flex: 1 1 auto; }
+    #drawer:not(.is-player) #drawerMedia .abanner-lg { width: 46px; height: 46px; }
+    .drawer.is-player .drawer-hero { align-items: flex-start; }
+    .drawer.is-player #drawerMedia .avatar-wrap {
+      --av: clamp(88px, 24vw, 116px) !important;
+      border-radius: 18px; border: 2px solid var(--line-3);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .35);
+    }
+    .avatar-zoom-btn {
+      position: relative; padding: 0; border: 0; background: none;
+      border-radius: 18px; cursor: zoom-in; display: inline-flex; flex: none;
+    }
+    .avatar-zoom-btn:hover .avatar-wrap,
+    .avatar-zoom-btn:focus-visible .avatar-wrap { border-color: var(--home-ink); }
+    .avatar-zoom-btn::after {
+      content: "⤢"; position: absolute; right: 5px; bottom: 5px;
+      width: 22px; height: 22px; border-radius: 7px;
+      display: grid; place-items: center; font-size: 12px; font-weight: 700;
+      color: #fff; background: rgba(0, 0, 0, .62);
+      border: 1px solid rgba(255, 255, 255, .22); pointer-events: none;
+    }
+    .photo-lightbox {
+      position: fixed; inset: 0; z-index: 95;
+      background: rgba(0, 0, 0, .82);
+      -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+      display: none; place-items: center; padding: 20px;
+    }
+    .photo-lightbox.open { display: grid; }
+    .lightbox-card {
+      position: relative; display: grid; gap: 10px; justify-items: center;
+      background: var(--surface); border: 1px solid var(--line-2); border-radius: 20px;
+      padding: 20px 22px 18px; box-shadow: 0 18px 48px rgba(0, 0, 0, .55);
+      max-width: min(340px, 90vw);
+    }
+    .lightbox-img {
+      width: min(260px, 72vw); height: min(260px, 72vw);
+      border-radius: 20px; object-fit: cover;
+      border: 2px solid var(--line-3); background: var(--surface-2); display: block;
+    }
+    .lightbox-name { font: 700 18px/1.2 var(--font-display); text-align: center; overflow-wrap: anywhere; }
+    .lightbox-sub { font-size: 12.5px; color: var(--text-2); text-align: center; }
+    .lightbox-close { position: absolute; top: 10px; right: 10px; }
+    .drawer-head h2 { margin: 2px 0 0; font: 700 clamp(20px, 4.4vw, 23px)/1.16 var(--font-display); overflow-wrap: anywhere; }
+    .drawer-back {
+      display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
+      background: none; border: 0; padding: 0 0 6px; color: var(--home-ink);
+      font-weight: 600; font-size: 13px; cursor: pointer;
+    }
+    .drawer-back:hover { text-decoration: underline; }
+    .drawer-kind { font-size: 11.5px; color: var(--text-3); text-transform: uppercase; letter-spacing: .08em; }
+    .drawer-body {
+      overflow-x: hidden; overflow-y: auto; padding: 16px;
+      display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start;
+      padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    }
+    .drawer-body > * { min-width: 0; max-width: 100%; }
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 8px; border: 1px solid var(--line-2);
+      background: var(--surface); cursor: pointer; display: grid; place-items: center; flex: none;
+    }
+    .icon-btn:hover { border-color: var(--line-3); }
+    .icon-btn[data-done] { border-color: var(--up); color: var(--up); }
+    .drawer .tiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
+    .drawer .tile-value { font-size: clamp(18px, 4.5vw, 22px); }
+    @media (max-width: 760px) { .drawer { left: 0; width: 100%; max-width: 100%; border-left: 0; } }
+    @media (prefers-reduced-motion: reduce) { .drawer { transition: none; } }
+
+    footer {
+      border-top: 1px solid var(--line); padding-top: 18px;
+      padding-bottom: calc(24px + env(safe-area-inset-bottom));
+      color: var(--text-3); font-size: 13px;
+    }
+    footer .langs { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 10px; }
+    footer .langs button { background: none; border: 0; padding: 4px 0; color: var(--text-2); cursor: pointer; }
+    footer .langs button[aria-current="true"] { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip_to_content">Skip to content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-row">
+      <a class="brand" href="../">
+        <img src="../assets/ui/chips.webp" alt="">
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brand_title">Z Route: Redemption — Mad Vein Intel</span>
+          <span class="brand-sub" data-i18n="brand_subtitle">Volcano Contest Analytics</span>
+        </span>
+      </a>
+      <div class="controls">
+        <div class="search" role="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="globalSearch" class="input" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="searchResults" aria-expanded="false" data-i18n-ph="search_ph" data-i18n-aria="search_ph" placeholder="Search commanders or alliances">
+          <div id="searchResults" class="search-results" role="listbox"></div>
+        </div>
+        <label class="sr-only" for="eventSelect" data-i18n="event_label">Event</label>
+        <select id="eventSelect" class="select"></select>
+        <label class="sr-only" for="langSelect" data-i18n="language_label">Language</label>
+        <select id="langSelect" class="select"></select>
+        <a class="nav-pill" href="../capitol/" data-i18n="nav_capitol">Capitol War</a>
+        <a class="nav-pill" href="../roster/?server=117" data-i18n="nav_rosters">Rosters</a>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Switch theme">
+          <svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap event-bar">
+      <div class="event-top">
+        <h1 class="event-title" id="eventTitle">Mad Vein</h1>
+        <div class="segmented" role="group" id="roundSeg" aria-label="Round">
+          <button type="button" data-round="best" aria-pressed="true" data-i18n="round_best">Best</button>
+          <button type="button" data-round="combined" aria-pressed="false" data-i18n="round_combined">R1+R2</button>
+          <button type="button" data-round="1" aria-pressed="false" data-i18n="round_1">Round 1</button>
+          <button type="button" data-round="2" aria-pressed="false" data-i18n="round_2">Round 2</button>
+        </div>
+      </div>
+      <div class="event-meta" id="eventMeta"></div>
+      <div class="srv-filter-bar" id="serverFilterBar"></div>
+    </div>
+
+    <nav class="tabs-bar" aria-label="Sections">
+      <div class="wrap tabs" role="tablist" id="tabs">
+        <button class="tab" role="tab" id="tab-overview" aria-controls="view-overview" data-tab="overview" data-i18n="tab_overview">Overview</button>
+        <button class="tab" role="tab" id="tab-alliances" aria-controls="view-alliances" data-tab="alliances" data-i18n="tab_alliances">Alliances</button>
+        <button class="tab" role="tab" id="tab-commanders" aria-controls="view-commanders" data-tab="commanders" data-i18n="tab_commanders">Commanders</button>
+        <button class="tab" role="tab" id="tab-trends" aria-controls="view-trends" data-tab="trends" data-i18n="tab_trends">Trends</button>
+        <button class="tab" role="tab" id="tab-data" aria-controls="view-data" data-tab="data" data-i18n="tab_data">Data</button>
+      </div>
+    </nav>
+
+    <div class="wrap views">
+      <section class="view" id="view-overview" role="tabpanel" aria-labelledby="tab-overview"></section>
+      <section class="view" id="view-alliances" role="tabpanel" aria-labelledby="tab-alliances" hidden></section>
+      <section class="view" id="view-commanders" role="tabpanel" aria-labelledby="tab-commanders" hidden></section>
+      <section class="view" id="view-trends" role="tabpanel" aria-labelledby="tab-trends" hidden></section>
+      <section class="view" id="view-data" role="tabpanel" aria-labelledby="tab-data" hidden></section>
+    </div>
+  </main>
+
+  <div class="sr-only" aria-live="polite" id="srStatus"></div>
+
+  <footer>
+    <div class="wrap">
+      <span data-i18n="footer_note">Z Route: Redemption Mad Vein Intel · S117 Archive · maintained by</span>
+      <a href="https://github.com/JeffxLabs" target="_blank" rel="noopener">JeffxLabs</a>
+      <span id="footerStamp" class="dim" style="margin-left:8px;"></span>
+      <div class="langs" id="footerLangs"></div>
+    </div>
+  </footer>
+
+  <!-- Info Card Drawer -->
+  <div class="scrim" id="scrim"></div>
+  <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="drawer-topbar">
+        <div class="drawer-topbar-left">
+          <button type="button" class="drawer-back" id="drawerBack" hidden></button>
+          <div class="drawer-kind" id="drawerKind"></div>
+        </div>
+        <div class="drawer-actions">
+          <button class="icon-btn" id="drawerCopy" aria-label="Copy link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+          </button>
+          <button class="icon-btn" id="drawerClose" aria-label="Close">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="drawer-hero">
+        <span id="drawerMedia"></span>
+        <div class="drawer-hero-meta">
+          <h2 id="drawerTitle"></h2>
+          <div class="event-meta" id="drawerMeta" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </div>
+
+  <!-- Photo Zoom Lightbox -->
+  <div class="photo-lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxName" aria-hidden="true">
+    <div class="lightbox-card">
+      <button type="button" class="icon-btn lightbox-close" id="lightboxClose" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <img class="lightbox-img" id="lightboxImg" alt="">
+      <div class="lightbox-name" id="lightboxName"></div>
+      <div class="lightbox-sub" id="lightboxSub"></div>
+    </div>
+  </div>
+
+  <div class="tooltip" id="tooltip" role="tooltip"></div>
+
+<script>
+(function () {
+  "use strict";
+  const I18N = window.MAD_VEIN_I18N || { en: {} };
+  const LANG_NAMES = window.MAD_VEIN_LANGS || { en: "English" };
+  const LANG_LOCALES = {
+    en: "en-US", fr: "fr-FR", ru: "ru-RU", tr: "tr-TR", pl: "pl-PL",
+    es: "es-ES", pt: "pt-PT", de: "de-DE", ko: "ko-KR", zh: "zh-CN", th: "th-TH",
+  };
+  const VALID_BANNERS = new Set([101, 102, 103, 104, 105, 106]);
+  const VALID_BUILTIN_AVATARS = new Set([90001, 90002, 90007, 90008, 90017, 100000]);
+  const SERIES_COLORS = ["#5fd0e8", "#f5b942", "#fb923c", "#c3b1f6", "#3fb950", "#f08a3c", "#f472b6", "#a3e635"];
+
+  const cache = { events: new Map(), rosters: new Map() };
+  const params = new URLSearchParams(location.search);
+
+  const state = {
+    lang: "en",
+    manifest: null,
+    eventId: "",
+    eventData: null,
+    tab: "overview",
+    round: "best",         // "best" | "combined" | "1" | "2"
+    serverFilter: "all",   // "all" | "<server_id>"
+    allyQuery: "",
+    allySort: "rank",
+    includeUnrankedRoster: false,
+    cmdQuery: "",
+    cmdAlliance: "",
+    cmdSort: "rank",
+    cmdLimit: 100,
+    trendMetric: "score",
+    trendSelected: [],
+    rosterCatalog: null,
+    sharedAvatars: null,
+    rostersByServer: new Map(), // srv -> { snap, date, membersById, alliancesById, alliancesByTag }
+    profile: null,              // { type: "p"|"a", srv, id }
+    linked: null,               // computed linked dataset for current event + round
+  };
+
+  let restoring = false;
+  const trail = [];
+  let lastFocus = null;
+  const chartRedraws = new Set();
+
+  // ---------- i18n & formatters ----------
+  function t(key, vars) {
+    let s = (I18N[state.lang] && I18N[state.lang][key]) || (I18N.en && I18N.en[key]) || "";
+    if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? vars[k] : m));
+    return s;
+  }
+  const locale = () => LANG_LOCALES[state.lang] || "en-US";
+  const fmt = n => (n == null || n === "" || isNaN(n)) ? "—" : new Intl.NumberFormat(locale()).format(Number(n));
+  const fmtShort = n => {
+    if (n == null || n === "" || isNaN(n)) return "—";
+    const v = Number(n), abs = Math.abs(v), sign = v < 0 ? "-" : "";
+    if (abs >= 1e9) return sign + (abs / 1e9).toFixed(2).replace(/\.00$/, "").replace(/(\.\d)0$/, "$1") + "B";
+    if (abs >= 1e6) return sign + (abs / 1e6).toFixed(2).replace(/\.00$/, "").replace(/(\.\d)0$/, "$1") + "M";
+    if (abs >= 1e3) return sign + (abs / 1e3).toFixed(1).replace(/\.0$/, "") + "K";
+    return String(Math.round(v));
+  };
+  const fmtPct = (n, d = 1) => new Intl.NumberFormat(locale(), { style: "percent", maximumFractionDigits: d, minimumFractionDigits: d }).format(Number(n || 0));
+  const fmtJoined = ms => {
+    const v = Number(ms || 0);
+    if (!v || v < 1e11) return "";
+    try { return new Intl.DateTimeFormat(locale(), { year: "numeric", month: "short", day: "numeric" }).format(new Date(v)); }
+    catch (_) { return ""; }
+  };
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const rankClass = rk => rk === 1 ? "m1" : rk === 2 ? "m2" : rk === 3 ? "m3" : "";
+
+  function powerTier(val, kind = "player") {
+    const n = Number(val || 0);
+    if (kind === "alliance") {
+      if (n >= 6e9) return 6;
+      if (n >= 4.5e9) return 5;
+      if (n >= 3e9) return 4;
+      if (n >= 2e9) return 3;
+      if (n >= 1e9) return 2;
+      return 1;
+    }
+    if (n >= 120e6) return 6;
+    if (n >= 90e6) return 5;
+    if (n >= 65e6) return 4;
+    if (n >= 45e6) return 3;
+    if (n >= 25e6) return 2;
+    return 1;
+  }
+  const powerClass = (v, k = "player") => `pwr-t${powerTier(v, k)}`;
+
+  function detectLanguage() {
+    const fromUrl = (params.get("lang") || params.get("l") || "").toLowerCase().split(/[-_]/)[0];
+    if (I18N[fromUrl]) return fromUrl;
+    try {
+      const saved = localStorage.getItem("s117.lang") || localStorage.getItem("zroute-lang");
+      if (saved && I18N[saved]) return saved;
+    } catch (_) {}
+    for (const l of (navigator.languages || [navigator.language || "en"])) {
+      const code = String(l).toLowerCase().split(/[-_]/)[0];
+      if (I18N[code]) return code;
+    }
+    return "en";
+  }
+
+  function applyStaticStrings() {
+    document.documentElement.lang = state.lang;
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const v = t(el.dataset.i18n);
+      if (v) el.textContent = v;
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+      const v = t(el.dataset.i18nPh);
+      if (v) el.placeholder = v;
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+      const v = t(el.dataset.i18nAria);
+      if (v) el.setAttribute("aria-label", v);
+    });
+    const themeBtn = document.getElementById("themeToggle");
+    if (themeBtn) {
+      const lbl = t(document.documentElement.dataset.theme === "light" ? "theme_night" : "theme_day");
+      themeBtn.setAttribute("aria-label", lbl);
+      themeBtn.title = lbl;
+    }
+    document.getElementById("drawerCopy").setAttribute("aria-label", t("copy_link"));
+    document.getElementById("drawerClose").setAttribute("aria-label", t("close"));
+    document.getElementById("lightboxClose").setAttribute("aria-label", t("close"));
+  }
+
+  function setLanguage(code, push) {
+    if (!I18N[code]) return;
+    state.lang = code;
+    try { localStorage.setItem("s117.lang", code); } catch (_) {}
+    document.getElementById("langSelect").value = code;
+    renderFooterLangs();
+    applyStaticStrings();
+    if (push) syncUrl(false);
+    renderAll();
+  }
+
+  function renderFooterLangs() {
+    const fl = document.getElementById("footerLangs");
+    fl.innerHTML = Object.entries(LANG_NAMES).map(([c, label]) =>
+      `<button type="button" data-lang="${c}" aria-current="${c === state.lang}">${esc(label)}</button>`
+    ).join("");
+    fl.querySelectorAll("button").forEach(b => b.onclick = () => setLanguage(b.dataset.lang, true));
+  }
+
+  // ---------- Media & Shared Roster Assets (Zero Duplication) ----------
+  function bannerHtml(badgeId, size = 22, lg = false) {
+    const id = Number(badgeId || 0);
+    if (!VALID_BANNERS.has(id)) return "";
+    return `<img class="${lg ? "abanner-lg" : "abanner"}" src="../assets/banners/${id}.webp" width="${size}" height="${size}" alt="" loading="lazy" decoding="async">`;
+  }
+
+  function resolveSharedToken(tok) {
+    if (!tok) return "";
+    const shared = state.sharedAvatars;
+    const baseCustom = String(shared?.base_custom || "data/rosters/avatars/custom/");
+    const baseBuiltin = String(shared?.base_builtin || "assets/avatars/builtin/");
+    if (tok.startsWith("c:")) {
+      const f = tok.slice(2);
+      return `../${baseCustom}${f.split("/").map(encodeURIComponent).join("/")}`;
+    }
+    if (tok.startsWith("b:")) {
+      const raw = tok.slice(2);
+      const numId = Number(raw.replace(/\.\w+$/, ""));
+      if (!VALID_BUILTIN_AVATARS.has(numId) && !raw.includes(".")) return "";
+      const file = raw.includes(".") ? raw : `${raw}.webp`;
+      return `../${baseBuiltin}${file}`;
+    }
+    return "";
+  }
+
+  function avatarSrc(p) {
+    const rosterMem = p?._rosterMember;
+    if (rosterMem) {
+      const file = String(rosterMem.avatar_file || "").trim();
+      const iconId = Number(rosterMem.avatar_icon || 0);
+      if (file) return `../data/rosters/avatars/${file.split("/").map(encodeURIComponent).join("/")}`;
+      if (VALID_BUILTIN_AVATARS.has(iconId)) return `../assets/avatars/builtin/${iconId}.webp`;
+    }
+    const shared = state.sharedAvatars;
+    if (shared) {
+      const pid = String(p?.player_id || "");
+      if (pid && shared.by_id && shared.by_id[pid]) {
+        const u = resolveSharedToken(shared.by_id[pid]);
+        if (u) return u;
+      }
+      const key = `${String(p?.tag || "").trim().toLowerCase()}|${String(p?.player || p?.name || "").trim().toLowerCase()}`;
+      if (shared.by_key && shared.by_key[key]) {
+        const u = resolveSharedToken(shared.by_key[key]);
+        if (u) return u;
+      }
+    }
+    return "";
+  }
+
+  function avatarHtml(p, size = 28) {
+    const name = String(p?.player || p?.name || "?").trim();
+    const initial = esc((name[0] || "?").toUpperCase());
+    const src = avatarSrc(p);
+    return `<span class="avatar-wrap" style="--av:${size}px"><span class="avatar-init">${initial}</span>${src ? `<img class="avatar-img" src="${esc(src)}" width="${size}" height="${size}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</span>`;
+  }
+
+  // NO star on R5
+  function roleBadgeHtml(label) {
+    const r = String(label || "").toUpperCase();
+    if (!r) return "";
+    const cls = r === "R5" ? "role-pill r5" : r === "R4" ? "role-pill r4" : r === "R3" ? "role-pill r3" : "role-pill";
+    return `<span class="${cls}">${esc(r)}</span>`;
+  }
+
+  function hq30BadgeHtml(hq, textOverride = null) {
+    const n = Number(hq || 0);
+    if (!textOverride && n < 30) return `<span class="num">${n > 0 ? n : "—"}</span>`;
+    const svg = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5h11M4 13.5V7l4-3.5L12 7v6.5"/><path d="M6.5 13.5v-3h3v3"/></svg>`;
+    const tier = textOverride ? "mid" : "high";
+    return `<span class="hq30-pill ${tier}">${svg}<span>${esc(textOverride || String(n))}</span></span>`;
+  }
+
+  function partPillHtml(pct, title = "", text = null) {
+    if (pct == null) return `<span class="dim" title="${esc(title)}">—</span>`;
+    const cls = pct >= 0.20 ? "high" : pct >= 0.10 ? "mid" : pct > 0 ? "low" : "zero";
+    return `<span class="part-pill ${cls}" title="${esc(title)}">${esc(text || fmtPct(pct, 1))}</span>`;
+  }
+
+  // ---------- Data Loading ----------
+  async function fetchJsonFresh(url) {
+    const sep = url.includes("?") ? "&" : "?";
+    const res = await fetch(`${url}${sep}t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
+  }
+
+  function loadScriptTag(src) {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = src;
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error(`Script load failed: ${src}`));
+      document.head.appendChild(s);
+    });
+  }
+
+  async function loadManifest() {
+    if (state.manifest) return state.manifest;
+    try {
+      const m = await fetchJsonFresh("../data/mad-vein/manifest.json");
+      state.manifest = m;
+      return m;
+    } catch (_) {
+      if (window.MAD_VEIN_MANIFEST) {
+        state.manifest = window.MAD_VEIN_MANIFEST;
+        return state.manifest;
+      }
+      throw new Error("Manifest unavailable");
+    }
+  }
+
+  async function loadEvent(eventId) {
+    if (cache.events.has(eventId)) return cache.events.get(eventId);
+    try {
+      const ev = await fetchJsonFresh(`../data/mad-vein/events/${encodeURIComponent(eventId)}/event.json`);
+      cache.events.set(eventId, ev);
+      return ev;
+    } catch (_) {
+      window.MAD_VEIN_EVENTS = window.MAD_VEIN_EVENTS || {};
+      if (!window.MAD_VEIN_EVENTS[eventId]) {
+        await loadScriptTag(`../data/mad-vein/events/${encodeURIComponent(eventId)}/event_data.js?t=${Date.now()}`);
+      }
+      const ev = window.MAD_VEIN_EVENTS[eventId];
+      if (!ev) throw new Error(`Event ${eventId} unavailable`);
+      cache.events.set(eventId, ev);
+      return ev;
+    }
+  }
+
+  function pickClosestDate(history, targetDate) {
+    if (!Array.isArray(history) || !history.length) return "latest";
+    if (history.includes(targetDate)) return targetDate;
+    let best = history[0], bestDiff = Infinity;
+    const tMs = Date.parse(targetDate) || 0;
+    for (const d of history) {
+      const diff = Math.abs((Date.parse(d) || 0) - tMs);
+      if (diff < bestDiff) { bestDiff = diff; best = d; }
+    }
+    return best;
+  }
+
+  async function loadRosterForEvent(ev) {
+    if (!state.rosterCatalog) {
+      state.rosterCatalog = await fetchJsonFresh("../data/rosters/catalog.json").catch(() => ({ servers: [] }));
+    }
+    if (!state.sharedAvatars) {
+      state.sharedAvatars = await fetchJsonFresh("../data/rosters/avatars/shared.json").catch(() => null);
+    }
+
+    const srvSet = new Set(ev.group_servers || []);
+    (ev.best_alliances || []).forEach(a => a.server && srvSet.add(String(a.server)));
+    (ev.best_personal || []).forEach(p => p.server && srvSet.add(String(p.server)));
+
+    const catById = new Map((state.rosterCatalog?.servers || []).map(s => [String(s.server_id), s]));
+    const loadedMap = new Map();
+
+    await Promise.all(Array.from(srvSet).map(async sid => {
+      const meta = catById.get(String(sid));
+      if (!meta) return;
+      const pickedDate = pickClosestDate(meta.history || [], ev.date);
+      const cacheKey = `${sid}:${pickedDate}`;
+      let snap = cache.rosters.get(cacheKey);
+      if (!snap) {
+        try {
+          const url = pickedDate === "latest" || pickedDate === meta.latest_date
+            ? `../data/rosters/servers/${encodeURIComponent(sid)}/latest.json`
+            : `../data/rosters/servers/${encodeURIComponent(sid)}/history/${encodeURIComponent(pickedDate)}.json`;
+          snap = await fetchJsonFresh(url);
+        } catch (_) {
+          snap = await fetchJsonFresh(`../data/rosters/servers/${encodeURIComponent(sid)}/latest.json`).catch(() => null);
+        }
+        if (snap) cache.rosters.set(cacheKey, snap);
+      }
+      if (!snap) return;
+
+      const membersById = new Map();
+      const alliancesById = new Map();
+      const alliancesByTag = new Map();
+
+      // Compute server power ranks for roster players
+      const allMem = [];
+      for (const a of (snap.alliances || [])) {
+        for (const m of (a.members || [])) allMem.push(m);
+      }
+      allMem.sort((x, y) => (y.battle_power || 0) - (x.battle_power || 0));
+      const srvRankById = new Map(allMem.map((m, i) => [String(m.player_id), i + 1]));
+
+      for (const a of (snap.alliances || [])) {
+        const aid = String(a.union_id || "");
+        const normTag = String(a.tag || "").trim().toUpperCase();
+        const aEntry = { ...a, _membersCount: (a.members || []).length || Number(a.member_count || 0) };
+        if (aid) alliancesById.set(aid, aEntry);
+        if (normTag) alliancesByTag.set(normTag, aEntry);
+        for (const m of (a.members || [])) {
+          const pid = String(m.player_id || "");
+          if (pid) {
+            membersById.set(pid, {
+              ...m,
+              _tag: a.tag,
+              _uid: aid,
+              _aname: a.name,
+              _badge: a.badge_id,
+              _srv: String(sid),
+              _srv_rank: srvRankById.get(pid) || null,
+              _srv_total: allMem.length,
+            });
+          }
+        }
+      }
+      loadedMap.set(String(sid), {
+        snap,
+        date: snap.snapshot_date || meta.latest_date || pickedDate,
+        membersById,
+        alliancesById,
+        alliancesByTag,
+      });
+    }));
+
+    state.rostersByServer = loadedMap;
+  }
+
+  // ---------- Dataset Linking & Participation Computation ----------
+  function scoreForMode(row, mode) {
+    if (mode === "1") return Number(row.round1_score || (row.round === 1 ? row.score : 0) || 0);
+    if (mode === "2") return Number(row.round2_score || (row.round === 2 ? row.score : 0) || 0);
+    if (mode === "combined") return Number(row.combined_score != null ? row.combined_score : ((row.round1_score || 0) + (row.round2_score || 0)));
+    return Number(row.score || 0);
+  }
+
+  function rankForMode(row, mode) {
+    if (mode === "1") return Number(row.round1_rank || (row.round === 1 ? row.rank : 0) || 0);
+    if (mode === "2") return Number(row.round2_rank || (row.round === 2 ? row.rank : 0) || 0);
+    return Number(row.rank || 0);
+  }
+
+  function buildLinkedDataset(ev, mode) {
+    const rosters = state.rostersByServer;
+    const findRosterPlayer = (pid) => {
+      for (const r of rosters.values()) {
+        const m = r.membersById.get(String(pid));
+        if (m) return m;
+      }
+      return null;
+    };
+    const findRosterAlliance = (srv, aid, tag) => {
+      const r = rosters.get(String(srv));
+      if (!r) return null;
+      if (aid && r.alliancesById.has(String(aid))) return { ...r.alliancesById.get(String(aid)), _snapDate: r.date };
+      const nt = String(tag || "").trim().toUpperCase();
+      if (nt && r.alliancesByTag.has(nt)) return { ...r.alliancesByTag.get(nt), _snapDate: r.date };
+      return null;
+    };
+
+    // Index R1 & R2 personal rows per alliance_id (or srv|tag) to give per-round counts + tracked sums
+    const r1Rows = (ev.personal_rounds || []).find(r => r.round === 1)?.rows || [];
+    const r2Rows = (ev.personal_rounds || []).find(r => r.round === 2)?.rows || [];
+    const aKeyOf = row => row.alliance_id ? `id:${row.alliance_id}` : `tag:${row.server}:${String(row.tag || "").toUpperCase()}`;
+
+    const pScopeRowsRaw = mode === "1" ? r1Rows : mode === "2" ? r2Rows : (ev.best_personal || []);
+    const players = pScopeRowsRaw.map(r => {
+      const bestRec = (ev.best_personal || []).find(b => String(b.player_id) === String(r.player_id)) || r;
+      const rm = findRosterPlayer(r.player_id);
+      const activeScore = mode === "best" ? Number(r.score || 0) : mode === "combined" ? Number(r.combined_score || ((r.round1_score || 0) + (r.round2_score || 0))) : Number(r.score || 0);
+      const activeRank = Number(r.rank || 0);
+      return {
+        ...bestRec,
+        ...r,
+        round1_rank: bestRec.round1_rank || (r.round === 1 ? r.rank : 0) || 0,
+        round1_score: bestRec.round1_score || (r.round === 1 ? r.score : 0) || 0,
+        round2_rank: bestRec.round2_rank || (r.round === 2 ? r.rank : 0) || 0,
+        round2_score: bestRec.round2_score || (r.round === 2 ? r.score : 0) || 0,
+        combined_score: bestRec.combined_score != null ? bestRec.combined_score : ((bestRec.round1_score || 0) + (bestRec.round2_score || 0)),
+        _score: activeScore,
+        _rank: activeRank,
+        _hq: Number(rm?.castle_level || r.level || rm?.level || 0),
+        _power: Number(r.power || rm?.battle_power || 0),
+        _kills: Number(r.kills || rm?.kill_count || 0),
+        _role: rm?.rank_label || "",
+        _rosterMember: rm,
+        _aKey: aKeyOf(r),
+      };
+    });
+
+    if (mode === "combined") {
+      players.sort((a, b) => b._score - a._score || (a.rank || 999999) - (b.rank || 999999));
+      players.forEach((p, idx) => { p._rank = idx + 1; });
+    }
+
+    // Track per-alliance participant buckets
+    const byAlliancePlayers = new Map();
+    for (const p of players) {
+      if (!byAlliancePlayers.has(p._aKey)) byAlliancePlayers.set(p._aKey, []);
+      byAlliancePlayers.get(p._aKey).push(p);
+    }
+
+    const r1ByA = new Map();
+    for (const r of r1Rows) {
+      const k = aKeyOf(r);
+      if (!r1ByA.has(k)) r1ByA.set(k, { count: 0, sum: 0 });
+      const b = r1ByA.get(k); b.count++; b.sum += Number(r.score || 0);
+    }
+    const r2ByA = new Map();
+    for (const r of r2Rows) {
+      const k = aKeyOf(r);
+      if (!r2ByA.has(k)) r2ByA.set(k, { count: 0, sum: 0 });
+      const b = r2ByA.get(k); b.count++; b.sum += Number(r.score || 0);
+    }
+
+    const aR1Rows = (ev.alliance_rounds || []).find(r => r.round === 1)?.rows || [];
+    const aR2Rows = (ev.alliance_rounds || []).find(r => r.round === 2)?.rows || [];
+    const aScopeRaw = mode === "1" ? aR1Rows : mode === "2" ? aR2Rows : (ev.best_alliances || []);
+
+    const seenRosterIds = new Set();
+    const alliances = aScopeRaw.map(r => {
+      const bestRec = (ev.best_alliances || []).find(b => String(b.alliance_id) === String(r.alliance_id) && String(b.server) === String(r.server)) || r;
+      const ra = findRosterAlliance(r.server, r.alliance_id, r.tag);
+      if (ra) seenRosterIds.add(`${r.server}:${ra.union_id}`);
+      const ak = aKeyOf(r);
+      const partList = (byAlliancePlayers.get(ak) || []).slice().sort((x, y) => y._score - x._score);
+      const partIds = new Set(partList.map(p => String(p.player_id)));
+      const rosterMembers = ra ? [...(ra.members || [])].sort((x, y) => (y.battle_power || 0) - (x.battle_power || 0)) : [];
+      const rosterCount = ra ? (rosterMembers.length || Number(ra.member_count || 0)) : 0;
+
+      // Also match any roster members who played even if they scored under this alliance or appeared by ID
+      const rankedCount = partList.length;
+      const hq30Roster = rosterMembers.filter(m => Number(m.castle_level || m.level || 0) >= 30);
+      const hq30Ranked = ra
+        ? hq30Roster.filter(m => partIds.has(String(m.player_id))).length
+        : partList.filter(p => p._hq >= 30).length;
+      const hq30Total = ra ? hq30Roster.length : null;
+
+      const activeScore = mode === "best"
+        ? Number(r.score || 0)
+        : mode === "combined"
+          ? Number(bestRec.combined_score != null ? bestRec.combined_score : ((bestRec.round1_score || 0) + (bestRec.round2_score || 0)))
+          : Number(r.score || 0);
+      const r1Stats = r1ByA.get(ak) || { count: 0, sum: 0 };
+      const r2Stats = r2ByA.get(ak) || { count: 0, sum: 0 };
+      const bestRoundNum = Number(r.best_round || r.round || 1);
+      const trackedSum = mode === "1"
+        ? r1Stats.sum
+        : mode === "2"
+          ? r2Stats.sum
+          : mode === "combined"
+            ? (r1Stats.sum + r2Stats.sum)
+            : (bestRoundNum === 2 ? r2Stats.sum : r1Stats.sum);
+      const trackedShare = activeScore > 0 ? Math.min(1, trackedSum / activeScore) : 0;
+      const participationRate = rosterCount > 0 ? Math.min(1, rankedCount / rosterCount) : null;
+      const hq30Rate = hq30Total ? Math.min(1, hq30Ranked / hq30Total) : null;
+      const coinsPerMember = rosterCount > 0 ? activeScore / rosterCount : null;
+      const avgPerRanked = rankedCount > 0 ? activeScore / rankedCount : null;
+      const unrankedRosterMembers = ra ? rosterMembers.filter(m => !partIds.has(String(m.player_id))) : [];
+
+      return {
+        ...bestRec,
+        ...r,
+        round1_rank: bestRec.round1_rank || (r.round === 1 ? r.rank : 0) || 0,
+        round1_score: bestRec.round1_score || (r.round === 1 ? r.score : 0) || 0,
+        round2_rank: bestRec.round2_rank || (r.round === 2 ? r.rank : 0) || 0,
+        round2_score: bestRec.round2_score || (r.round === 2 ? r.score : 0) || 0,
+        combined_score: bestRec.combined_score != null ? bestRec.combined_score : ((bestRec.round1_score || 0) + (bestRec.round2_score || 0)),
+        _score: activeScore,
+        _rank: Number(r.rank || 0),
+        _aKey: ak,
+        _rosterAlliance: ra,
+        _badge: ra?.badge_id || 0,
+        _rosterCount: rosterCount,
+        _rankedCount: rankedCount,
+        _participationRate: participationRate,
+        _hq30Total: hq30Total,
+        _hq30Ranked: hq30Ranked,
+        _hq30Rate: hq30Rate,
+        _coinsPerMember: coinsPerMember,
+        _avgPerRanked: avgPerRanked,
+        _trackedSum: trackedSum,
+        _trackedShare: trackedShare,
+        _participants: partList,
+        _unrankedMembers: unrankedRosterMembers,
+        _r1Ranked: r1Stats.count,
+        _r1TrackedSum: r1Stats.sum,
+        _r2Ranked: r2Stats.count,
+        _r2TrackedSum: r2Stats.sum,
+        _unranked: false,
+      };
+    });
+
+    if (mode === "combined") {
+      alliances.sort((a, b) => b._score - a._score || (a.rank || 999999) - (b.rank || 999999));
+      alliances.forEach((a, idx) => { a._rank = idx + 1; });
+    }
+
+    // Build unranked roster alliances (for S117 or any roster-linked server) so managers can audit 0-placement alliances too
+    const unrankedRosterAlliances = [];
+    for (const [sid, rData] of rosters.entries()) {
+      for (const ra of (rData.snap.alliances || [])) {
+        if (seenRosterIds.has(`${sid}:${ra.union_id}`)) continue;
+        const members = [...(ra.members || [])].sort((x, y) => (y.battle_power || 0) - (x.battle_power || 0));
+        const rCount = members.length || Number(ra.member_count || 0);
+        const ak = `id:${ra.union_id}`;
+        const partList = (byAlliancePlayers.get(ak) || []).slice().sort((x, y) => y._score - x._score);
+        const partIds = new Set(partList.map(p => String(p.player_id)));
+        const hq30Roster = members.filter(m => Number(m.castle_level || m.level || 0) >= 30);
+        unrankedRosterAlliances.push({
+          alliance_id: String(ra.union_id),
+          server: String(sid),
+          tag: ra.tag,
+          alliance_name: ra.name,
+          leader_name: ra.leader_name,
+          score: 0,
+          round1_rank: 0, round1_score: 0, round2_rank: 0, round2_score: 0, combined_score: 0,
+          _score: 0,
+          _rank: 0,
+          _aKey: ak,
+          _rosterAlliance: { ...ra, _snapDate: rData.date },
+          _badge: ra.badge_id || 0,
+          _rosterCount: rCount,
+          _rankedCount: partList.length,
+          _participationRate: rCount > 0 ? partList.length / rCount : null,
+          _hq30Total: hq30Roster.length,
+          _hq30Ranked: hq30Roster.filter(m => partIds.has(String(m.player_id))).length,
+          _hq30Rate: hq30Roster.length ? hq30Roster.filter(m => partIds.has(String(m.player_id))).length / hq30Roster.length : null,
+          _coinsPerMember: 0,
+          _avgPerRanked: null,
+          _trackedSum: partList.reduce((s, p) => s + p._score, 0),
+          _trackedShare: 0,
+          _participants: partList,
+          _unrankedMembers: members.filter(m => !partIds.has(String(m.player_id))),
+          _r1Ranked: 0, _r1TrackedSum: 0, _r2Ranked: 0, _r2TrackedSum: 0,
+          _unranked: true,
+        });
+      }
+    }
+
+    const r1Meta = (ev.personal_rounds || []).find(r => r.round === 1) || {};
+    const r2Meta = (ev.personal_rounds || []).find(r => r.round === 2) || {};
+    return {
+      alliances,
+      unrankedRosterAlliances,
+      players,
+      r1MinScore: Number(r1Meta.min_score || 0),
+      r2MinScore: Number(r2Meta.min_score || 0),
+    };
+  }
+
+  // ---------- Tooltip ----------
+  const tipEl = document.getElementById("tooltip");
+  function showTip(html, x, y) {
+    tipEl.innerHTML = html;
+    tipEl.style.display = "block";
+    const r = tipEl.getBoundingClientRect();
+    tipEl.style.left = Math.min(window.innerWidth - r.width - 12, Math.max(12, x + 12)) + "px";
+    tipEl.style.top = Math.min(window.innerHeight - r.height - 12, Math.max(12, y - r.height - 12)) + "px";
+  }
+  function hideTip() { tipEl.style.display = "none"; }
+
+  // ---------- URL Sync ----------
+  function syncUrl(push) {
+    if (restoring) return;
+    const u = new URL(location.href);
+    const sp = u.searchParams;
+    if (state.eventId) sp.set("event", state.eventId); else sp.delete("event");
+    if (state.tab !== "overview") sp.set("tab", state.tab); else sp.delete("tab");
+    if (state.round !== "best") sp.set("round", state.round); else sp.delete("round");
+    if (state.serverFilter && state.serverFilter !== "all") sp.set("server", state.serverFilter); else sp.delete("server");
+    if (state.lang !== "en") sp.set("lang", state.lang); else sp.delete("lang");
+    if (state.profile) {
+      sp.delete("player"); sp.delete("alliance");
+      sp.set(state.profile.type === "p" ? "player" : "alliance", `${state.profile.srv}:${state.profile.id}`);
+    } else {
+      sp.delete("player"); sp.delete("alliance");
+    }
+    if (u.toString() !== location.href) {
+      history[push ? "pushState" : "replaceState"](null, "", u);
+    }
+  }
+
+  function applyUrlParams() {
+    const sp = new URLSearchParams(location.search);
+    const events = state.manifest?.events || [];
+    const reqEv = sp.get("event");
+    if (reqEv && events.some(e => e.event_id === reqEv)) state.eventId = reqEv;
+    else state.eventId = events[0]?.event_id || "";
+
+    const tab = sp.get("tab");
+    state.tab = ["overview", "alliances", "commanders", "trends", "data"].includes(tab) ? tab : "overview";
+    const rnd = sp.get("round");
+    state.round = ["best", "combined", "1", "2"].includes(rnd) ? rnd : "best";
+    state.serverFilter = sp.get("server") || sp.get("s") || "all";
+  }
+
+  // ---------- Header & Search ----------
+  function populateSelectors() {
+    const events = state.manifest?.events || [];
+    document.getElementById("eventSelect").innerHTML = events.map(e => {
+      const srvN = (e.group_servers || []).length;
+      const suffix = srvN ? `${srvN} servers` : `S${e.home_server}`;
+      return `<option value="${esc(e.event_id)}" ${e.event_id === state.eventId ? "selected" : ""}>${esc(e.date)} · ${esc(suffix)}</option>`;
+    }).join("");
+    document.getElementById("langSelect").innerHTML = Object.entries(LANG_NAMES).map(([c, lbl]) =>
+      `<option value="${c}" ${c === state.lang ? "selected" : ""}>${esc(lbl)}</option>`
+    ).join("");
+  }
+
+  function setupSearch() {
+    const input = document.getElementById("globalSearch");
+    const box = document.getElementById("searchResults");
+    let activeIdx = -1, hits = [];
+
+    const close = () => {
+      box.classList.remove("open");
+      input.setAttribute("aria-expanded", "false");
+      activeIdx = -1;
+    };
+
+    const run = () => {
+      const q = input.value.trim().toLowerCase();
+      if (!q || !state.linked) { close(); return; }
+      const pHits = [];
+      for (const p of state.linked.players) {
+        if ([p.player, p.tag, p.alliance_name, p.player_id, `s${p.server}`].some(v => String(v || "").toLowerCase().includes(q))) {
+          pHits.push({ type: "p", item: p });
+          if (pHits.length >= 10) break;
+        }
+      }
+      const aHits = [];
+      for (const a of [...state.linked.alliances, ...state.linked.unrankedRosterAlliances]) {
+        if ([a.tag, a.alliance_name, a.leader_name, a.alliance_id, `s${a.server}`].some(v => String(v || "").toLowerCase().includes(q))) {
+          aHits.push({ type: "a", item: a });
+          if (aHits.length >= 6) break;
+        }
+      }
+      hits = [...aHits, ...pHits].slice(0, 14);
+      if (!hits.length) {
+        box.innerHTML = `<div class="sr-item muted">${esc(t("search_none"))}</div>`;
+      } else {
+        box.innerHTML = hits.map((h, i) => {
+          if (h.type === "a") {
+            const a = h.item;
+            return `<button type="button" class="sr-item" role="option" data-idx="${i}">
+              ${bannerHtml(a._badge, 20)}
+              <span class="ellipsis"><b>[${esc(a.tag)}]</b> ${esc(a.alliance_name)} <span class="dim">S${esc(a.server)}</span></span>
+              <span class="sr-kind">${esc(a._score ? fmtShort(a._score) : t("unranked_badge"))} · ${esc(t("kind_alliance"))}</span>
+            </button>`;
+          }
+          const p = h.item;
+          return `<button type="button" class="sr-item" role="option" data-idx="${i}">
+            ${avatarHtml(p, 24)}
+            <span class="ellipsis"><b>${esc(p.player)}</b> <span class="dim">[${esc(p.tag)}] S${esc(p.server)}</span></span>
+            <span class="sr-kind">${esc(fmtShort(p._score))} · ${esc(t("kind_player"))}</span>
+          </button>`;
+        }).join("");
+      }
+      activeIdx = -1;
+      box.classList.add("open");
+      input.setAttribute("aria-expanded", "true");
+    };
+
+    const pick = idx => {
+      const h = hits[idx];
+      if (!h) return;
+      close();
+      input.blur();
+      if (h.type === "p") openPlayerDrawer(h.item.server, h.item.player_id);
+      else openAllianceDrawer(h.item.server, h.item.alliance_id);
+    };
+
+    input.oninput = run;
+    input.onfocus = () => { if (input.value.trim()) run(); };
+    input.onkeydown = e => {
+      if (!box.classList.contains("open")) return;
+      if (e.key === "ArrowDown") { e.preventDefault(); activeIdx = Math.min(hits.length - 1, activeIdx + 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); activeIdx = Math.max(0, activeIdx - 1); }
+      else if (e.key === "Enter" && activeIdx >= 0) { e.preventDefault(); pick(activeIdx); return; }
+      else if (e.key === "Escape") { close(); return; }
+      else return;
+      box.querySelectorAll("[data-idx]").forEach(el => el.setAttribute("aria-selected", Number(el.dataset.idx) === activeIdx));
+    };
+    box.onclick = e => {
+      const b = e.target.closest("[data-idx]");
+      if (b) pick(Number(b.dataset.idx));
+    };
+    document.addEventListener("click", e => { if (!e.target.closest(".search")) close(); });
+  }
+
+  // ---------- Event Bar ----------
+  function getServerColorMap(ev) {
+    const srvs = (ev.group_servers || []).slice();
+    const map = new Map();
+    const home = String(ev.home_server || "117");
+    map.set(home, "var(--home)");
+    const others = srvs.filter(s => String(s) !== home);
+    const palette = ["var(--volcano)", "var(--cross)", "var(--opp)", "#f5b942", "#3fb950"];
+    others.forEach((s, i) => map.set(String(s), palette[i % palette.length]));
+    return map;
+  }
+
+  function renderEventBar() {
+    const ev = state.eventData;
+    if (!ev) return;
+    document.getElementById("eventTitle").textContent = t("event_title", { date: ev.date });
+    document.querySelectorAll("#roundSeg [data-round]").forEach(b =>
+      b.setAttribute("aria-pressed", String(b.dataset.round === state.round))
+    );
+
+    const masters = new Set((ev.master_servers || []).map(String));
+    const home = String(ev.home_server || "117");
+    const srvs = Array.from(new Set([...(ev.group_servers || []).map(String), ...(state.linked?.alliances || []).map(a => String(a.server))])).filter(Boolean);
+    const colorMap = getServerColorMap(ev);
+
+    const linkedSrvs = Array.from(state.rostersByServer.entries());
+    const rosterPill = linkedSrvs.length
+      ? `<span class="pill pill-good">${esc(t("roster_linked_pill", { srvs: linkedSrvs.map(([s]) => `S${s}`).join(", "), date: linkedSrvs[0][1].date }))}</span>`
+      : `<span class="pill">${esc(t("roster_none_pill"))}</span>`;
+
+    document.getElementById("eventMeta").innerHTML = `
+      ${srvs.map(s => `<span class="pill ${s === home ? "pill-home" : ""}">S${esc(s)}${masters.has(s) ? ` <span class="master-tag">${esc(t("master_badge"))}</span>` : ""}</span>`).join("")}
+      ${ev.stage ? `<span class="pill pill-volcano">${esc(t("stage_badge", { n: ev.stage }))}</span>` : ""}
+      ${ev.activity_id ? `<span class="pill">${esc(t("activity_badge", { id: ev.activity_id }))}</span>` : ""}
+      ${rosterPill}
+    `;
+
+    document.getElementById("serverFilterBar").innerHTML = `
+      <button type="button" class="srv-chip" data-srvfilter="all" aria-pressed="${state.serverFilter === "all"}">${esc(t("all_servers"))}</button>
+      ${srvs.map(s => `<button type="button" class="srv-chip ${s === home ? "home-chip" : ""}" data-srvfilter="${esc(s)}" aria-pressed="${state.serverFilter === s}">
+        <i class="dot" style="background:${colorMap.get(s) || "var(--text-3)"}"></i>
+        <span>S${esc(s)}</span>
+        ${masters.has(s) ? `<span class="master-tag">${esc(t("master_badge"))}</span>` : ""}
+      </button>`).join("")}
+    `;
+  }
+
+  // ---------- Overview View ----------
+  function renderOverview() {
+    const el = document.getElementById("view-overview");
+    const ev = state.eventData;
+    const L = state.linked;
+    const sf = state.serverFilter;
+
+    const alliances = sf === "all" ? L.alliances : L.alliances.filter(a => String(a.server) === sf);
+    const players = sf === "all" ? L.players : L.players.filter(p => String(p.server) === sf);
+    const totalCoins = alliances.reduce((s, a) => s + a._score, 0);
+    const r1Coins = (sf === "all" ? L.alliances : alliances).reduce((s, a) => s + Number(a.round1_score || 0), 0);
+    const r2Coins = (sf === "all" ? L.alliances : alliances).reduce((s, a) => s + Number(a.round2_score || 0), 0);
+    const r1Cmds = ((ev.personal_rounds || []).find(r => r.round === 1)?.rows || []).filter(r => sf === "all" || String(r.server) === sf).length;
+    const r2Cmds = ((ev.personal_rounds || []).find(r => r.round === 2)?.rows || []).filter(r => sf === "all" || String(r.server) === sf).length;
+    const topP = players[0];
+
+    const linkedAlliances = alliances.filter(a => a._participationRate != null);
+    const avgPart = linkedAlliances.length
+      ? linkedAlliances.reduce((s, a) => s + a._participationRate, 0) / linkedAlliances.length
+      : null;
+
+    const kpis = `<div class="kpis">
+      <div class="card">
+        <div class="tile-label">${esc(t("kpi_coins"))}</div>
+        <div class="tile-value num" title="${fmt(totalCoins)}">${esc(fmtShort(totalCoins))}</div>
+        <div class="tile-sub num">${esc(t("kpi_coins_sub", { r1: fmtShort(r1Coins), r2: fmtShort(r2Coins) }))}</div>
+      </div>
+      <div class="card">
+        <div class="tile-label">${esc(t("kpi_commanders"))}</div>
+        <div class="tile-value num">${fmt(players.length)}</div>
+        <div class="tile-sub num">${esc(t("kpi_commanders_sub", { r1: fmt(r1Cmds), r2: fmt(r2Cmds) }))}</div>
+      </div>
+      <div class="card">
+        <div class="tile-label">${esc(t("kpi_alliances"))}</div>
+        <div class="tile-value num">${fmt(alliances.length)}</div>
+        <div class="tile-sub">${avgPart != null ? esc(t("kpi_alliances_sub", { n: linkedAlliances.length, pct: fmtPct(avgPart) })) : esc(t("kpi_alliances_sub_plain", { n: ev.unique_alliances }))}</div>
+      </div>
+      ${topP ? `<button class="card" type="button" data-open-p="${esc(topP.server)}:${esc(topP.player_id)}">
+        <div class="tile-label">${esc(t("kpi_top_commander"))}</div>
+        <div class="tile-value name"><span class="name-with-media">${avatarHtml(topP, 32)}<span class="name-text">${esc(topP.player)}</span></span></div>
+        <div class="tile-sub">[${esc(topP.tag)}] S${esc(topP.server)} · <span class="num">${esc(fmtShort(topP._score))}</span></div>
+      </button>` : ""}
+    </div>`;
+
+    // Server balance across all matched servers (always compares the whole match group cleanly)
+    const colorMap = getServerColorMap(ev);
+    const masters = new Set((ev.master_servers || []).map(String));
+    const srvs = Array.from(new Set([...(ev.group_servers || []).map(String), ...L.alliances.map(a => String(a.server))])).filter(Boolean);
+    const srvStats = srvs.map(sid => {
+      const sA = L.alliances.filter(a => String(a.server) === sid);
+      const sP = L.players.filter(p => String(p.server) === sid);
+      const coins = sA.reduce((s, a) => s + a._score, 0);
+      return {
+        sid,
+        color: colorMap.get(sid) || "var(--home)",
+        coins,
+        alliances: sA.length,
+        players: sP.length,
+        avgPerRanked: sP.length ? sP.reduce((s, p) => s + p._score, 0) / sP.length : 0,
+        topA: sA[0] || null,
+        master: masters.has(sid),
+      };
+    }).sort((a, b) => b.coins - a.coins);
+    const allGroupCoins = srvStats.reduce((s, x) => s + x.coins, 0) || 1;
+
+    const serverBalanceHtml = `
+      <div class="card section">
+        <h2>${esc(t("balance_title"))}</h2>
+        <div class="balance-legend">
+          ${srvStats.map(s => `<span class="key"><i style="background:${s.color}"></i>S${esc(s.sid)} <b class="num">${esc(fmtShort(s.coins))}</b> <span class="muted num">${fmtPct(s.coins / allGroupCoins)}</span></span>`).join("")}
+        </div>
+        <div class="meter">
+          ${srvStats.map(s => `<span style="width:${(s.coins / allGroupCoins * 100).toFixed(2)}%;background:${s.color}" title="S${esc(s.sid)}: ${fmt(s.coins)}"></span>`).join("")}
+        </div>
+        <div class="srv-cards section">
+          ${srvStats.map(s => `<button type="button" class="card server-card" style="border-left-color:${s.color};${sf === s.sid ? `border-color:${s.color};` : ""}" data-srvfilter="${esc(s.sid)}">
+            <div class="server-h">
+              <b>${esc(t("server_n", { n: s.sid }))}</b>
+              <span>${s.master ? `<span class="master-tag">${esc(t("master_badge"))}</span>` : ""} <span class="pill pill-xs">${esc(fmtPct(s.coins / allGroupCoins))}</span></span>
+            </div>
+            <div class="stats">
+              <div class="stat"><div class="v num">${esc(fmtShort(s.coins))}</div><div class="l">${esc(t("kpi_coins"))}</div></div>
+              <div class="stat"><div class="v num">${fmt(s.alliances)} / ${fmt(s.players)}</div><div class="l">${esc(t("alliances_n", { n: s.alliances }))} · ${esc(t("commanders_n", { n: s.players }))}</div></div>
+              <div class="stat"><div class="v num">${esc(fmtShort(s.avgPerRanked))}</div><div class="l">${esc(t("avg_per_ranked"))}</div></div>
+              <div class="stat"><div class="v ellipsis">${s.topA ? `${bannerHtml(s.topA._badge, 16)}[${esc(s.topA.tag)}]` : "—"}</div><div class="l">${esc(t("top_alliance"))}</div></div>
+            </div>
+          </button>`).join("")}
+        </div>
+      </div>`;
+
+    // Roster Participation Spotlight (when roster snapshots exist for linked servers)
+    const rosterPool = [...alliances, ...(sf === "all" ? L.unrankedRosterAlliances : L.unrankedRosterAlliances.filter(a => String(a.server) === sf))]
+      .filter(a => a._rosterCount > 0)
+      .sort((a, b) => (b._participationRate || 0) - (a._participationRate || 0) || b._score - a._score);
+
+    const spotlightHtml = rosterPool.length ? `
+      <div class="card section">
+        <div class="toolbar" style="margin-bottom:8px;">
+          <h2 style="margin:0">${esc(t("participation_spotlight_srv", { srvs: Array.from(new Set(rosterPool.map(a => `S${a.server}`))).join(", ") }))}</h2>
+          <button type="button" class="link-btn" style="margin-left:auto" id="gotoAlliancesPart">${esc(t("view_all"))}</button>
+        </div>
+        <div class="part-rows">
+          ${rosterPool.slice(0, 10).map(a => {
+            const pct = a._participationRate || 0;
+            const cls = pct >= 0.20 ? "high" : pct >= 0.10 ? "mid" : pct > 0 ? "low" : "zero";
+            const hqTxt = a._hq30Total ? `${a._hq30Ranked}/${a._hq30Total}` : "";
+            return `<button type="button" class="part-row" data-open-a="${esc(a.server)}:${esc(a.alliance_id)}">
+              <div class="ellipsis">
+                ${a._rank ? `<span class="rk ${rankClass(a._rank)}">#${a._rank}</span>` : `<span class="pill pill-xs">${esc(t("unranked_badge"))}</span>`}
+                ${bannerHtml(a._badge, 20)}
+                <b style="white-space:nowrap">[${esc(a.tag)}]</b>
+                <span class="name-text muted">${esc(a.alliance_name)}</span>
+              </div>
+              <div class="part-bar-wrap">
+                <div class="part-bar-head">
+                  <span class="num"><b>${fmtPct(pct)}</b> <span class="dim">(${a._rankedCount}/${a._rosterCount})</span></span>
+                  <span class="dim num">${hqTxt ? `HQ30+ ${hqTxt}` : ""}</span>
+                </div>
+                <div class="part-track"><div class="part-fill ${cls}" style="width:${Math.min(100, Math.round(pct * 100))}%"></div></div>
+              </div>
+              <div class="rk-right num">
+                <b>${a._score ? esc(fmtShort(a._score)) : "—"}</b>
+              </div>
+            </button>`;
+          }).join("")}
+        </div>
+        <p class="note">${esc(t("participation_note", { r1min: fmt(L.r1MinScore), r2min: fmt(L.r2MinScore) }))}</p>
+      </div>` : "";
+
+    // Top 10 Alliances & Top 10 Commanders side-by-side
+    const top10A = alliances.slice(0, 10);
+    const maxA = top10A[0]?._score || 1;
+    const top10P = players.slice(0, 10);
+    const maxP = top10P[0]?._score || 1;
+
+    const listsHtml = `<div class="grid two section">
+      <div class="card">
+        <h2>${esc(t("top_alliances_n"))}</h2>
+        <ol class="rank-list">${top10A.map((a, i) => `<li>
+          <button type="button" data-open-a="${esc(a.server)}:${esc(a.alliance_id)}">
+            <span class="rk ${rankClass(a._rank || i + 1)}">#${a._rank || i + 1}</span>
+            <span class="ellipsis">${bannerHtml(a._badge, 18)}<span><b>[${esc(a.tag)}]</b> ${esc(a.alliance_name)}</span><span class="pill pill-xs">S${esc(a.server)}</span></span>
+            <span class="rk-right num">${a._participationRate != null ? partPillHtml(a._participationRate) : ""}<b>${esc(fmtShort(a._score))}</b></span>
+            <span class="bar"><span style="width:${Math.round((a._score / maxA) * 100)}%;background:${colorMap.get(String(a.server)) || "var(--home)"}"></span></span>
+          </button>
+        </li>`).join("")}</ol>
+        <button type="button" class="link-btn" data-goto-tab="alliances">${esc(t("view_all"))} (${alliances.length})</button>
+      </div>
+      <div class="card">
+        <h2>${esc(t("top_commanders_n"))}</h2>
+        <ol class="rank-list">${top10P.map((p, i) => `<li>
+          <button type="button" data-open-p="${esc(p.server)}:${esc(p.player_id)}">
+            <span class="rk ${rankClass(p._rank || i + 1)}">#${p._rank || i + 1}</span>
+            <span class="ellipsis">${avatarHtml(p, 22)}<span class="name-text">${esc(p.player)}</span><span class="dim">[${esc(p.tag)}] S${esc(p.server)}</span></span>
+            <span class="rk-right num">${p._hq >= 30 ? hq30BadgeHtml(p._hq) : ""}<b>${esc(fmtShort(p._score))}</b></span>
+            <span class="bar"><span style="width:${Math.round((p._score / maxP) * 100)}%;background:${colorMap.get(String(p.server)) || "var(--volcano)"}"></span></span>
+          </button>
+        </li>`).join("")}</ol>
+        <button type="button" class="link-btn" data-goto-tab="commanders">${esc(t("view_all"))} (${players.length})</button>
+      </div>
+    </div>`;
+
+    el.innerHTML = kpis + serverBalanceHtml + spotlightHtml + listsHtml;
+
+    el.querySelectorAll("[data-srvfilter]").forEach(b => b.onclick = () => {
+      state.serverFilter = state.serverFilter === b.dataset.srvfilter ? "all" : b.dataset.srvfilter;
+      state.cmdAlliance = "";
+      renderEventBar();
+      renderActiveView();
+      syncUrl(false);
+    });
+    const gp = document.getElementById("gotoAlliancesPart");
+    if (gp) gp.onclick = () => { state.allySort = "participation"; switchTab("alliances", true); };
+    el.querySelectorAll("[data-goto-tab]").forEach(b => b.onclick = () => switchTab(b.dataset.gotoTab, true));
+  }
+
+  // ---------- Alliances View ----------
+  function renderAlliances() {
+    const el = document.getElementById("view-alliances");
+    const L = state.linked;
+    const sf = state.serverFilter;
+    const q = state.allyQuery.trim().toLowerCase();
+
+    let rows = L.alliances.slice();
+    const hasRosterInScope = (sf === "all" ? state.rostersByServer.size > 0 : state.rostersByServer.has(sf));
+    if (state.includeUnrankedRoster && hasRosterInScope) {
+      rows = rows.concat(L.unrankedRosterAlliances);
+    }
+    if (sf !== "all") rows = rows.filter(a => String(a.server) === sf);
+    if (q) rows = rows.filter(a => [a.tag, a.alliance_name, a.leader_name, a.alliance_id, `s${a.server}`].some(v => String(v || "").toLowerCase().includes(q)));
+
+    rows.sort((a, b) => {
+      if (state.allySort === "participation") return (b._participationRate ?? -1) - (a._participationRate ?? -1) || b._rankedCount - a._rankedCount || b._score - a._score;
+      if (state.allySort === "hq30") return (b._hq30Rate ?? -1) - (a._hq30Rate ?? -1) || (b._hq30Ranked || 0) - (a._hq30Ranked || 0) || b._score - a._score;
+      if (state.allySort === "per_member") return (b._coinsPerMember ?? -1) - (a._coinsPerMember ?? -1) || b._score - a._score;
+      if (state.allySort === "top300") return b._rankedCount - a._rankedCount || b._score - a._score;
+      if (state.allySort === "r2_gain") return ((b.round2_score || 0) - (b.round1_score || 0)) - ((a.round2_score || 0) - (a.round1_score || 0));
+      return (a._unranked - b._unranked) || b._score - a._score || (a._rank || 999) - (b._rank || 999);
+    });
+
+    const maxScore = rows[0]?._score || L.alliances[0]?._score || 1;
+    const csvHref = `../data/mad-vein/events/${encodeURIComponent(state.eventId)}/alliance_rankings.csv`;
+
+    const rDeltaHtml = a => {
+      if (!a.round1_rank || !a.round2_rank) return "";
+      const diff = a.round1_rank - a.round2_rank;
+      if (diff > 0) return ` <span class="delta up" title="R1 #${a.round1_rank} → R2 #${a.round2_rank}">▲${diff}</span>`;
+      if (diff < 0) return ` <span class="delta down" title="R1 #${a.round1_rank} → R2 #${a.round2_rank}">▼${Math.abs(diff)}</span>`;
+      return ` <span class="delta flat">•</span>`;
+    };
+
+    el.innerHTML = `
+      <div class="toolbar">
+        <input class="input" id="allySearch" type="search" value="${esc(state.allyQuery)}" placeholder="${esc(t("filter_alliances_ph"))}">
+        <select class="select" id="allySortSel">
+          <option value="rank" ${state.allySort === "rank" ? "selected" : ""}>${esc(t("sort_rank"))}</option>
+          <option value="participation" ${state.allySort === "participation" ? "selected" : ""}>${esc(t("sort_participation"))}</option>
+          <option value="hq30" ${state.allySort === "hq30" ? "selected" : ""}>${esc(t("sort_hq30_rate"))}</option>
+          <option value="per_member" ${state.allySort === "per_member" ? "selected" : ""}>${esc(t("sort_coins_member"))}</option>
+          <option value="top300" ${state.allySort === "top300" ? "selected" : ""}>${esc(t("sort_top300_count"))}</option>
+          <option value="r2_gain" ${state.allySort === "r2_gain" ? "selected" : ""}>${esc(t("sort_r2_gain"))}</option>
+        </select>
+        ${hasRosterInScope ? `<button type="button" class="pill toggle" id="toggleUnranked" aria-pressed="${state.includeUnrankedRoster}"><span class="toggle-track" aria-hidden="true"><span></span></span><span>${esc(t("include_unranked_roster"))}</span></button>` : ""}
+        <a class="btn" href="${esc(csvHref)}" download>${esc(t("export_csv"))}</a>
+        <span class="count">${esc(t("showing_alliances", { n: fmt(rows.length) }))}</span>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr>
+          <th>${esc(t("col_rank"))}</th>
+          <th>${esc(t("col_alliance"))}</th>
+          <th class="r">${esc(t("col_coins"))}</th>
+          <th class="r">${esc(t("col_participation"))}</th>
+          <th class="r hide-sm">${esc(t("col_hq30"))}</th>
+          <th class="r hide-sm">${esc(t("col_coins_member"))}</th>
+          <th class="r hide-sm">${esc(t("col_tracked_share"))}</th>
+        </tr></thead>
+        <tbody>${rows.map((a, idx) => {
+          const dispRk = sf !== "all" && !a._unranked ? idx + 1 : a._rank;
+          const rkBadge = a._unranked
+            ? `<span class="pill pill-xs">${esc(t("unranked_badge"))}</span>`
+            : `<span class="rk ${rankClass(dispRk)}">#${dispRk}</span>${sf !== "all" && a._rank ? `<span class="overall ov-tip" title="${esc(t("overall_tip"))}">(#${a._rank})</span>` : ""}${rDeltaHtml(a)}`;
+          const partCell = a._participationRate != null
+            ? `${partPillHtml(a._participationRate, t("top300_tip", { m: a._rosterCount }))}<span class="sub num">${a._rankedCount}/${a._rosterCount}</span>`
+            : (a._rankedCount > 0 ? `<span class="num" title="${esc(t("no_roster_srv", { n: a.server }))}">${a._rankedCount} <span class="dim">${esc(t("top300_suffix"))}</span></span>` : `<span class="dim" title="${esc(t("no_roster_srv", { n: a.server }))}">—</span>`);
+          const hqCell = a._hq30Total != null
+            ? (a._hq30Total > 0 ? `${hq30BadgeHtml(30, `${a._hq30Ranked}/${a._hq30Total}`)}<span class="sub num">${fmtPct(a._hq30Rate, 0)}</span>` : `<span class="hq30-zero">—</span>`)
+            : (a._hq30Ranked > 0 ? `${hq30BadgeHtml(30, String(a._hq30Ranked))}` : `<span class="hq30-zero">—</span>`);
+          return `<tr class="clickable" data-open-a="${esc(a.server)}:${esc(a.alliance_id)}">
+            <td style="white-space:nowrap">${rkBadge}</td>
+            <td>
+              <span class="name-with-media">${bannerHtml(a._badge, 22)}<span><button type="button" class="row-link">[${esc(a.tag)}] ${esc(a.alliance_name)}</button><span class="sub">${esc(a.leader_name || "—")} · <span class="${String(a.server) === String(state.eventData.home_server) ? "pill-home" : ""}">S${esc(a.server)}</span></span></span></span>
+              <span class="sub sub-row show-sm num">${a._hq30Total ? `HQ30+ ${a._hq30Ranked}/${a._hq30Total} · ` : ""}${a._coinsPerMember != null ? `${esc(fmtShort(a._coinsPerMember))}/mem` : ""}</span>
+            </td>
+            <td class="r num">
+              <b>${a._score ? esc(fmtShort(a._score)) : "—"}</b>
+              <span class="sub">${a.round1_score || a.round2_score ? `R1 ${esc(fmtShort(a.round1_score || 0))} · R2 ${esc(fmtShort(a.round2_score || 0))}` : ""}</span>
+              ${a._score ? `<span class="inline-bar"><span style="width:${Math.max(2, Math.round((a._score / maxScore) * 100))}%;background:var(--volcano)"></span></span>` : ""}
+            </td>
+            <td class="r">${partCell}</td>
+            <td class="r hide-sm">${hqCell}</td>
+            <td class="r num hide-sm">${a._coinsPerMember != null ? esc(fmtShort(a._coinsPerMember)) : "—"}</td>
+            <td class="r num hide-sm">${a._score ? esc(fmtPct(a._trackedShare, 0)) : "—"}</td>
+          </tr>`;
+        }).join("") || `<tr><td colspan="7" class="muted">${esc(t("no_rows"))}</td></tr>`}</tbody>
+      </table></div>`;
+
+    document.getElementById("allySearch").oninput = e => { state.allyQuery = e.target.value; renderAlliances(); document.getElementById("allySearch").focus(); };
+    document.getElementById("allySortSel").onchange = e => { state.allySort = e.target.value; renderAlliances(); };
+    const tu = document.getElementById("toggleUnranked");
+    if (tu) tu.onclick = () => { state.includeUnrankedRoster = !state.includeUnrankedRoster; renderAlliances(); };
+  }
+
+  // ---------- Commanders View ----------
+  function renderCommanders() {
+    const el = document.getElementById("view-commanders");
+    const L = state.linked;
+    const sf = state.serverFilter;
+    const q = state.cmdQuery.trim().toLowerCase();
+
+    let rows = sf === "all" ? L.players.slice() : L.players.filter(p => String(p.server) === sf);
+    // Collect distinct alliances present in active scope
+    const aOptsMap = new Map();
+    for (const p of rows) {
+      if (!aOptsMap.has(p._aKey)) aOptsMap.set(p._aKey, `[${p.tag}] ${p.alliance_name} (S${p.server})`);
+    }
+    const aOpts = Array.from(aOptsMap.entries()).sort((a, b) => a[1].localeCompare(b[1]));
+    if (state.cmdAlliance && aOptsMap.has(state.cmdAlliance)) {
+      rows = rows.filter(p => p._aKey === state.cmdAlliance);
+    }
+    if (q) {
+      rows = rows.filter(p => [p.player, p.tag, p.alliance_name, p.player_id, `s${p.server}`].some(v => String(v || "").toLowerCase().includes(q)));
+    }
+
+    rows.sort((a, b) => {
+      if (state.cmdSort === "combined") return b.combined_score - a.combined_score || b._score - a._score;
+      if (state.cmdSort === "power") return b._power - a._power || b._score - a._score;
+      if (state.cmdSort === "kills") return b._kills - a._kills || b._score - a._score;
+      if (state.cmdSort === "hq") return b._hq - a._hq || b._power - a._power;
+      if (state.cmdSort === "r2_gain") return ((b.round2_score || 0) - (b.round1_score || 0)) - ((a.round2_score || 0) - (a.round1_score || 0));
+      return (a._rank || 999999) - (b._rank || 999999) || b._score - a._score;
+    });
+
+    const maxScore = rows[0]?._score || L.players[0]?._score || 1;
+    const slice = rows.slice(0, state.cmdLimit);
+    const csvHref = `../data/mad-vein/events/${encodeURIComponent(state.eventId)}/personal_rankings.csv`;
+
+    el.innerHTML = `
+      <div class="toolbar">
+        <input class="input" id="cmdSearch" type="search" value="${esc(state.cmdQuery)}" placeholder="${esc(t("filter_commanders_ph"))}">
+        <select class="select" id="cmdAllySel">
+          <option value="">${esc(t("all_alliances", { n: aOpts.length }))}</option>
+          ${aOpts.map(([k, lbl]) => `<option value="${esc(k)}" ${state.cmdAlliance === k ? "selected" : ""}>${esc(lbl)}</option>`).join("")}
+        </select>
+        <select class="select" id="cmdSortSel">
+          <option value="rank" ${state.cmdSort === "rank" ? "selected" : ""}>${esc(t("sort_rank"))}</option>
+          <option value="combined" ${state.cmdSort === "combined" ? "selected" : ""}>${esc(t("sort_combined"))}</option>
+          <option value="power" ${state.cmdSort === "power" ? "selected" : ""}>${esc(t("sort_power"))}</option>
+          <option value="kills" ${state.cmdSort === "kills" ? "selected" : ""}>${esc(t("sort_kills"))}</option>
+          <option value="hq" ${state.cmdSort === "hq" ? "selected" : ""}>${esc(t("sort_hq"))}</option>
+          <option value="r2_gain" ${state.cmdSort === "r2_gain" ? "selected" : ""}>${esc(t("sort_r2_gain"))}</option>
+        </select>
+        ${state.cmdAlliance ? `<button type="button" class="btn" id="clearCmdFilter">${esc(t("clear_filter"))}</button>` : ""}
+        <a class="btn" href="${esc(csvHref)}" download>${esc(t("export_csv"))}</a>
+        <span class="count">${esc(t("showing_commanders", { n: fmt(rows.length) }))}</span>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr>
+          <th>${esc(t("col_rank"))}</th>
+          <th>${esc(t("col_commander"))}</th>
+          <th class="r">${esc(t("col_coins"))}</th>
+          <th class="r hide-sm">${esc(t("col_hq"))}</th>
+          <th class="r">${esc(t("col_power"))}</th>
+          <th class="r hide-sm">${esc(t("col_kills"))}</th>
+        </tr></thead>
+        <tbody>${slice.map((p, idx) => {
+          const dispRk = (sf !== "all" || state.cmdAlliance || q) ? idx + 1 : p._rank;
+          return `<tr class="clickable" data-open-p="${esc(p.server)}:${esc(p.player_id)}">
+            <td style="white-space:nowrap">
+              <span class="rk ${rankClass(dispRk)}">#${dispRk}</span>
+              ${(sf !== "all" || state.cmdAlliance) && p._rank ? `<span class="overall ov-tip" title="${esc(t("overall_tip"))}">(#${p._rank})</span>` : ""}
+            </td>
+            <td>
+              <span class="name-with-media">${avatarHtml(p, 28)}<span><button type="button" class="row-link">${esc(p.player)}</button> ${roleBadgeHtml(p._role)}<span class="sub">[${esc(p.tag)}] S${esc(p.server)}</span></span></span>
+              <span class="sub sub-row show-sm num">${p._hq >= 30 ? `HQ ${p._hq} · ` : ""}${esc(fmtShort(p._kills))} kills</span>
+            </td>
+            <td class="r num">
+              <b>${esc(fmtShort(p._score))}</b>
+              <span class="sub">${p.round1_score || p.round2_score ? `R1 ${esc(fmtShort(p.round1_score || 0))} · R2 ${esc(fmtShort(p.round2_score || 0))}` : ""}</span>
+              <span class="inline-bar"><span style="width:${Math.max(2, Math.round((p._score / maxScore) * 100))}%;background:var(--home)"></span></span>
+            </td>
+            <td class="r hide-sm">${hq30BadgeHtml(p._hq)}</td>
+            <td class="r num ${powerClass(p._power, "player")}">${esc(fmtShort(p._power))}</td>
+            <td class="r num hide-sm">${esc(fmtShort(p._kills))}</td>
+          </tr>`;
+        }).join("") || `<tr><td colspan="6" class="muted">${esc(t("no_rows"))}</td></tr>`}</tbody>
+      </table>
+      ${rows.length > slice.length ? `<div class="more-row"><button type="button" class="btn" id="loadMoreCmds">${esc(t("load_more"))} (${slice.length} / ${rows.length})</button></div>` : ""}
+      </div>`;
+
+    document.getElementById("cmdSearch").oninput = e => { state.cmdQuery = e.target.value; state.cmdLimit = 100; renderCommanders(); document.getElementById("cmdSearch").focus(); };
+    document.getElementById("cmdAllySel").onchange = e => { state.cmdAlliance = e.target.value; state.cmdLimit = 100; renderCommanders(); };
+    document.getElementById("cmdSortSel").onchange = e => { state.cmdSort = e.target.value; renderCommanders(); };
+    const cf = document.getElementById("clearCmdFilter");
+    if (cf) cf.onclick = () => { state.cmdAlliance = ""; renderCommanders(); };
+    const lm = document.getElementById("loadMoreCmds");
+    if (lm) lm.onclick = () => { state.cmdLimit += 100; renderCommanders(); };
+  }
+
+  // ---------- Trends View (Paired R1 vs R2 SVG + Movers + Multi-Event History) ----------
+  function drawGroupedRoundChart(container, selected, metric) {
+    if (!container || !selected.length) {
+      if (container) container.innerHTML = "";
+      return;
+    }
+    const w = Math.max(320, container.clientWidth || 720);
+    const h = 270;
+    const pad = { t: 18, r: 16, b: 44, l: 56 };
+    const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b;
+
+    const vals = [];
+    selected.forEach(a => {
+      vals.push(metric === "players" ? a._r1Ranked : Number(a.round1_score || 0));
+      vals.push(metric === "players" ? a._r2Ranked : Number(a.round2_score || 0));
+    });
+    const maxV = Math.max(...vals, 1) * 1.12;
+    const fmtTick = metric === "players" ? fmt : fmtShort;
+    const stepW = iw / selected.length;
+    const barW = Math.min(26, Math.max(8, stepW * 0.28));
+    const yAt = v => pad.t + ih - (v / maxV) * ih;
+
+    const gridLines = [0, 0.25, 0.5, 0.75, 1].map(f => {
+      const y = yAt(maxV * f);
+      return `<line class="grid-line" x1="${pad.l}" y1="${y}" x2="${w - pad.r}" y2="${y}"/>
+        <text x="${pad.l - 8}" y="${y + 4}" text-anchor="end">${esc(fmtTick(Math.round(maxV * f)))}</text>`;
+    }).join("");
+
+    const groups = selected.map((a, idx) => {
+      const cx = pad.l + stepW * (idx + 0.5);
+      const v1 = metric === "players" ? a._r1Ranked : Number(a.round1_score || 0);
+      const v2 = metric === "players" ? a._r2Ranked : Number(a.round2_score || 0);
+      const y1 = yAt(v1), y2 = yAt(v2);
+      const x1 = cx - barW - 2, x2 = cx + 2;
+      const tip = `<b>[${esc(a.tag)}] ${esc(a.alliance_name)}</b> · S${esc(a.server)}<br>`
+        + `${esc(t("round_1"))}: <b>${fmt(v1)}</b>${a.round1_rank ? ` (#${a.round1_rank})` : ""}<br>`
+        + `${esc(t("round_2"))}: <b>${fmt(v2)}</b>${a.round2_rank ? ` (#${a.round2_rank})` : ""}`;
+      return `<g class="bar-group" data-idx="${idx}" data-tip="${esc(tip)}">
+        <rect class="bar-mark" x="${x1}" y="${y1}" width="${barW}" height="${Math.max(1, pad.t + ih - y1)}" rx="3" fill="var(--home)"/>
+        <rect class="bar-mark" x="${x2}" y="${y2}" width="${barW}" height="${Math.max(1, pad.t + ih - y2)}" rx="3" fill="var(--volcano)"/>
+        <text x="${cx}" y="${h - 16}" text-anchor="middle" font-weight="600">[${esc(a.tag)}]</text>
+        <text x="${cx}" y="${h - 3}" text-anchor="middle" style="fill:var(--text-3);font-size:10px">S${esc(a.server)}</text>
+        <rect class="hit" x="${cx - stepW * 0.48}" y="${pad.t}" width="${stepW * 0.96}" height="${ih + 36}" data-open-a="${esc(a.server)}:${esc(a.alliance_id)}"/>
+      </g>`;
+    }).join("");
+
+    container.innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(t("trends_r1_r2_title"))}">${gridLines}${groups}</svg>`;
+    container.querySelectorAll(".bar-group").forEach(g => {
+      g.onmousemove = e => showTip(g.dataset.tip, e.clientX, e.clientY);
+      g.onmouseleave = hideTip;
+    });
+  }
+
+  function renderTrends() {
+    const el = document.getElementById("view-trends");
+    const ev = state.eventData;
+    const L = state.linked;
+    const allA = L.alliances.slice();
+
+    if (!state.trendSelected.length) {
+      state.trendSelected = allA.slice(0, 6).map(a => a._aKey);
+    }
+    const selSet = new Set(state.trendSelected);
+    const selected = state.trendSelected.map(k => allA.find(a => a._aKey === k)).filter(Boolean);
+
+    const aMovers = allA.filter(a => a.round1_score && a.round2_score).map(a => ({
+      ...a,
+      scoreDiff: (a.round2_score || 0) - (a.round1_score || 0),
+      rankDiff: (a.round1_rank || 0) - (a.round2_rank || 0),
+    })).sort((a, b) => Math.abs(b.scoreDiff) - Math.abs(a.scoreDiff)).slice(0, 10);
+
+    const pMovers = (ev.best_personal || []).filter(p => p.round1_rank && p.round2_rank).map(p => ({
+      ...p,
+      _rosterMember: L.players.find(lp => String(lp.player_id) === String(p.player_id))?._rosterMember || null,
+      rankDiff: (p.round1_rank || 0) - (p.round2_rank || 0),
+      scoreDiff: (p.round2_score || 0) - (p.round1_score || 0),
+    })).sort((a, b) => Math.abs(b.rankDiff) - Math.abs(a.rankDiff) || Math.abs(b.scoreDiff) - Math.abs(a.scoreDiff)).slice(0, 10);
+
+    const eventsList = state.manifest?.events || [];
+
+    el.innerHTML = `
+      <div class="card">
+        <div class="toolbar" style="margin-bottom:8px;">
+          <h2 style="margin:0">${esc(t("trends_r1_r2_title"))}</h2>
+          <select class="select" id="trendMetricSel" style="margin-left:auto;">
+            <option value="score" ${state.trendMetric === "score" ? "selected" : ""}>${esc(t("trends_metric_coins"))}</option>
+            <option value="players" ${state.trendMetric === "players" ? "selected" : ""}>${esc(t("trends_metric_players"))}</option>
+          </select>
+        </div>
+        <div class="chip-bar">
+          <button type="button" class="btn" id="trTop5" style="min-height:30px;padding:0 10px;font-size:12px;">${esc(t("btn_top5"))}</button>
+          <button type="button" class="btn" id="trS117" style="min-height:30px;padding:0 10px;font-size:12px;">${esc(t("btn_s117"))}</button>
+          <button type="button" class="btn" id="trClear" style="min-height:30px;padding:0 10px;font-size:12px;">${esc(t("btn_clear"))}</button>
+          ${allA.slice(0, 20).map(a => `<button type="button" class="achip" data-ak="${esc(a._aKey)}" aria-pressed="${selSet.has(a._aKey)}">
+            <i class="dot"></i>${bannerHtml(a._badge, 14)}<span>[${esc(a.tag)}]</span><span class="dim">S${esc(a.server)}</span>
+          </button>`).join("")}
+        </div>
+        <div class="legend">
+          <span class="key"><i style="background:var(--home)"></i>${esc(t("round_1"))}</span>
+          <span class="key"><i style="background:var(--volcano)"></i>${esc(t("round_2"))}</span>
+        </div>
+        <div class="chart" id="chRounds"></div>
+        ${!selected.length ? `<p class="note">${esc(t("select_alliances_hint"))}</p>` : ""}
+      </div>
+
+      <div class="grid two section">
+        <div class="card" style="padding:0;">
+          <div style="padding:14px 16px 8px;"><h2 style="margin:0">${esc(t("movers_alliances_title"))}</h2></div>
+          <div class="table-wrap" style="border:0;"><table>
+            <thead><tr><th>${esc(t("col_alliance"))}</th><th class="r">${esc(t("col_rank"))}</th><th class="r">${esc(t("col_delta"))}</th></tr></thead>
+            <tbody>${aMovers.map(a => `<tr class="clickable" data-open-a="${esc(a.server)}:${esc(a.alliance_id)}">
+              <td><span class="name-with-media">${bannerHtml(a._badge, 18)}<span><b>[${esc(a.tag)}]</b> <span class="dim">S${esc(a.server)}</span></span></span></td>
+              <td class="r num">#${a.round1_rank} → #${a.round2_rank}</td>
+              <td class="r num"><span class="delta ${a.scoreDiff >= 0 ? "up" : "down"}">${a.scoreDiff >= 0 ? "+" : ""}${esc(fmtShort(a.scoreDiff))}</span></td>
+            </tr>`).join("")}</tbody>
+          </table></div>
+        </div>
+        <div class="card" style="padding:0;">
+          <div style="padding:14px 16px 8px;"><h2 style="margin:0">${esc(t("movers_commanders_title"))}</h2></div>
+          <div class="table-wrap" style="border:0;"><table>
+            <thead><tr><th>${esc(t("col_commander"))}</th><th class="r">${esc(t("col_rank"))}</th><th class="r">${esc(t("col_delta"))}</th></tr></thead>
+            <tbody>${pMovers.map(p => `<tr class="clickable" data-open-p="${esc(p.server)}:${esc(p.player_id)}">
+              <td><span class="name-with-media">${avatarHtml(p, 22)}<span><b>${esc(p.player)}</b> <span class="dim">[${esc(p.tag)}] S${esc(p.server)}</span></span></span></td>
+              <td class="r num">#${p.round1_rank} → #${p.round2_rank}</td>
+              <td class="r num"><span class="delta ${p.scoreDiff >= 0 ? "up" : "down"}">${p.scoreDiff >= 0 ? "+" : ""}${esc(fmtShort(p.scoreDiff))}</span></td>
+            </tr>`).join("")}</tbody>
+          </table></div>
+        </div>
+      </div>
+
+      <div class="card section" style="padding:0;">
+        <div style="padding:14px 16px 8px;"><h2 style="margin:0">${esc(t("history_events_title"))}</h2></div>
+        <div class="table-wrap" style="border:0;"><table>
+          <thead><tr><th>${esc(t("event_label"))}</th><th>${esc(t("col_server"))}</th><th class="r">${esc(t("tab_alliances"))}</th><th class="r">${esc(t("tab_commanders"))}</th></tr></thead>
+          <tbody>${eventsList.map(e => `<tr class="clickable" data-load-ev="${esc(e.event_id)}">
+            <td><b>${esc(e.date)}</b></td>
+            <td>${(e.group_servers || []).map(s => `S${esc(s)}`).join(" · ")}</td>
+            <td class="r num">${fmt(e.unique_alliances)}</td>
+            <td class="r num">${fmt(e.unique_players)}</td>
+          </tr>`).join("")}</tbody>
+        </table></div>
+        ${eventsList.length < 2 ? `<p class="note" style="padding:0 16px 14px;">${esc(t("baseline_note", { date: ev.date }))}</p>` : ""}
+      </div>`;
+
+    const draw = () => drawGroupedRoundChart(document.getElementById("chRounds"), selected, state.trendMetric);
+    chartRedraws.clear();
+    chartRedraws.add(draw);
+    draw();
+
+    document.getElementById("trendMetricSel").onchange = e => { state.trendMetric = e.target.value; renderTrends(); };
+    document.getElementById("trTop5").onclick = () => { state.trendSelected = allA.slice(0, 5).map(a => a._aKey); renderTrends(); };
+    document.getElementById("trS117").onclick = () => {
+      state.trendSelected = allA.filter(a => String(a.server) === String(ev.home_server || "117")).slice(0, 8).map(a => a._aKey);
+      renderTrends();
+    };
+    document.getElementById("trClear").onclick = () => { state.trendSelected = []; renderTrends(); };
+    el.querySelectorAll("[data-ak]").forEach(b => b.onclick = () => {
+      const k = b.dataset.ak;
+      if (state.trendSelected.includes(k)) state.trendSelected = state.trendSelected.filter(x => x !== k);
+      else {
+        if (state.trendSelected.length >= 8) state.trendSelected.shift();
+        state.trendSelected.push(k);
+      }
+      renderTrends();
+    });
+    el.querySelectorAll("[data-load-ev]").forEach(tr => tr.onclick = () => selectEvent(tr.dataset.loadEv));
+  }
+
+  // ---------- Data View ----------
+  function renderData() {
+    const el = document.getElementById("view-data");
+    const ev = state.eventData;
+    const base = `../data/mad-vein/events/${encodeURIComponent(ev.event_id)}/`;
+    const battle = ev.battle_info || [];
+    const r1A = (ev.alliance_rounds || []).find(r => r.round === 1) || {};
+    const r2A = (ev.alliance_rounds || []).find(r => r.round === 2) || {};
+    const r1P = (ev.personal_rounds || []).find(r => r.round === 1) || {};
+    const r2P = (ev.personal_rounds || []).find(r => r.round === 2) || {};
+
+    el.innerHTML = `
+      <div class="grid two">
+        <div class="card">
+          <h2>${esc(t("data_downloads_title"))}</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <a class="btn primary" href="${base}alliance_rankings.csv" download>${esc(t("dl_alliance_csv"))}</a>
+            <a class="btn primary" href="${base}personal_rankings.csv" download>${esc(t("dl_personal_csv"))}</a>
+            <a class="btn" href="${base}event.json" target="_blank" rel="noopener">${esc(t("dl_event_json"))}</a>
+            <a class="btn" href="${base}alliance_round1.json" target="_blank" rel="noopener">${esc(t("dl_a_r1_json"))}</a>
+            <a class="btn" href="${base}alliance_round2.json" target="_blank" rel="noopener">${esc(t("dl_a_r2_json"))}</a>
+            <a class="btn" href="${base}personal_round1.json" target="_blank" rel="noopener">${esc(t("dl_p_r1_json"))}</a>
+            <a class="btn" href="${base}personal_round2.json" target="_blank" rel="noopener">${esc(t("dl_p_r2_json"))}</a>
+          </div>
+        </div>
+        <div class="card">
+          <h2>${esc(t("event_meta_title"))}</h2>
+          <div class="grid tiles">
+            <div><div class="tile-label">${esc(t("event_label"))}</div><b class="num">${esc(ev.date)}</b></div>
+            <div><div class="tile-label">${esc(t("stage_badge", { n: ev.stage || 0 }))}</div><b class="num">ID ${esc(ev.activity_id || "—")}</b></div>
+            <div><div class="tile-label">${esc(t("round_1"))} · ${esc(t("round_size"))}</div><b class="num">${fmt(r1P.rank_size)}</b><div class="tile-sub">${esc(t("top300_cutoff"))}: ${fmt(r1P.min_score)}</div></div>
+            <div><div class="tile-label">${esc(t("round_2"))} · ${esc(t("round_size"))}</div><b class="num">${fmt(r2P.rank_size)}</b><div class="tile-sub">${esc(t("top300_cutoff"))}: ${fmt(r2P.min_score)}</div></div>
+          </div>
+        </div>
+      </div>
+      ${battle.length ? `<div class="card section" style="padding:0;">
+        <div style="padding:14px 16px 8px;"><h2 style="margin:0">${esc(t("battle_info_title"))}</h2></div>
+        <div class="table-wrap" style="border:0;"><table>
+          <thead><tr><th>${esc(t("col_round"))}</th><th class="r">${esc(t("union_rank"))}</th><th class="r">${esc(t("city_damage"))}</th><th class="r">${esc(t("dead_score"))}</th><th class="r">${esc(t("alliances_n", { n: "" }).trim())}</th></tr></thead>
+          <tbody>${battle.map(b => {
+            const ar = b.round === 1 ? r1A : r2A;
+            return `<tr>
+              <td><b>${esc(t(b.round === 1 ? "round_1" : "round_2"))}</b></td>
+              <td class="r num">${b.unionRank ? `#${b.unionRank}` : "—"}</td>
+              <td class="r num">${fmt(b.cityDamageScore)}</td>
+              <td class="r num">${fmt(b.deadScore)}</td>
+              <td class="r num">${fmt(ar.rank_size)}</td>
+            </tr>`;
+          }).join("")}</tbody>
+        </table></div>
+      </div>` : ""}
+      <div class="card section">
+        <h2>${esc(t("method_title"))}</h2>
+        <p style="margin:0 0 8px;">${esc(t("method_p1"))}</p>
+        <p class="muted" style="margin:0;">${esc(t("method_p2"))}</p>
+      </div>`;
+  }
+
+  // ---------- Info Card Drawers & Lightbox ----------
+  const drawer = document.getElementById("drawer"), scrim = document.getElementById("scrim");
+  const photoLightbox = document.getElementById("photoLightbox");
+  const behind = () => [document.getElementById("siteHeader"), document.getElementById("main"), document.querySelector("footer")];
+
+  function openPhotoLightbox(src, name, sub) {
+    if (!src || !photoLightbox) return;
+    document.getElementById("lightboxImg").src = src;
+    document.getElementById("lightboxName").textContent = name || "";
+    document.getElementById("lightboxSub").textContent = sub || "";
+    photoLightbox.classList.add("open");
+    photoLightbox.setAttribute("aria-hidden", "false");
+    setTimeout(() => document.getElementById("lightboxClose").focus({ preventScroll: true }), 20);
+  }
+  function closePhotoLightbox() {
+    if (!photoLightbox.classList.contains("open")) return;
+    photoLightbox.classList.remove("open");
+    photoLightbox.setAttribute("aria-hidden", "true");
+    document.getElementById("drawerAvatarZoom")?.focus({ preventScroll: true });
+  }
+  document.getElementById("lightboxClose").onclick = closePhotoLightbox;
+  photoLightbox.onclick = e => { if (e.target === photoLightbox) closePhotoLightbox(); };
+
+  function noteTrail(next) {
+    if (restoring) {
+      const top = trail[trail.length - 1];
+      if (top && top.type === next.type && top.srv === next.srv && top.id === next.id) {
+        return trail.pop().scroll;
+      }
+      if (drawer.classList.contains("open") && state.profile) {
+        trail.push({ ...state.profile, title: document.getElementById("drawerTitle").textContent, scroll: drawer.querySelector(".drawer-body").scrollTop });
+      } else trail.length = 0;
+      return 0;
+    }
+    if (drawer.classList.contains("open") && state.profile && !(state.profile.type === next.type && state.profile.srv === next.srv && state.profile.id === next.id)) {
+      trail.push({ ...state.profile, title: document.getElementById("drawerTitle").textContent, scroll: drawer.querySelector(".drawer-body").scrollTop });
+    }
+    return 0;
+  }
+
+  function renderBackLink() {
+    const b = document.getElementById("drawerBack"), top = trail[trail.length - 1];
+    b.hidden = !top;
+    if (top) b.innerHTML = `<span aria-hidden="true">←</span><span>${esc(t("back_to", { name: top.title }))}</span>`;
+  }
+  document.getElementById("drawerBack").onclick = () => history.back();
+
+  function openDrawer(scroll = 0) {
+    behind().forEach(el => el && (el.inert = true));
+    if (!drawer.classList.contains("open")) lastFocus = document.activeElement;
+    drawer.classList.add("open"); scrim.classList.add("open");
+    drawer.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    renderBackLink();
+    drawer.querySelector(".drawer-body").scrollTop = scroll;
+    setTimeout(() => document.getElementById("drawerClose").focus({ preventScroll: true }), 30);
+  }
+
+  function closeDrawer(silent) {
+    closePhotoLightbox();
+    drawer.classList.remove("open", "is-player"); scrim.classList.remove("open");
+    drawer.setAttribute("aria-hidden", "true");
+    behind().forEach(el => el && (el.inert = false));
+    document.body.style.overflow = "";
+    state.profile = null; trail.length = 0; hideTip();
+    if (!silent) syncUrl(true);
+    if (lastFocus && document.body.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+  }
+
+  function openPlayerDrawer(srv, pid) {
+    const L = state.linked;
+    if (!L) return;
+    let p = L.players.find(x => String(x.player_id) === String(pid));
+    if (!p) {
+      // Fallback: search best_personal across all rounds if filtered to a single round
+      const b = (state.eventData?.best_personal || []).find(x => String(x.player_id) === String(pid));
+      if (!b) return;
+      let rm = null;
+      for (const r of state.rostersByServer.values()) { if (r.membersById.has(String(pid))) { rm = r.membersById.get(String(pid)); break; } }
+      p = { ...b, _score: b.score, _rank: b.rank, _hq: Number(rm?.castle_level || b.level || 0), _power: Number(b.power || rm?.battle_power || 0), _kills: Number(b.kills || rm?.kill_count || 0), _role: rm?.rank_label || "", _rosterMember: rm, _aKey: b.alliance_id ? `id:${b.alliance_id}` : `tag:${b.server}:${String(b.tag || "").toUpperCase()}` };
+    }
+    const al = L.alliances.find(a => a._aKey === p._aKey) || L.unrankedRosterAlliances.find(a => a._aKey === p._aKey);
+    const alShare = al && al._score ? (p._score / al._score) : 0;
+    const backScroll = noteTrail({ type: "p", srv: String(p.server), id: String(p.player_id) });
+    state.profile = { type: "p", srv: String(p.server), id: String(p.player_id) };
+    syncUrl(true);
+
+    drawer.classList.add("is-player");
+    document.getElementById("drawerKind").textContent = t("profile_player");
+    const avSrc = avatarSrc(p);
+    const avEl = document.getElementById("drawerMedia");
+    avEl.innerHTML = avSrc
+      ? `<button type="button" class="avatar-zoom-btn" id="drawerAvatarZoom" aria-label="${esc(p.player)}">${avatarHtml(p, 116)}</button>`
+      : avatarHtml(p, 116);
+    if (avSrc) {
+      const zb = document.getElementById("drawerAvatarZoom");
+      if (zb) zb.onclick = () => openPhotoLightbox(avSrc, p.player, `S${p.server} · [${p.tag}] ${p.alliance_name}`);
+    }
+
+    const rm = p._rosterMember;
+    const transferred = rm && String(rm._uid) !== String(p.alliance_id) && String(rm._tag).toUpperCase() !== String(p.tag).toUpperCase();
+    document.getElementById("drawerTitle").textContent = p.player;
+    document.getElementById("drawerMeta").innerHTML = `
+      <span class="pill pill-home">S${esc(p.server)}</span>
+      <button type="button" class="pill" style="cursor:pointer" data-open-a="${esc(p.server)}:${esc(p.alliance_id)}">${bannerHtml(al?._badge || rm?._badge, 16)} [${esc(p.tag)}] ${esc(p.alliance_name)}</button>
+      ${roleBadgeHtml(p._role)}
+      ${p.vip_level ? `<span class="pill">VIP ${p.vip_level}</span>` : ""}
+    `;
+
+    const modeLabel = t(state.round === "1" ? "round_1" : state.round === "2" ? "round_2" : state.round === "combined" ? "round_combined" : "round_best");
+    const joined = fmtJoined(rm?.join_time_ms);
+    const rosterUrl = rm ? `../roster/?server=${encodeURIComponent(rm._srv)}&player=${encodeURIComponent(`${rm._srv}:${rm.player_id}`)}` : "";
+
+    document.getElementById("drawerBody").innerHTML = `
+      ${transferred ? `<div class="card" style="border-color:rgba(245,185,66,.4)"><p style="margin:0;font-size:13px">${esc(t("transfer_note", { to: rm._tag, from: p.tag }))}</p></div>` : ""}
+      <div class="grid tiles">
+        <div class="card"><div class="tile-label">${esc(t("active_score", { mode: modeLabel }))}</div><div class="tile-value num">${esc(fmtShort(p._score))}</div><div class="tile-sub">#${p._rank || "—"} · ${esc(fmt(p._score))}</div></div>
+        <div class="card"><div class="tile-label">${esc(t("combined_score"))}</div><div class="tile-value num">${esc(fmtShort(p.combined_score))}</div><div class="tile-sub">${esc(t("rounds_played_val", { n: (p.round1_rank ? 1 : 0) + (p.round2_rank ? 1 : 0) }))}</div></div>
+        <div class="card"><div class="tile-label">${esc(t("roster_power"))}</div><div class="tile-value num ${powerClass(p._power, "player")}">${esc(fmtShort(p._power))}</div><div class="tile-sub">${rm?._srv_rank ? esc(t("srv_rank_sub", { n: rm._srv, rk: rm._srv_rank, tot: rm._srv_total })) : `S${esc(p.server)}`}</div></div>
+        <div class="card"><div class="tile-label">${esc(t("hq_kills"))}</div><div class="tile-value num">HQ ${p._hq || "—"}</div><div class="tile-sub">${esc(fmtShort(p._kills))} · ${alShare ? esc(t("share_of_alliance", { p: fmtPct(alShare) })) : (joined ? esc(t("joined_date", { d: joined })) : "")}</div></div>
+      </div>
+      <div class="card" style="padding:0;">
+        <div style="padding:12px 14px 6px;"><h3 style="margin:0;">${esc(t("round_breakdown"))}</h3></div>
+        <table>
+          <thead><tr><th>${esc(t("col_round"))}</th><th class="r">${esc(t("col_rank"))}</th><th class="r">${esc(t("col_coins"))}</th></tr></thead>
+          <tbody>
+            <tr><td>${esc(t("round_1"))}</td><td class="r num">${p.round1_rank ? `#${p.round1_rank}` : "—"}</td><td class="r num">${p.round1_score ? fmt(p.round1_score) : "—"}</td></tr>
+            <tr><td>${esc(t("round_2"))}</td><td class="r num">${p.round2_rank ? `#${p.round2_rank}` : "—"}</td><td class="r num">${p.round2_score ? fmt(p.round2_score) : "—"}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="toolbar" style="margin:0;">
+        ${rosterUrl ? `<a class="btn primary" href="${esc(rosterUrl)}">${esc(t("open_in_roster"))}</a>` : ""}
+        <button type="button" class="btn" id="drawerFilterAlly">${esc(t("filter_commanders_btn"))}</button>
+      </div>
+    `;
+    openDrawer(backScroll);
+
+    const fa = document.getElementById("drawerFilterAlly");
+    if (fa) fa.onclick = () => {
+      state.cmdAlliance = p._aKey;
+      closeDrawer(true);
+      switchTab("commanders", true);
+    };
+  }
+
+  function openAllianceDrawer(srv, aid) {
+    const L = state.linked;
+    if (!L) return;
+    const findFn = x => String(x.alliance_id) === String(aid) && (!srv || String(x.server) === String(srv));
+    const a = L.alliances.find(findFn) || L.unrankedRosterAlliances.find(findFn) || L.alliances.find(x => String(x.alliance_id) === String(aid));
+    if (!a) return;
+
+    const backScroll = noteTrail({ type: "a", srv: String(a.server), id: String(a.alliance_id) });
+    state.profile = { type: "a", srv: String(a.server), id: String(a.alliance_id) };
+    syncUrl(true);
+
+    drawer.classList.remove("is-player");
+    document.getElementById("drawerKind").textContent = t("profile_alliance");
+    document.getElementById("drawerMedia").innerHTML = bannerHtml(a._badge, 46, true);
+    document.getElementById("drawerTitle").textContent = `[${a.tag}] ${a.alliance_name}`;
+    document.getElementById("drawerMeta").innerHTML = `
+      <span class="pill pill-home">S${esc(a.server)}</span>
+      ${a.leader_name ? `<span class="pill">${esc(t("col_leader"))}: ${esc(a.leader_name)}</span>` : ""}
+      ${a._rosterAlliance ? `<span class="pill pill-good">${esc(a._rosterAlliance._snapDate || "")}</span>` : `<span class="pill">${esc(t("no_roster_srv", { n: a.server }))}</span>`}
+    `;
+
+    const modeLabel = t(state.round === "1" ? "round_1" : state.round === "2" ? "round_2" : state.round === "combined" ? "round_combined" : "round_best");
+    const rosterUrl = a._rosterAlliance ? `../roster/?server=${encodeURIComponent(a.server)}&alliance=${encodeURIComponent(`${a.server}:${a._rosterAlliance.union_id}`)}` : "";
+    const remCoins = Math.max(0, a._score - a._trackedSum);
+
+    const participantsRows = a._participants.map(p => `<tr class="clickable" data-open-p="${esc(p.server)}:${esc(p.player_id)}">
+      <td><span class="name-with-media">${avatarHtml(p, 24)}<span><b>${esc(p.player)}</b> ${roleBadgeHtml(p._role)}</span></span></td>
+      <td class="r hide-sm">${hq30BadgeHtml(p._hq)}</td>
+      <td class="r num">${esc(fmtShort(p._score))}</td>
+      <td class="r num dim">${a._score ? esc(fmtPct(p._score / a._score, 1)) : "—"}</td>
+    </tr>`).join("");
+
+    const unrankedRows = a._unrankedMembers.map(m => {
+      const mHq = Number(m.castle_level || m.level || 0);
+      const href = `../roster/?server=${encodeURIComponent(a.server)}&player=${encodeURIComponent(`${a.server}:${m.player_id}`)}`;
+      return `<tr class="clickable" onclick="location.href='${esc(href)}'">
+        <td><span class="name-with-media">${avatarHtml({ ...m, name: m.name, _rosterMember: m }, 22)}<span><b>${esc(m.name)}</b> ${roleBadgeHtml(m.rank_label)}</span></span></td>
+        <td class="r">${hq30BadgeHtml(mHq)}</td>
+        <td class="r num ${powerClass(m.battle_power, "player")}">${esc(fmtShort(m.battle_power))}</td>
+      </tr>`;
+    }).join("");
+
+    document.getElementById("drawerBody").innerHTML = `
+      <div class="grid tiles">
+        <div class="card"><div class="tile-label">${esc(t("active_score", { mode: modeLabel }))}</div><div class="tile-value num">${a._score ? esc(fmtShort(a._score)) : "—"}</div><div class="tile-sub">${a._rank ? `#${a._rank} · ` : ""}${a._score ? fmt(a._score) : esc(t("unranked_badge"))}</div></div>
+        <div class="card"><div class="tile-label">${esc(t("top300_participation"))}</div><div class="tile-value num">${a._participationRate != null ? fmtPct(a._participationRate) : `${a._rankedCount}`}</div><div class="tile-sub">${a._rosterCount ? `${a._rankedCount} / ${a._rosterCount}` : esc(t("top300_suffix"))}</div></div>
+        <div class="card"><div class="tile-label">${esc(t("hq30_active"))}</div><div class="tile-value num">${a._hq30Total != null ? `${a._hq30Ranked} / ${a._hq30Total}` : (a._avgPerRanked != null ? esc(fmtShort(a._avgPerRanked)) : "—")}</div><div class="tile-sub">${a._hq30Rate != null ? fmtPct(a._hq30Rate, 0) : esc(t("avg_per_ranked"))}</div></div>
+        <div class="card"><div class="tile-label">${esc(t("coins_per_member"))}</div><div class="tile-value num">${a._coinsPerMember != null ? esc(fmtShort(a._coinsPerMember)) : esc(fmtPct(a._trackedShare, 0))}</div><div class="tile-sub">${a._score ? esc(t("tracked_score_sub", { p: fmtPct(a._trackedShare, 0), rem: fmtShort(remCoins) })) : ""}</div></div>
+      </div>
+
+      <div class="card" style="padding:0;">
+        <div style="padding:12px 14px 6px;"><h3 style="margin:0;">${esc(t("round_breakdown"))}</h3></div>
+        <table>
+          <thead><tr><th>${esc(t("col_round"))}</th><th class="r">${esc(t("col_rank"))}</th><th class="r">${esc(t("col_coins"))}</th><th class="r">${esc(t("top300_suffix"))}</th></tr></thead>
+          <tbody>
+            <tr><td>${esc(t("round_1"))}</td><td class="r num">${a.round1_rank ? `#${a.round1_rank}` : "—"}</td><td class="r num">${a.round1_score ? fmt(a.round1_score) : "—"}</td><td class="r num">${a._r1Ranked}</td></tr>
+            <tr><td>${esc(t("round_2"))}</td><td class="r num">${a.round2_rank ? `#${a.round2_rank}` : "—"}</td><td class="r num">${a.round2_score ? fmt(a.round2_score) : "—"}</td><td class="r num">${a._r2Ranked}</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="toolbar" style="margin:0;">
+        ${rosterUrl ? `<a class="btn primary" href="${esc(rosterUrl)}">${esc(t("open_in_roster"))}</a>` : ""}
+        ${a._participants.length ? `<button type="button" class="btn" id="drawerFilterCmds">${esc(t("filter_commanders_btn"))}</button>` : ""}
+      </div>
+
+      ${a._participants.length ? `<div class="card" style="padding:0;">
+        <div style="padding:12px 14px 6px;"><h3 style="margin:0;">${esc(t("ranked_participants", { n: a._participants.length }))}</h3></div>
+        <div class="table-wrap" style="border:0;"><table>
+          <thead><tr><th>${esc(t("col_commander"))}</th><th class="r hide-sm">${esc(t("col_hq"))}</th><th class="r">${esc(t("col_coins"))}</th><th class="r">${esc(t("col_tracked_share"))}</th></tr></thead>
+          <tbody>${participantsRows}</tbody>
+        </table></div>
+      </div>` : ""}
+
+      ${a._unrankedMembers.length ? `<div class="card">
+        <details class="unranked-box">
+          <summary>${esc(t("not_in_top300", { n: a._unrankedMembers.length }))}</summary>
+          <p class="note" style="margin:4px 0 10px;">${esc(t("not_in_top300_note", { r1min: fmt(L.r1MinScore), r2min: fmt(L.r2MinScore) }))}</p>
+          <div class="table-wrap" style="max-height:300px;"><table>
+            <thead><tr><th>${esc(t("col_commander"))}</th><th class="r">${esc(t("col_hq"))}</th><th class="r">${esc(t("col_power"))}</th></tr></thead>
+            <tbody>${unrankedRows}</tbody>
+          </table></div>
+        </details>
+      </div>` : ""}
+    `;
+    openDrawer(backScroll);
+
+    const fc = document.getElementById("drawerFilterCmds");
+    if (fc) fc.onclick = () => {
+      state.cmdAlliance = a._aKey;
+      closeDrawer(true);
+      switchTab("commanders", true);
+    };
+  }
+
+  // ---------- Orchestration ----------
+  function renderActiveView() {
+    document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === state.tab)));
+    document.querySelectorAll(".view").forEach(v => { v.hidden = (v.id !== `view-${state.tab}`); });
+    chartRedraws.clear();
+    if (!state.linked) return;
+    if (state.tab === "overview") renderOverview();
+    else if (state.tab === "alliances") renderAlliances();
+    else if (state.tab === "commanders") renderCommanders();
+    else if (state.tab === "trends") renderTrends();
+    else if (state.tab === "data") renderData();
+  }
+
+  function renderAll() {
+    if (!state.eventData) return;
+    state.linked = buildLinkedDataset(state.eventData, state.round);
+    document.getElementById("footerStamp").textContent = state.eventData.updated_at ? `Updated ${state.eventData.updated_at}` : "";
+    renderEventBar();
+    renderActiveView();
+  }
+
+  function switchTab(tab, push) {
+    if (!["overview", "alliances", "commanders", "trends", "data"].includes(tab)) return;
+    state.tab = tab;
+    renderActiveView();
+    syncUrl(Boolean(push));
+  }
+
+  async function selectEvent(eventId) {
+    state.eventId = eventId;
+    state.trendSelected = [];
+    state.cmdAlliance = "";
+    state.cmdLimit = 100;
+    document.getElementById("eventSelect").value = eventId;
+    const ev = await loadEvent(eventId);
+    state.eventData = ev;
+    await loadRosterForEvent(ev);
+    renderAll();
+    syncUrl(true);
+  }
+
+  // Global delegated click handlers for opening drawers cleanly
+  document.addEventListener("click", e => {
+    const pBtn = e.target.closest("[data-open-p]");
+    if (pBtn) {
+      const [s, id] = pBtn.dataset.openP.split(":");
+      openPlayerDrawer(s, id);
+      return;
+    }
+    const aBtn = e.target.closest("[data-open-a]");
+    if (aBtn) {
+      const [s, id] = aBtn.dataset.openA.split(":");
+      openAllianceDrawer(s, id);
+      return;
+    }
+    const srvB = e.target.closest("#serverFilterBar [data-srvfilter]");
+    if (srvB) {
+      state.serverFilter = srvB.dataset.srvfilter;
+      state.cmdAlliance = "";
+      renderEventBar();
+      renderActiveView();
+      syncUrl(false);
+    }
+  });
+
+  document.getElementById("tabs").onclick = e => {
+    const b = e.target.closest("[data-tab]");
+    if (b) switchTab(b.dataset.tab, true);
+  };
+  document.getElementById("roundSeg").onclick = e => {
+    const b = e.target.closest("[data-round]");
+    if (!b || b.dataset.round === state.round) return;
+    state.round = b.dataset.round;
+    renderAll();
+    syncUrl(false);
+  };
+  document.getElementById("eventSelect").onchange = e => selectEvent(e.target.value);
+  document.getElementById("langSelect").onchange = e => setLanguage(e.target.value, true);
+  document.getElementById("themeToggle").onclick = () => {
+    const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("s117.theme", next); } catch (_) {}
+    applyStaticStrings();
+  };
+  document.getElementById("drawerClose").onclick = () => closeDrawer(false);
+  scrim.onclick = () => closeDrawer(false);
+  document.getElementById("drawerCopy").onclick = async () => {
+    const btn = document.getElementById("drawerCopy");
+    try {
+      await navigator.clipboard.writeText(location.href);
+      btn.setAttribute("data-done", "1"); btn.title = t("link_copied");
+      setTimeout(() => { btn.removeAttribute("data-done"); btn.title = t("copy_link"); }, 1600);
+    } catch (_) {}
+  };
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      if (photoLightbox.classList.contains("open")) { closePhotoLightbox(); return; }
+      if (drawer.classList.contains("open")) closeDrawer(false);
+    }
+  });
+
+  window.addEventListener("popstate", async () => {
+    restoring = true;
+    applyUrlParams();
+    const sp = new URLSearchParams(location.search);
+    if (state.eventId && (!state.eventData || state.eventData.event_id !== state.eventId)) {
+      state.eventData = await loadEvent(state.eventId);
+      await loadRosterForEvent(state.eventData);
+    }
+    renderAll();
+    const p = sp.get("player"), a = sp.get("alliance");
+    if (p && p.includes(":")) { const [s, id] = p.split(":"); openPlayerDrawer(s, id); }
+    else if (a && a.includes(":")) { const [s, id] = a.split(":"); openAllianceDrawer(s, id); }
+    else if (drawer.classList.contains("open")) closeDrawer(true);
+    restoring = false;
+  });
+
+  const ro = new ResizeObserver(() => {
+    const hdr = document.getElementById("siteHeader");
+    if (hdr) document.documentElement.style.setProperty("--sticky-top", hdr.offsetHeight + "px");
+    chartRedraws.forEach(fn => fn());
+  });
+  ro.observe(document.getElementById("siteHeader"));
+  window.addEventListener("resize", () => chartRedraws.forEach(fn => fn()));
+
+  async function init() {
+    state.lang = detectLanguage();
+    try {
+      await loadManifest();
+    } catch (_) {
+      applyStaticStrings();
+      document.getElementById("view-overview").innerHTML = `<div class="card"><p class="muted" style="margin:0">${esc(t("no_events"))}</p></div>`;
+      return;
+    }
+
+    const events = state.manifest?.events || [];
+    if (!events.length) {
+      populateSelectors(); applyStaticStrings(); renderFooterLangs();
+      document.getElementById("view-overview").innerHTML = `<div class="card"><p class="muted" style="margin:0">${esc(t("no_events"))}</p></div>`;
+      return;
+    }
+
+    applyUrlParams();
+    populateSelectors();
+    applyStaticStrings();
+    renderFooterLangs();
+    setupSearch();
+
+    state.eventData = await loadEvent(state.eventId);
+    await loadRosterForEvent(state.eventData);
+    renderAll();
+
+    const pParam = params.get("player"), aParam = params.get("alliance");
+    if (pParam && pParam.includes(":")) {
+      const [s, id] = pParam.split(":"); openPlayerDrawer(s, id);
+    } else if (aParam && aParam.includes(":")) {
+      const [s, id] = aParam.split(":"); openAllianceDrawer(s, id);
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

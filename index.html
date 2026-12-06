@@ -13,6 +13,11 @@
     .section-head h2 { margin: 0; font-size: 12.5px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; color: var(--faint); }
     .tools { display: grid; gap: 12px; grid-template-columns: 1fr; }
     @media (min-width: 680px) { .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1020px) {
+      .tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .tools .tool { grid-template-columns: minmax(0, 1fr) 84px; padding: 18px 16px; gap: 10px; }
+      .tools .tool .art img { max-height: 88px; }
+    }
     .tool {
       --glow: var(--accent);
       position: relative; isolation: isolate; overflow: hidden;
@@ -24,6 +29,7 @@
     }
     .tool.capitol { --glow: var(--ur); }
     .tool.roster { --glow: var(--accent); }
+    .tool.madvein { --glow: #f97316; }
     .tool::before {
       content: ""; position: absolute; z-index: -1; right: -70px; top: -60px;
       width: 260px; height: 260px; border-radius: 50%;
@@ -41,10 +47,10 @@
     .tool p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.48; }
     .tool .foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; }
     .tool .tag {
-      display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 6px; min-height: 24px; padding: 3px 10px; border-radius: 999px;
       border: 1px solid color-mix(in srgb, var(--glow) 35%, var(--line2));
       color: color-mix(in srgb, var(--glow) 78%, var(--text));
-      font-size: 11.5px; font-weight: 700;
+      font-size: 11px; font-weight: 700; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
     }
     .tool .tag img { width: 14px; height: 14px; object-fit: contain; }
     .tool .go {
@@ -79,6 +85,7 @@
       <nav class="desktop-nav" aria-label="Site">
         <a href="./" class="active" aria-current="page">Hub</a>
         <a href="capitol/">Capitol Frenzy</a>
+        <a href="mad-vein/">Mad Vein</a>
         <a href="roster/">Server Rosters</a>
       </nav>
     </div>
@@ -96,7 +103,7 @@
       <div class="hero-copy">
         <span class="eyebrow"><img src="assets/heroes/ui/star.webp" alt="">Z Route: Redemption · Server 117</span>
         <h1 id="site-title">ZR-117</h1>
-        <p class="hero-sub">Capitol Frenzy war reports and automated multi-server alliance rosters &amp; comparisons.</p>
+        <p class="hero-sub">Capitol Frenzy war reports, Mad Vein volcano leaderboards with participation rates, and automated multi-server alliance rosters.</p>
       </div>
     </section>
 
@@ -125,6 +132,18 @@
         </div>
         <div class="art"><img src="assets/buildings/1001.webp" alt=""></div>
       </a>
+
+      <a class="tool madvein" href="mad-vein/">
+        <div class="txt">
+          <h3>Mad Vein Leaderboards</h3>
+          <p>Volcano Round 1 &amp; Round 2 alliance and commander scores linked with S117 roster participation rates.</p>
+          <div class="foot">
+            <span class="tag" id="madVeinTag"><img src="assets/heroes/ui/star_red.webp" alt="">R1 &amp; R2 · Roster Linked</span>
+            <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </div>
+        <div class="art"><img src="assets/ui/world.webp" alt=""></div>
+      </a>
     </nav>
 
     <div id="serverLinksWrap" hidden>
@@ -140,6 +159,7 @@
   <nav class="bottom-nav" aria-label="Site">
     <a href="./" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Hub</span></a>
     <a href="capitol/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>Capitol</span></a>
+    <a href="mad-vein/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span>Mad Vein</span></a>
     <a href="roster/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Rosters</span></a>
   </nav>
 
@@ -148,23 +168,39 @@
       .then(r => r.ok ? r.json() : null)
       .then(cat => {
         const list = (cat && Array.isArray(cat.servers) ? cat.servers : []).slice().sort((a, b) => {
-          if (String(a.server) === "117") return -1;
-          if (String(b.server) === "117") return 1;
-          return Number(a.server) - Number(b.server);
+          const sa = String(a.server_id || a.server || "");
+          const sb = String(b.server_id || b.server || "");
+          if (sa === "117") return -1;
+          if (sb === "117") return 1;
+          return Number(sa) - Number(sb);
         });
         if (!list.length) return;
-        const totalAlliances = list.reduce((s, x) => s + Number(x.alliance_count || 0), 0);
-        const totalPlayers = list.reduce((s, x) => s + Number(x.member_count || 0), 0);
+        const totalAlliances = list.reduce((s, x) => s + Number(x.total_alliances ?? x.alliance_count ?? 0), 0);
+        const totalPlayers = list.reduce((s, x) => s + Number(x.total_members ?? x.member_count ?? 0), 0);
         const tag = document.getElementById("rosterTag");
-        tag.innerHTML = `<img src="assets/ui/power.webp" alt="">${list.length} servers · ${totalAlliances} alliances · ${totalPlayers.toLocaleString("en-US")} players`;
+        tag.innerHTML = `<img src="assets/ui/power.webp" alt="">${list.length} servers · ${totalAlliances} alliances`;
+        tag.title = `${list.length} servers · ${totalAlliances} alliances · ${totalPlayers.toLocaleString("en-US")} players`;
         const wrap = document.getElementById("serverLinksWrap");
         const strip = document.getElementById("serverStrip");
         strip.innerHTML = list.map(s => {
-          const sid = String(s.server).replace(/[^a-zA-Z0-9_-]/g, "");
+          const sid = String(s.server_id || s.server || "").replace(/[^a-zA-Z0-9_-]/g, "");
           const isDefault = sid === "117";
-          return `<a class="server-pill${isDefault ? " primary" : ""}" href="roster/?server=${encodeURIComponent(sid)}"><strong>S${sid}</strong><span>${Number(s.alliance_count || 0)} alliances · ${Number(s.member_count || 0).toLocaleString("en-US")} players</span></a>`;
+          const aCount = Number(s.total_alliances ?? s.alliance_count ?? 0);
+          const mCount = Number(s.total_members ?? s.member_count ?? 0);
+          return `<a class="server-pill${isDefault ? " primary" : ""}" href="roster/?server=${encodeURIComponent(sid)}"><strong>S${sid}</strong><span>${aCount} alliances · ${mCount.toLocaleString("en-US")} players</span></a>`;
         }).join("");
         wrap.hidden = false;
+      })
+      .catch(() => {});
+
+    fetch(`data/mad-vein/latest.json?t=${Date.now()}`, { cache: "no-store" })
+      .then(r => r.ok ? r.json() : null)
+      .then(mv => {
+        if (!mv || !mv.event_id) return;
+        const tag = document.getElementById("madVeinTag");
+        const srvN = (mv.group_servers || []).length || 4;
+        tag.innerHTML = `<img src="assets/heroes/ui/star_red.webp" alt="">${srvN} servers · ${Number(mv.unique_alliances || 0)} alliances`;
+        tag.title = `${srvN} servers · ${Number(mv.unique_alliances || 0)} alliances · ${Number(mv.unique_players || 0).toLocaleString("en-US")} commanders`;
       })
       .catch(() => {});
   </script>

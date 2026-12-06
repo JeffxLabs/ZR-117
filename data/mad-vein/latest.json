@@ -1,0 +1,22 @@
+{
+  "event_id": "2026-12-05-s117-mad-vein",
+  "date": "2026-12-05",
+  "home_server": "117",
+  "activity_id": "530010155",
+  "stage": 5,
+  "group_servers": [
+    "128",
+    "115",
+    "117",
+    "124"
+  ],
+  "master_servers": [
+    "128",
+    "115"
+  ],
+  "alliance_rows": 100,
+  "personal_rows": 600,
+  "unique_alliances": 57,
+  "unique_players": 492,
+  "updated_at": "2026-12-06T13:27:30Z"
+}
