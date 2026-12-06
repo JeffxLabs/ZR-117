@@ -386,9 +386,7 @@
       border: 1px solid var(--line-2); background: var(--surface-2); color: var(--text);
     }
     .hq30-pill svg { width: 11px; height: 11px; flex: none; opacity: .9; }
-    .hq30-pill.high { color: var(--gold); border-color: color-mix(in srgb, var(--gold) 45%, transparent); background: color-mix(in srgb, var(--gold) 14%, transparent); }
     .hq30-pill.mid { color: var(--home-ink); border-color: color-mix(in srgb, var(--home) 42%, transparent); background: color-mix(in srgb, var(--home) 12%, transparent); }
-    .hq30-pill.low { color: var(--text-2); }
     .hq30-zero { color: var(--text-3); opacity: .42; font-weight: 500; }
 
     /* Toolbars & segmented controls */
@@ -885,12 +883,14 @@
     return `<span class="${cls}">${esc(r)}</span>`;
   }
 
-  function hq30BadgeHtml(hq, textOverride = null) {
-    const n = Number(hq || 0);
-    if (!textOverride && n < 30) return `<span class="num">${n > 0 ? n : "—"}</span>`;
+  function hq30CountBadgeHtml(text) {
     const svg = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5h11M4 13.5V7l4-3.5L12 7v6.5"/><path d="M6.5 13.5v-3h3v3"/></svg>`;
-    const tier = textOverride ? "mid" : "high";
-    return `<span class="hq30-pill ${tier}">${svg}<span>${esc(textOverride || String(n))}</span></span>`;
+    return `<span class="hq30-pill mid">${svg}<span>${esc(String(text))}</span></span>`;
+  }
+
+  function fmtHq(hq) {
+    const n = Number(hq || 0);
+    return n > 0 ? String(n) : "—";
   }
 
   // ---------- Data Loading ----------
@@ -1585,7 +1585,7 @@
           <button type="button" data-open-p="${esc(p.server)}:${esc(p.player_id)}">
             <span class="rk ${rankClass(p._rank || i + 1)}">#${p._rank || i + 1}</span>
             <span class="ellipsis">${avatarHtml(p, 22)}<span class="name-text">${esc(p.player)}</span><span class="dim">[${esc(p.tag)}] S${esc(p.server)}</span></span>
-            <span class="rk-right num">${p._hq >= 30 ? hq30BadgeHtml(p._hq) : ""}<b>${esc(fmtShort(p._score))}</b></span>
+            <span class="rk-right num"><b>${esc(fmtShort(p._score))}</b></span>
             <span class="bar"><span style="width:${Math.round((p._score / maxP) * 100)}%;background:${colorMap.get(String(p.server)) || "var(--volcano)"}"></span></span>
           </button>
         </li>`).join("")}</ol>
@@ -1676,8 +1676,8 @@
             ? `<b class="num" title="${esc(partTip)}">${a._rankedCount}</b><span class="sub num" title="${esc(partTip)}">/${a._eligibleCount}${a._joinedAfterCount ? ` · +${a._joinedAfterCount}` : ""}</span>`
             : (a._rankedCount > 0 ? `<b class="num" title="${esc(t("no_roster_srv", { n: a.server }))}">${a._rankedCount}</b><span class="sub">${esc(t("top300_suffix"))}</span>` : `<span class="dim" title="${esc(t("no_roster_srv", { n: a.server }))}">—</span>`);
           const hqCell = a._hq30Total != null
-            ? (a._hq30Total > 0 ? hq30BadgeHtml(30, `${a._hq30Ranked}/${a._hq30Total}`) : `<span class="hq30-zero">—</span>`)
-            : (a._hq30Ranked > 0 ? hq30BadgeHtml(30, String(a._hq30Ranked)) : `<span class="hq30-zero">—</span>`);
+            ? (a._hq30Total > 0 ? hq30CountBadgeHtml(`${a._hq30Ranked}/${a._hq30Total}`) : `<span class="hq30-zero">—</span>`)
+            : (a._hq30Ranked > 0 ? hq30CountBadgeHtml(String(a._hq30Ranked)) : `<span class="hq30-zero">—</span>`);
           return `<tr class="clickable" data-open-a="${esc(a.server)}:${esc(a.alliance_id)}">
             <td style="white-space:nowrap">${rkBadge}</td>
             <td>
@@ -1773,14 +1773,14 @@
             </td>
             <td>
               <span class="name-with-media">${avatarHtml(p, 28)}<span><button type="button" class="row-link">${esc(p.player)}</button> ${roleBadgeHtml(p._role)}<span class="sub">[${esc(p.tag)}] S${esc(p.server)}</span></span></span>
-              <span class="sub sub-row show-sm num">${p._hq >= 30 ? `HQ ${p._hq} · ` : ""}${esc(fmtShort(p._kills))} kills</span>
+              <span class="sub sub-row show-sm num">${p._hq > 0 ? `HQ ${p._hq} · ` : ""}${esc(fmtShort(p._kills))} kills</span>
             </td>
             <td class="r num">
               <b>${esc(fmtShort(p._score))}</b>
               <span class="sub">${p.round1_score || p.round2_score ? `R1 ${esc(fmtShort(p.round1_score || 0))} · R2 ${esc(fmtShort(p.round2_score || 0))}` : ""}</span>
               <span class="inline-bar"><span style="width:${Math.max(2, Math.round((p._score / maxScore) * 100))}%;background:var(--home)"></span></span>
             </td>
-            <td class="r hide-sm">${hq30BadgeHtml(p._hq)}</td>
+            <td class="r num hide-sm">${fmtHq(p._hq)}</td>
             <td class="r num ${powerClass(p._power, "player")}">${esc(fmtShort(p._power))}</td>
             <td class="r num hide-sm">${esc(fmtShort(p._kills))}</td>
           </tr>`;
@@ -2170,7 +2170,7 @@
 
     const participantsRows = a._participants.map(p => `<tr class="clickable" data-open-p="${esc(p.server)}:${esc(p.player_id)}">
       <td><span class="name-with-media">${avatarHtml(p, 24)}<span><b>${esc(p.player)}</b> ${roleBadgeHtml(p._role)}</span></span></td>
-      <td class="r hide-sm">${hq30BadgeHtml(p._hq)}</td>
+      <td class="r num hide-sm">${fmtHq(p._hq)}</td>
       <td class="r num"><b>${esc(fmtShort(p._score))}</b></td>
     </tr>`).join("");
 
@@ -2179,7 +2179,7 @@
       const href = `../roster/?server=${encodeURIComponent(a.server)}&player=${encodeURIComponent(`${a.server}:${m.player_id}`)}`;
       return `<tr class="clickable" onclick="location.href='${esc(href)}'">
         <td><span class="name-with-media">${avatarHtml({ ...m, name: m.name, _rosterMember: m }, 22)}<span><b>${esc(m.name)}</b> ${roleBadgeHtml(m.rank_label)}</span></span></td>
-        <td class="r">${hq30BadgeHtml(mHq)}</td>
+        <td class="r num">${fmtHq(mHq)}</td>
         <td class="r num ${powerClass(m.battle_power, "player")}">${esc(fmtShort(m.battle_power))}</td>
       </tr>`;
     }).join("");
@@ -2193,7 +2193,7 @@
         : "";
       return `<tr class="clickable" onclick="location.href='${esc(href)}'">
         <td><span class="name-with-media">${avatarHtml({ ...m, name: m.name, _rosterMember: m }, 22)}<span><b>${esc(m.name)}</b> ${roleBadgeHtml(m.rank_label)}${playedTag}</span></span></td>
-        <td class="r">${hq30BadgeHtml(mHq)}</td>
+        <td class="r num">${fmtHq(mHq)}</td>
         <td class="r num dim">${esc(fmtDateTime(m.join_time_ms) || "—")}</td>
         <td class="r num ${powerClass(m.battle_power, "player")}">${esc(fmtShort(m.battle_power))}</td>
       </tr>`;
