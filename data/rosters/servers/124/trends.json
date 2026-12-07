@@ -4,14 +4,14 @@
   "snapshots": [
     {
       "date": "2026-12-06",
-      "captured_at_utc": "2026-12-06T14:24:40+00:00",
-      "captured_at_et": "2026-12-06 09:24 AM EST",
-      "total_alliances": 15,
-      "total_members": 1105,
-      "total_power": 42345631578,
-      "total_kills": 348170056,
+      "captured_at_utc": "2026-12-07T00:49:58+00:00",
+      "captured_at_et": "2026-12-06 07:49 PM EST",
+      "total_alliances": 20,
+      "total_members": 1370,
+      "total_power": 45652863426,
+      "total_kills": 354235508,
       "hq30_count": 39,
-      "top10_power": 1318278760,
+      "top10_power": 1346470365,
       "alliances": [
         {
           "union_id": "35146",
@@ -19,9 +19,9 @@
           "name": "KoreanBoss",
           "badge_id": 104,
           "power_rank": 1,
-          "battle_power": 5542446782,
-          "member_count": 96,
-          "total_kills": 65351527,
+          "battle_power": 5641334220,
+          "member_count": 97,
+          "total_kills": 65511431,
           "hq30_count": 25
         },
         {
@@ -30,9 +30,9 @@
           "name": "FearUsSillyEnemy",
           "badge_id": 106,
           "power_rank": 2,
-          "battle_power": 5359721093,
+          "battle_power": 5320067722,
           "member_count": 100,
-          "total_kills": 61943179,
+          "total_kills": 62034430,
           "hq30_count": 3
         },
         {
@@ -41,9 +41,9 @@
           "name": "OlympusKorea",
           "badge_id": 103,
           "power_rank": 3,
-          "battle_power": 4332867203,
+          "battle_power": 4359066480,
           "member_count": 86,
-          "total_kills": 72993300,
+          "total_kills": 72993700,
           "hq30_count": 6
         },
         {
@@ -52,9 +52,9 @@
           "name": "kingsofruin",
           "badge_id": 104,
           "power_rank": 4,
-          "battle_power": 4106893351,
-          "member_count": 87,
-          "total_kills": 27325503,
+          "battle_power": 4090430663,
+          "member_count": 89,
+          "total_kills": 27583792,
           "hq30_count": 0
         },
         {
@@ -63,7 +63,7 @@
           "name": "DEADZONE",
           "badge_id": 102,
           "power_rank": 5,
-          "battle_power": 3906047918,
+          "battle_power": 3955430424,
           "member_count": 86,
           "total_kills": 23431119,
           "hq30_count": 4
@@ -74,7 +74,7 @@
           "name": "Gauri",
           "badge_id": 106,
           "power_rank": 6,
-          "battle_power": 2853668410,
+          "battle_power": 2880242873,
           "member_count": 83,
           "total_kills": 24580909,
           "hq30_count": 0
@@ -85,9 +85,9 @@
           "name": "DOCKS",
           "badge_id": 104,
           "power_rank": 7,
-          "battle_power": 2750900638,
+          "battle_power": 2738376371,
           "member_count": 77,
-          "total_kills": 17070550,
+          "total_kills": 17080114,
           "hq30_count": 1
         },
         {
@@ -96,9 +96,9 @@
           "name": "RebelEliteDivision",
           "badge_id": 106,
           "power_rank": 8,
-          "battle_power": 2424728448,
-          "member_count": 74,
-          "total_kills": 9854737,
+          "battle_power": 2342922268,
+          "member_count": 73,
+          "total_kills": 10085003,
           "hq30_count": 0
         },
         {
@@ -107,9 +107,9 @@
           "name": "TheVanguard",
           "badge_id": 104,
           "power_rank": 9,
-          "battle_power": 2329482270,
-          "member_count": 64,
-          "total_kills": 8799127,
+          "battle_power": 2227355336,
+          "member_count": 62,
+          "total_kills": 8621729,
           "hq30_count": 0
         },
         {
@@ -118,7 +118,7 @@
           "name": "SUPERVIVIENTESKYMOS",
           "badge_id": 102,
           "power_rank": 10,
-          "battle_power": 1706833381,
+          "battle_power": 1693105828,
           "member_count": 77,
           "total_kills": 3818793,
           "hq30_count": 0
@@ -129,9 +129,9 @@
           "name": "POLSKAHUSARIA",
           "badge_id": 101,
           "power_rank": 11,
-          "battle_power": 1667352033,
-          "member_count": 56,
-          "total_kills": 18395809,
+          "battle_power": 1619178483,
+          "member_count": 55,
+          "total_kills": 18309967,
           "hq30_count": 0
         },
         {
@@ -140,9 +140,9 @@
           "name": "SafeHaven",
           "badge_id": 104,
           "power_rank": 12,
-          "battle_power": 1605206486,
+          "battle_power": 1618929858,
           "member_count": 47,
-          "total_kills": 5040070,
+          "total_kills": 5042726,
           "hq30_count": 0
         },
         {
@@ -151,9 +151,9 @@
           "name": "SonsOfAnarcy",
           "badge_id": 101,
           "power_rank": 13,
-          "battle_power": 1512775418,
-          "member_count": 44,
-          "total_kills": 2150157,
+          "battle_power": 1569250069,
+          "member_count": 46,
+          "total_kills": 2329929,
           "hq30_count": 0
         },
         {
@@ -162,9 +162,9 @@
           "name": "ДЕРЕВНЯЖНЕЦОВ",
           "badge_id": 104,
           "power_rank": 14,
-          "battle_power": 1228922315,
-          "member_count": 60,
-          "total_kills": 4127655,
+          "battle_power": 1279051531,
+          "member_count": 63,
+          "total_kills": 4152654,
           "hq30_count": 0
         },
         {
@@ -173,9 +173,64 @@
           "name": "Fúria",
           "badge_id": 106,
           "power_rank": 15,
-          "battle_power": 1017785832,
-          "member_count": 68,
-          "total_kills": 3287621,
+          "battle_power": 1026572768,
+          "member_count": 63,
+          "total_kills": 3281674,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "35263",
+          "tag": "DLDO",
+          "name": "Dildozer",
+          "badge_id": 103,
+          "power_rank": 16,
+          "battle_power": 738650461,
+          "member_count": 89,
+          "total_kills": 1560623,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "35819",
+          "tag": "ZZL",
+          "name": "ЗаразыЗомбиЛенда",
+          "badge_id": 106,
+          "power_rank": 17,
+          "battle_power": 676512221,
+          "member_count": 34,
+          "total_kills": 2084637,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "66948",
+          "tag": "lfl",
+          "name": "littlefrenchleague",
+          "badge_id": 101,
+          "power_rank": 18,
+          "battle_power": 628635164,
+          "member_count": 27,
+          "total_kills": 618801,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "35198",
+          "tag": "CCT",
+          "name": "CCTVB",
+          "badge_id": 106,
+          "power_rank": 19,
+          "battle_power": 626448867,
+          "member_count": 56,
+          "total_kills": 564223,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "36366",
+          "tag": "MUJI",
+          "name": "무지성연맹",
+          "badge_id": 104,
+          "power_rank": 20,
+          "battle_power": 621301819,
+          "member_count": 60,
+          "total_kills": 549254,
           "hq30_count": 0
         }
       ]
