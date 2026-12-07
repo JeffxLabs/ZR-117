@@ -2761,10 +2761,13 @@
     document.getElementById("pageTitle").textContent = t("all_servers_title");
     const totAlliances = allServers.reduce((a, s) => a + Number(s.total_alliances || 0), 0);
     const totPlayers = allServers.reduce((a, s) => a + Number(s.total_members || 0), 0);
-    const topPerSrv = Math.max(0, ...allServers.map(s => Number(s.total_alliances || 0)));
+    const alCounts = allServers.map(s => Number(s.total_alliances || 0)).filter(n => n > 0);
+    const minPerSrv = alCounts.length ? Math.min(...alCounts) : 0;
+    const maxPerSrv = alCounts.length ? Math.max(...alCounts) : 0;
+    const scopeLabelN = maxPerSrv ? (minPerSrv === maxPerSrv ? fmt(maxPerSrv) : `${fmt(minPerSrv)}–${fmt(maxPerSrv)}`) : "";
     document.getElementById("serverMeta").innerHTML = `
       <span class="pill pill-home">${esc(t("servers_n", { n: fmt(allServers.length) }))}</span>
-      ${topPerSrv ? `<span class="pill">${esc(t("scope_top_alliances", { n: fmt(topPerSrv) }))}</span>` : ""}
+      ${scopeLabelN ? `<span class="pill">${esc(t("scope_top_alliances", { n: scopeLabelN }))}</span>` : ""}
       <span class="pill">${esc(t("alliances_n", { n: fmt(totAlliances) }))} · ${esc(t("players_n", { n: fmt(totPlayers) }))}</span>
       ${state.catalog?.updated_at_et ? `<span class="pill">${esc(t("captured_at", { time: state.catalog.updated_at_et }))}</span>` : ""}
     `;
@@ -2943,7 +2946,7 @@
       <div class="card section" style="padding:0;">
         <div style="padding:14px 16px 8px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;">
           <h2 style="margin:0;">${esc(t("matrix_title"))}</h2>
-          <span class="dim" style="font-size:12px;">${topPerSrv ? `${esc(t("scope_top_alliances_note", { n: fmt(topPerSrv) }))} · ` : ""}${esc(t("matrix_hint"))}</span>
+          <span class="dim" style="font-size:12px;">${scopeLabelN ? `${esc(t("scope_top_alliances_note", { n: scopeLabelN }).replace(/[.。]$/, ""))} · ` : ""}${esc(t("matrix_hint"))}</span>
         </div>
         <div class="table-wrap" style="border:0;"><table>
           <thead><tr>
@@ -2961,7 +2964,7 @@
             const top10Pct = s._mSum ? ((Number(s.top10_power || 0) / s._mSum) * 100).toFixed(1) : "0.0";
             return `<tr class="clickable" data-open-srv="${esc(s._sid)}">
               <td>
-                <span class="name-with-media"><i style="width:9px;height:9px;border-radius:50%;background:${s._color};display:inline-block;flex:none;"></i><span><button type="button" class="row-link">S${esc(s._sid)}</button><span class="sub">${esc(s.latest_date || "")}</span></span></span>
+                <span class="name-with-media"><i style="width:9px;height:9px;border-radius:50%;background:${s._color};display:inline-block;flex:none;"></i><span><button type="button" class="row-link">S${esc(s._sid)}</button><span class="sub">${esc(s.latest_date || "")}${s.total_alliances ? ` · ${esc(t("alliances_n", { n: fmt(s.total_alliances) }))}` : ""}</span></span></span>
                 <span class="sub sub-row show-sm num">${esc(t("col_top10"))} ${esc(fmtShort(s.top10_power))} · HQ30+ ${fmt(s.hq30_count)}</span>
               </td>
               <td class="r num">
