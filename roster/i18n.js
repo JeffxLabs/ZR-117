@@ -231,7 +231,16 @@ window.ROSTER_I18N = {
     sortable_desc: "Sortable",
     sorted_announcement: "Sorted by {col}, {dir}, {n} rows",
     sort_asc: "ascending",
-    sort_desc: "descending"
+    sort_desc: "descending",
+    tlayout_grid: "Grid",
+    tlayout_lines: "Lines",
+    btn_fastest5: "Fastest 5",
+    btn_s117_peers: "S117 + Peers",
+    reset_zoom: "Reset zoom",
+    trends_grid_note: "Shared vertical scale across all cards for direct slope & magnitude comparison · Hover points for details · Click any card to inspect its roster.",
+    trends_lines_note: "Hover chart to spotlight the nearest server · Drag vertically to zoom into crowded lines · Click to pin spotlight · Click a right-edge label to open roster.",
+    tip_nearby: "Nearby on {date}",
+    tip_drag_zoom: "Drag vertically to zoom · Click to pin"
   },
   fr: {
     skip_to_content: "Aller au contenu",
@@ -465,7 +474,16 @@ window.ROSTER_I18N = {
     sortable_desc: "Triable",
     sorted_announcement: "Trié par {col}, {dir}, {n} lignes",
     sort_asc: "croissant",
-    sort_desc: "décroissant"
+    sort_desc: "décroissant",
+    tlayout_grid: "Grille",
+    tlayout_lines: "Courbes",
+    btn_fastest5: "Top 5 croiss.",
+    btn_s117_peers: "S117 + Pairs",
+    reset_zoom: "Réinitialiser zoom",
+    trends_grid_note: "Échelle verticale partagée entre toutes les cartes pour comparer pentes et niveaux · Survolez les points · Cliquez sur une carte pour ouvrir l'effectif.",
+    trends_lines_note: "Survolez le graphique pour cibler le serveur le plus proche · Glissez verticalement pour zoomer · Cliquez pour épingler · Cliquez sur un label pour ouvrir.",
+    tip_nearby: "Proches le {date}",
+    tip_drag_zoom: "Glisser verticalement pour zoomer · Cliquer pour épingler"
   },
   ru: {
     skip_to_content: "Перейти к содержимому",
@@ -699,7 +717,16 @@ window.ROSTER_I18N = {
     sortable_desc: "Сортируемый",
     sorted_announcement: "Отсортировано: {col}, {dir}, {n} строк",
     sort_asc: "по возрастанию",
-    sort_desc: "по убыванию"
+    sort_desc: "по убыванию",
+    tlayout_grid: "Сетка",
+    tlayout_lines: "Линии",
+    btn_fastest5: "Топ-5 роста",
+    btn_s117_peers: "S117 + равные",
+    reset_zoom: "Сбросить зум",
+    trends_grid_note: "Единая вертикальная шкала на всех карточках для прямого сравнения темпа и уровня · Наведите на точку для деталей · Нажмите на карточку.",
+    trends_lines_note: "Наведите на график для выделения ближайшего сервера · Потяните по вертикали для зума · Нажмите, чтобы закрепить · Нажмите на метку справа.",
+    tip_nearby: "Рядом на {date}",
+    tip_drag_zoom: "Потяните по вертикали для зума · Клик — закрепить"
   },
   tr: {
     skip_to_content: "İçeriğe geç",
@@ -933,7 +960,16 @@ window.ROSTER_I18N = {
     sortable_desc: "Sıralanabilir",
     sorted_announcement: "{col} sütununa göre {dir} sıralandı, {n} satır",
     sort_asc: "artan",
-    sort_desc: "azalan"
+    sort_desc: "azalan",
+    tlayout_grid: "Izgara",
+    tlayout_lines: "Çizgiler",
+    btn_fastest5: "En Hızlı 5",
+    btn_s117_peers: "S117 + Rakipler",
+    reset_zoom: "Yakınlaştırmayı sıfırla",
+    trends_grid_note: "Eğim ve büyüklüğü doğrudan kıyaslamak için tüm kartlarda ortak dikey ölçek · Ayrıntı için noktalara gelin · Kadro için karta tıklayın.",
+    trends_lines_note: "En yakın sunucuyu vurgulamak için üzerine gelin · Yakınlaştırmak için dikey sürükleyin · Sabitlemek için tıklayın · Açmak için sağ etikete tıklayın.",
+    tip_nearby: "{date} yakınındakiler",
+    tip_drag_zoom: "Yakınlaştırmak için dikey sürükle · Sabitlemek için tıkla"
   },
   pl: {
     skip_to_content: "Przejdź do treści",
@@ -1167,7 +1203,16 @@ window.ROSTER_I18N = {
     sortable_desc: "Możliwość sortowania",
     sorted_announcement: "Posortowano wg {col}, {dir}, {n} wierszy",
     sort_asc: "rosnąco",
-    sort_desc: "malejąco"
+    sort_desc: "malejąco",
+    tlayout_grid: "Siatka",
+    tlayout_lines: "Linie",
+    btn_fastest5: "Top 5 wzrostu",
+    btn_s117_peers: "S117 + rywale",
+    reset_zoom: "Resetuj zoom",
+    trends_grid_note: "Wspólna skala pionowa na wszystkich kartach ułatwia porównanie tempa i poziomu · Najedź na punkty · Kliknij kartę, aby otworzyć skład.",
+    trends_lines_note: "Najedź na wykres, by wyróżnić najbliższy serwer · Przeciągnij pionowo, by przybliżyć · Kliknij, by przypiąć · Kliknij etykietę po prawej.",
+    tip_nearby: "W pobliżu ({date})",
+    tip_drag_zoom: "Przeciągnij w pionie, by przybliżyć · Kliknij, by przypiąć"
   },
   es: {
     skip_to_content: "Saltar al contenido",
@@ -1401,7 +1446,16 @@ window.ROSTER_I18N = {
     sortable_desc: "Ordenable",
     sorted_announcement: "Ordenado por {col}, {dir}, {n} filas",
     sort_asc: "ascendente",
-    sort_desc: "descendente"
+    sort_desc: "descendente",
+    tlayout_grid: "Cuadrícula",
+    tlayout_lines: "Líneas",
+    btn_fastest5: "Top 5 crec.",
+    btn_s117_peers: "S117 + pares",
+    reset_zoom: "Restablecer zoom",
+    trends_grid_note: "Escala vertical compartida en todas las tarjetas para comparar pendiente y magnitud · Pasa sobre los puntos · Haz clic en una tarjeta para abrir.",
+    trends_lines_note: "Pasa sobre el gráfico para destacar el servidor más cercano · Arrastra verticalmente para hacer zoom · Clic para fijar · Clic en etiqueta derecha para abrir.",
+    tip_nearby: "Cercanos el {date}",
+    tip_drag_zoom: "Arrastra en vertical para zoom · Clic para fijar"
   },
   pt: {
     skip_to_content: "Ir para o conteúdo",
@@ -1635,7 +1689,16 @@ window.ROSTER_I18N = {
     sortable_desc: "Ordenável",
     sorted_announcement: "Ordenado por {col}, {dir}, {n} linhas",
     sort_asc: "crescente",
-    sort_desc: "decrescente"
+    sort_desc: "decrescente",
+    tlayout_grid: "Grade",
+    tlayout_lines: "Linhas",
+    btn_fastest5: "Top 5 cresc.",
+    btn_s117_peers: "S117 + pares",
+    reset_zoom: "Redefinir zoom",
+    trends_grid_note: "Escala vertical compartilhada entre todos os cards para comparar inclinação e nível · Passe nos pontos · Clique no card para abrir.",
+    trends_lines_note: "Passe no gráfico para destacar o servidor mais próximo · Arraste na vertical para dar zoom · Clique para fixar · Clique no rótulo à direita para abrir.",
+    tip_nearby: "Próximos em {date}",
+    tip_drag_zoom: "Arraste na vertical para zoom · Clique para fixar"
   },
   de: {
     skip_to_content: "Zum Inhalt springen",
@@ -1869,7 +1932,16 @@ window.ROSTER_I18N = {
     sortable_desc: "Sortierbar",
     sorted_announcement: "Sortiert nach {col}, {dir}, {n} Zeilen",
     sort_asc: "aufsteigend",
-    sort_desc: "absteigend"
+    sort_desc: "absteigend",
+    tlayout_grid: "Raster",
+    tlayout_lines: "Linien",
+    btn_fastest5: "Schnellste 5",
+    btn_s117_peers: "S117 + Nachbarn",
+    reset_zoom: "Zoom zurücksetzen",
+    trends_grid_note: "Gemeinsame vertikale Skala über alle Karten für direkten Steigungs- und Größenvergleich · Punkte hovern · Karte anklicken zum Öffnen.",
+    trends_lines_note: "Zum Hervorheben über das Diagramm fahren · Vertikal ziehen zum Zoomen · Klicken zum Fixieren · Rechtes Label anklicken zum Öffnen.",
+    tip_nearby: "Nahe am {date}",
+    tip_drag_zoom: "Vertikal ziehen für Zoom · Klicken zum Fixieren"
   },
   ko: {
     skip_to_content: "본문으로 건너뛰기",
@@ -2103,7 +2175,16 @@ window.ROSTER_I18N = {
     sortable_desc: "정렬 가능",
     sorted_announcement: "{col} 기준 {dir} 정렬, {n}행",
     sort_asc: "오름차순",
-    sort_desc: "내림차순"
+    sort_desc: "내림차순",
+    tlayout_grid: "그리드",
+    tlayout_lines: "선형",
+    btn_fastest5: "성장 Top 5",
+    btn_s117_peers: "S117 + 인접",
+    reset_zoom: "확대 초기화",
+    trends_grid_note: "모든 카드에 동일한 세로 축을 적용해 기울기와 규모를 직접 비교합니다 · 포인트에 마우스를 올리면 상세 표시 · 카드를 클릭하면 로스터가 열립니다.",
+    trends_lines_note: "차트 위에 마우스를 올리면 가장 가까운 서버 강조 · 세로 드래그로 겹친 구간 확대 · 클릭해 고정 · 오른쪽 라벨 클릭 시 로스터 열기.",
+    tip_nearby: "{date} 인접 서버",
+    tip_drag_zoom: "세로 드래그로 확대 · 클릭해 고정"
   },
   zh: {
     skip_to_content: "跳到主要内容",
@@ -2337,7 +2418,16 @@ window.ROSTER_I18N = {
     sortable_desc: "可排序",
     sorted_announcement: "已按{col}{dir}排序，共 {n} 行",
     sort_asc: "升序",
-    sort_desc: "降序"
+    sort_desc: "降序",
+    tlayout_grid: "网格",
+    tlayout_lines: "折线",
+    btn_fastest5: "增长前 5",
+    btn_s117_peers: "S117 + 同梯队",
+    reset_zoom: "重置缩放",
+    trends_grid_note: "所有卡片共用同一纵轴刻度，直观对比斜率与体量 · 悬停数据点查看详情 · 点击卡片打开阵容。",
+    trends_lines_note: "悬停图表高亮最近服务器 · 纵向拖拽放大密集区域 · 点击锁定高亮 · 点击右侧标签打开服务器。",
+    tip_nearby: "{date} 相近服务器",
+    tip_drag_zoom: "纵向拖拽缩放 · 点击锁定"
   },
   th: {
     skip_to_content: "ข้ามไปยังเนื้อหา",
@@ -2571,7 +2661,16 @@ window.ROSTER_I18N = {
     sortable_desc: "เรียงลำดับได้",
     sorted_announcement: "เรียงตาม {col} {dir} จำนวน {n} แถว",
     sort_asc: "น้อยไปมาก",
-    sort_desc: "มากไปน้อย"
+    sort_desc: "มากไปน้อย",
+    tlayout_grid: "ตารางการ์ด",
+    tlayout_lines: "กราฟเส้น",
+    btn_fastest5: "โตเร็วสุด 5",
+    btn_s117_peers: "S117 + ใกล้เคียง",
+    reset_zoom: "รีเซ็ตซูม",
+    trends_grid_note: "ใช้สเกลแนวตั้งเดียวกันทุกการ์ดเพื่อเทียบความชันและขนาดโดยตรง · ชี้จุดเพื่อดูรายละเอียด · คลิกการ์ดเพื่อเปิดรายชื่อ",
+    trends_lines_note: "ชี้บนกราฟเพื่อเน้นเซิร์ฟเวอร์ที่ใกล้ที่สุด · ลากแนวตั้งเพื่อซูมช่วงที่ซ้อนกัน · คลิกเพื่อปักหมุด · คลิกป้ายด้านขวาเพื่อเปิด",
+    tip_nearby: "ใกล้เคียงวันที่ {date}",
+    tip_drag_zoom: "ลากแนวตั้งเพื่อซูม · คลิกเพื่อปักหมุด"
   }
 };
 

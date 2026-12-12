@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="./i18n.js?v=4"></script>
+  <script src="./i18n.js?v=5"></script>
   <style>
     @font-face {
       font-family: 'Noto Sans Thai'; font-style: normal; font-weight: 400 700; font-display: swap;
@@ -563,13 +563,41 @@
     .chip-action-btn { min-height: 30px; padding: 0 10px; font-size: 12px; }
 
     .chart .trend-series { transition: opacity .12s; }
-    .chart svg.has-spotlight .trend-series { opacity: .16; }
+    .chart svg.has-spotlight .trend-series { opacity: .12; }
     .chart svg.has-spotlight .trend-series.is-spotlight { opacity: 1; }
-    .chart svg.has-spotlight .trend-series.is-spotlight path.trend-line { stroke-width: 3.3; }
+    .chart svg.has-spotlight .trend-series.is-spotlight path.trend-line { stroke-width: 3.4; }
+    .chart .trend-lbl-item { cursor: pointer; transition: opacity .12s; }
+    .chart svg.has-spotlight .trend-lbl-item { opacity: .22; }
+    .chart svg.has-spotlight .trend-lbl-item.is-spotlight { opacity: 1; font-weight: 800; }
+    .chart .trend-leader { stroke-dasharray: 2 2; stroke-opacity: .45; stroke-width: 1; pointer-events: none; }
     .chart .trend-crosshair { stroke: var(--line-3); stroke-dasharray: 3 3; stroke-width: 1; pointer-events: none; }
+    .chart .zoom-brush { fill: var(--home); fill-opacity: .16; stroke: var(--home-ink); stroke-dasharray: 3 3; stroke-width: 1.2; pointer-events: none; }
+    .chart .plot-overlay { fill: transparent; cursor: crosshair; touch-action: pan-y; }
     .chart .traj-group { cursor: pointer; transition: opacity .12s; }
     .chart svg.has-spotlight .traj-group { opacity: .15; }
     .chart svg.has-spotlight .traj-group.is-spotlight { opacity: 1; }
+
+    /* Small Multiples Grid for All-Servers Trends */
+    .sm-grid { display: grid; gap: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 980px) { .sm-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 680px) { .sm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 360px) { .sm-grid { grid-template-columns: 1fr; } }
+    .sm-card {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 9px;
+      padding: 10px 11px 9px; display: grid; gap: 6px; min-width: 0;
+      cursor: pointer; text-align: left; transition: border-color .14s, background .14s;
+    }
+    .sm-card:hover { border-color: var(--line-3); background: var(--surface-2); }
+    .sm-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; min-width: 0; }
+    .sm-srv { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; font-size: 13px; color: var(--text); white-space: nowrap; }
+    .sm-srv i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    .sm-vals { text-align: right; min-width: 0; }
+    .sm-val { display: block; font-size: 13px; font-weight: 700; line-height: 1.2; }
+    .sm-delta { display: block; font-size: 11px; font-weight: 650; line-height: 1.2; }
+    .sm-svg { display: block; width: 100%; height: 74px; overflow: visible; }
+    .sm-foot { display: flex; justify-content: space-between; gap: 6px; font-size: 11px; color: var(--text-3); white-space: nowrap; overflow: hidden; }
+    .sm-foot span { overflow: hidden; text-overflow: ellipsis; }
+    @media (max-width: 520px) { .sm-foot span:first-child { display: none; } }
     .legend-btn {
       background: none; border: 1px solid transparent; border-radius: 6px;
       padding: 2px 7px; cursor: pointer; display: inline-flex; align-items: center;
@@ -1037,6 +1065,8 @@
     matrixDir: "desc",
     allTrendMetric: "total_power",
     allTrendMode: "raw",       // "raw" | "pct" | "rel" | "delta"
+    allTrendLayout: "auto",    // "auto" | "grid" | "lines"
+    allTrendZoomY: null,       // null | [lo, hi]
     allTrendSelectedDates: null, // null = smart common dates; Set<string> = explicit
     allTrendMatchScope: false,
     allTrendSpotlight: "",
@@ -3340,36 +3370,17 @@
     });
   }
 
-  function drawAllServersTrendsSvg(container, servers, activeDates, metricKey, mode, opts = {}) {
-    if (!container) return;
-    if (!servers.length) {
-      container.innerHTML = `<div class="dim" style="padding:28px 0;text-align:center;">${esc(t("need_server_selected"))}</div>`;
-      return;
-    }
-    if (!activeDates.length) {
-      container.innerHTML = `<div class="dim" style="padding:28px 0;text-align:center;">${esc(t("need_update_selected"))}</div>`;
-      return;
-    }
+  function computeTrendSeries(servers, activeDates, metricKey, effMode) {
     const cfg = ALL_TREND_METRICS[metricKey] || ALL_TREND_METRICS.total_power;
-    const effMode = (cfg.noPct && (mode === "pct" || mode === "rel")) ? "raw" : mode;
-    const cw = Math.max(300, container.clientWidth || 680);
-    const W = cw, H = cw < 460 ? 250 : 300;
-    const padL = cw < 460 ? 52 : 62, padR = 46, padT = 20, padB = 30;
-
-    // Cross-server date average for "rel" mode
     const dateAvg = new Map();
-    if (effMode === "rel") {
-      for (const d of activeDates) {
-        const vals = servers.map(s => s.snapByDate.get(d)).filter(Boolean).map(sn => Number(sn[metricKey] || 0));
-        dateAvg.set(d, vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 1);
-      }
+    for (const d of activeDates) {
+      const vals = servers.map(s => s.snapByDate.get(d)).filter(Boolean).map(sn => Number(sn[metricKey] || 0));
+      dateAvg.set(d, vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 1);
     }
-
     const parseTs = d => {
       const [y, m, day] = String(d).split("-").map(Number);
       return Date.UTC(y, m - 1, day);
     };
-
     const series = servers.map(s => {
       if (!s.snaps.length) return null;
       const baseRaw = Number(s.snaps[0][metricKey] || 0);
@@ -3390,19 +3401,9 @@
     }).filter(Boolean);
 
     const allVals = series.flatMap(x => x.pts.map(p => p.val));
-    if (!allVals.length) {
-      container.innerHTML = `<div class="dim" style="padding:24px 0;text-align:center;">${esc(t("no_matches"))}</div>`;
-      return;
-    }
-
-    const tsList = activeDates.map(parseTs);
-    const tsMin = Math.min(...tsList), tsMax = Math.max(...tsList);
-    const xForTs = ts => tsMax === tsMin
-      ? padL + (W - padL - padR) / 2
-      : padL + ((ts - tsMin) / (tsMax - tsMin)) * (W - padL - padR);
-
     const invertY = effMode === "raw" && !!cfg.invert;
-    let minV = Math.min(...allVals), maxV = Math.max(...allVals);
+    let minV = allVals.length ? Math.min(...allVals) : 0;
+    let maxV = allVals.length ? Math.max(...allVals) : 1;
     if (effMode === "pct" || effMode === "rel" || effMode === "delta") {
       minV = Math.min(0, minV);
       maxV = Math.max(0, maxV);
@@ -3417,25 +3418,182 @@
         minV = Math.max(1, minV - 0.5);
         maxV = maxV + 0.5;
       } else {
-        minV = (effMode === "raw" && minV >= 0) ? Math.max(0, minV - span * 0.1) : minV - span * 0.1;
-        maxV = maxV + span * 0.1;
+        minV = (effMode === "raw" && minV >= 0) ? Math.max(0, minV - span * 0.04) : minV - span * 0.05;
+        maxV = maxV + span * 0.05;
       }
     }
+    return { cfg, invertY, dateAvg, parseTs, series, allVals, minV, maxV };
+  }
 
+  function renderAllServersTrendsGrid(container, servers, activeDates, metricKey, effMode, opts = {}) {
+    if (!container) return;
+    if (!servers.length) {
+      container.innerHTML = `<div class="dim" style="padding:28px 0;text-align:center;">${esc(t("need_server_selected"))}</div>`;
+      return;
+    }
+    if (!activeDates.length) {
+      container.innerHTML = `<div class="dim" style="padding:28px 0;text-align:center;">${esc(t("need_update_selected"))}</div>`;
+      return;
+    }
+    const { cfg, invertY, dateAvg, parseTs, series, allVals, minV, maxV } = computeTrendSeries(servers, activeDates, metricKey, effMode);
+    if (!allVals.length) {
+      container.innerHTML = `<div class="dim" style="padding:24px 0;text-align:center;">${esc(t("no_matches"))}</div>`;
+      return;
+    }
+
+    const sorted = series.slice().sort((a, b) => {
+      const ap = a.pts[a.pts.length - 1], bp = b.pts[b.pts.length - 1];
+      if (effMode === "pct" || effMode === "delta") return bp.val - ap.val || Number(a.s._sid) - Number(b.s._sid);
+      return (cfg.invert ? (ap.raw - bp.raw) : (bp.raw - ap.raw)) || Number(a.s._sid) - Number(b.s._sid);
+    });
+
+    const tsList = activeDates.map(parseTs);
+    const tsMin = Math.min(...tsList), tsMax = Math.max(...tsList);
+    const W = 220, H = 74, padL = 8, padR = 8, padT = 8, padB = 8;
+    const xForTs = ts => tsMax === tsMin
+      ? W / 2
+      : padL + ((ts - tsMin) / (tsMax - tsMin)) * (W - padL - padR);
     const yFor = v => {
       const norm = (v - minV) / Math.max(1e-9, maxV - minV);
       return padT + (invertY ? norm : 1 - norm) * (H - padT - padB);
     };
 
+    const lastDate = activeDates[activeDates.length - 1];
+    const refVal = (effMode === "pct" || effMode === "rel" || effMode === "delta") ? 0 : dateAvg.get(lastDate);
+    const refInRange = refVal != null && refVal >= minV && refVal <= maxV;
+    const refY = refInRange ? yFor(refVal).toFixed(1) : null;
+
+    container.innerHTML = `<div class="sm-grid">${sorted.map(({ s, pts }) => {
+      const first = pts[0], last = pts[pts.length - 1];
+      const st = serverDeltaStat(s, metricKey);
+      const valStr = cfg.fmt(last.raw);
+      let deltaStr = "—", dCls = "flat";
+      if (st.valid) {
+        dCls = st.goodDelta > 0 ? "up" : st.goodDelta < 0 ? "down" : "flat";
+        if (effMode === "pct" && st.pctDelta != null) deltaStr = fmtSignedPct(st.pctDelta);
+        else if (effMode === "rel") deltaStr = fmtSignedPct(last.val);
+        else {
+          const dVal = cfg.isPctPoint ? Number(st.rawDelta.toFixed(1)) : Math.round(st.rawDelta);
+          deltaStr = cfg.deltaFmt(dVal) + (st.pctDelta != null ? ` (${fmtSignedPct(st.pctDelta)})` : "");
+        }
+      } else if (effMode === "rel") {
+        deltaStr = fmtSignedPct(last.val);
+      }
+
+      const rkSt = serverDeltaStat(s, "power_rank");
+      const rkBadge = (metricKey === "power_rank" && rkSt.valid)
+        ? (rkSt.goodDelta > 0 ? `<span class="rank-shift up">▲${Math.round(rkSt.goodDelta)}</span>` : rkSt.goodDelta < 0 ? `<span class="rank-shift down">▼${Math.abs(Math.round(rkSt.goodDelta))}</span>` : "")
+        : "";
+
+      const coords = pts.map(p => ({ x: xForTs(p.ts), y: yFor(p.val), p }));
+      const linePath = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
+      const baseLineY = H - padB;
+      const areaPts = coords.length > 1
+        ? `${coords[0].x.toFixed(1)},${baseLineY} ${coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ")} ${coords[coords.length - 1].x.toFixed(1)},${baseLineY}`
+        : "";
+      const dotsSvg = coords.map(({ x, y, p }) => {
+        const stepBit = p.prevRaw != null
+          ? (() => {
+              const sd = p.raw - p.prevRaw;
+              const good = cfg.invert ? -sd : sd;
+              const cls = good > 0 ? "up" : good < 0 ? "down" : "flat";
+              return ` <span class="delta ${cls}">(${esc(cfg.deltaFmt(cfg.isPctPoint ? Number(sd.toFixed(1)) : Math.round(sd)))})</span>`;
+            })()
+          : "";
+        const scopeBit = (opts.hasMixedScope && !opts.scopeN) ? ` · ${p.snap.raw_alliances}al` : "";
+        const tip = `<b>S${esc(s._sid)} · ${esc(p.date)}</b><br>${esc(cfg.label())}: <b class="num">${esc(cfg.fmt(p.raw))}</b>${stepBit}${scopeBit ? `<br><span class="dim">${esc(scopeBit.slice(3))}</span>` : ""}`;
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${coords.length === 1 ? 4 : 3}" fill="${s._color}" stroke="var(--bg)" stroke-width="1.4"/><circle class="hit sm-hit" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" data-tip="${esc(tip)}"/>`;
+      }).join("");
+
+      const footDates = pts.length >= 2 ? `${first.date.slice(5)} → ${last.date.slice(5)}` : last.date;
+      const footVals = pts.length >= 2 ? `${cfg.fmt(first.raw)} → ${valStr}` : valStr;
+
+      return `<div class="sm-card" role="button" tabindex="0" data-open-srv="${esc(s._sid)}" aria-label="S${esc(s._sid)} ${esc(valStr)} ${esc(deltaStr)}">
+        <div class="sm-head">
+          <span class="sm-srv"><i style="background:${s._color}"></i><span>S${esc(s._sid)}</span>${rkBadge}</span>
+          <span class="sm-vals num">
+            <span class="sm-val">${esc(valStr)}</span>
+            <span class="sm-delta delta ${dCls}">${esc(deltaStr)}</span>
+          </span>
+        </div>
+        <svg class="sm-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
+          ${refY ? `<line class="avg-line" x1="${padL}" y1="${refY}" x2="${W - padR}" y2="${refY}" stroke-opacity="0.7"/>` : ""}
+          ${areaPts ? `<polygon points="${areaPts}" fill="${s._color}" fill-opacity="0.13"/>` : ""}
+          ${coords.length > 1 ? `<path d="${linePath}" fill="none" stroke="${s._color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>` : ""}
+          ${dotsSvg}
+        </svg>
+        <div class="sm-foot num"><span>${esc(footDates)}</span><span>${esc(footVals)}</span></div>
+      </div>`;
+    }).join("")}</div>`;
+
+    container.querySelectorAll(".sm-card").forEach(card => {
+      card.addEventListener("click", () => openServerFromAll(card.dataset.openSrv));
+      card.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openServerFromAll(card.dataset.openSrv);
+        }
+      });
+    });
+    container.querySelectorAll(".sm-hit").forEach(h => {
+      h.addEventListener("mouseenter", e => showTip(h.dataset.tip, e.clientX, e.clientY));
+      h.addEventListener("mousemove", e => showTip(h.dataset.tip, e.clientX, e.clientY));
+      h.addEventListener("mouseleave", hideTip);
+      h.addEventListener("click", e => { e.stopPropagation(); showTip(h.dataset.tip, e.clientX, e.clientY); });
+    });
+  }
+
+  function drawAllServersTrendsSvg(container, servers, activeDates, metricKey, mode, opts = {}) {
+    if (!container) return;
+    if (!servers.length) {
+      container.innerHTML = `<div class="dim" style="padding:28px 0;text-align:center;">${esc(t("need_server_selected"))}</div>`;
+      return;
+    }
+    if (!activeDates.length) {
+      container.innerHTML = `<div class="dim" style="padding:28px 0;text-align:center;">${esc(t("need_update_selected"))}</div>`;
+      return;
+    }
+    const cfg = ALL_TREND_METRICS[metricKey] || ALL_TREND_METRICS.total_power;
+    const effMode = (cfg.noPct && (mode === "pct" || mode === "rel")) ? "raw" : mode;
+    const cw = Math.max(300, container.clientWidth || 680);
+    const W = cw;
+    const H = servers.length > 8 ? (cw < 460 ? 360 : 460) : (cw < 460 ? 260 : 320);
+    const padL = cw < 460 ? 52 : 62, padR = cw < 520 ? 48 : 106, padT = 20, padB = 30;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+
+    const computed = computeTrendSeries(servers, activeDates, metricKey, effMode);
+    const { invertY, parseTs, series, allVals } = computed;
+    if (!allVals.length) {
+      container.innerHTML = `<div class="dim" style="padding:24px 0;text-align:center;">${esc(t("no_matches"))}</div>`;
+      return;
+    }
+
+    let minV = computed.minV, maxV = computed.maxV;
+    if (Array.isArray(opts.zoomY) && opts.zoomY.length === 2 && opts.zoomY[1] > opts.zoomY[0]) {
+      minV = opts.zoomY[0];
+      maxV = opts.zoomY[1];
+    }
+
+    const tsList = activeDates.map(parseTs);
+    const tsMin = Math.min(...tsList), tsMax = Math.max(...tsList);
+    const xForTs = ts => tsMax === tsMin
+      ? padL + plotW / 2
+      : padL + ((ts - tsMin) / (tsMax - tsMin)) * plotW;
+
+    const yFor = v => {
+      const norm = (v - minV) / Math.max(1e-9, maxV - minV);
+      return padT + (invertY ? norm : 1 - norm) * plotH;
+    };
+
     const yTicks = invertY
       ? (() => {
           const lo = Math.max(1, Math.round(minV)), hi = Math.max(lo + 1, Math.round(maxV));
-          const mid = Math.round((lo + hi) / 2);
-          return [...new Set([lo, mid, hi])];
+          const steps = Math.min(4, hi - lo);
+          const out = [];
+          for (let i = 0; i <= steps; i++) out.push(Math.round(lo + (i / steps) * (hi - lo)));
+          return [...new Set(out)];
         })()
-      : (minV < 0 && maxV > 0)
-        ? [minV, 0, maxV]
-        : [minV, (minV + maxV) / 2, maxV];
+      : [0, 0.25, 0.5, 0.75, 1].map(f => minV + f * (maxV - minV));
 
     const fmtY = v => {
       if (effMode === "pct" || effMode === "rel") return fmtSignedPct(v, Math.abs(maxV - minV) < 10 ? 1 : 0);
@@ -3449,7 +3607,11 @@
       return `<line class="${isZero ? "avg-line" : "grid-line"}" x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}"/><text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end">${esc(fmtY(v))}</text>`;
     }).join("");
 
-    if (effMode === "rel") {
+    if ((effMode === "pct" || effMode === "rel" || effMode === "delta") && minV < 0 && maxV > 0 && !yTicks.some(v => Math.abs(v) < 1e-6)) {
+      const zy = yFor(0).toFixed(1);
+      gridSvg += `<line class="avg-line" x1="${padL}" y1="${zy}" x2="${W - padR}" y2="${zy}"/>`;
+    }
+    if (effMode === "rel" && minV <= 0 && maxV >= 0) {
       gridSvg += `<text class="iso-lbl" x="${padL + 4}" y="${(yFor(0) - 4).toFixed(1)}">${esc(t("avg_line_lbl"))}</text>`;
     }
 
@@ -3474,14 +3636,26 @@
       return `<line class="grid-line" x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${H - padB}" stroke-opacity="0.45"/><text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="${anchor}">${esc(shortD)}</text>`;
     }).join("");
 
-    // Right-edge server labels with bidirectional collision avoidance
-    const plotH = H - padT - padB;
-    const minLblY = padT + 9, maxLblY = H - padB - 2;
-    const minStep = Math.min(13, Math.max(9.5, plotH / Math.max(1, series.length)));
-    const endLabels = series.map(({ s, pts }) => {
+    // Right-edge server labels for endpoints visible in current Y window
+    const valSpan = Math.max(1e-9, maxV - minV);
+    const inViewLabels = series.map(({ s, pts }) => {
       const last = pts[pts.length - 1];
-      return { sid: s._sid, color: s._color, x: xForTs(last.ts) + 7, y: Math.max(minLblY, Math.min(maxLblY, yFor(last.val) + 3.5)) };
-    }).sort((a, b) => a.y - b.y);
+      return { s, last, endX: xForTs(last.ts), endY: yFor(last.val), val: last.val };
+    }).filter(x => x.val >= minV - valSpan * 0.04 && x.val <= maxV + valSpan * 0.04);
+
+    const minLblY = padT + 10, maxLblY = H - padB - 2;
+    const minStep = Math.min(18, Math.max(11.5, plotH / Math.max(1, inViewLabels.length)));
+    const endLabels = inViewLabels.map(({ s, last, endX, endY }) => ({
+      sid: s._sid,
+      color: s._color,
+      endX,
+      endY: Math.max(padT, Math.min(H - padB, endY)),
+      x: endX + 8,
+      y: Math.max(minLblY, Math.min(maxLblY, endY + 3.5)),
+      txt: cw >= 520
+        ? `S${s._sid} · ${effMode === "pct" || effMode === "rel" ? fmtSignedPct(last.val) : cfg.fmt(last.raw)}`
+        : `S${s._sid}`,
+    })).sort((a, b) => a.y - b.y);
     for (let i = 1; i < endLabels.length; i++) {
       if (endLabels[i].y - endLabels[i - 1].y < minStep) endLabels[i].y = endLabels[i - 1].y + minStep;
     }
@@ -3491,72 +3665,200 @@
         if (endLabels[i + 1].y - endLabels[i].y < minStep) endLabels[i].y = Math.max(minLblY, endLabels[i + 1].y - minStep);
       }
     }
-    const lblBySid = new Map(endLabels.map(l => [l.sid, l]));
 
     const seriesSvg = series.map(({ s, pts }) => {
       const d = pts.map((p, k) => `${k === 0 ? "M" : "L"}${xForTs(p.ts).toFixed(1)},${yFor(p.val).toFixed(1)}`).join(" ");
       const dots = pts.map(p => `<circle cx="${xForTs(p.ts).toFixed(1)}" cy="${yFor(p.val).toFixed(1)}" r="${pts.length === 1 ? 4.5 : 3}" fill="${s._color}" stroke="var(--surface)" stroke-width="1.4"/>`).join("");
-      const lbl = lblBySid.get(s._sid);
-      const lblEl = lbl
-        ? `<text x="${lbl.x.toFixed(1)}" y="${lbl.y.toFixed(1)}" style="font-size:10.5px;font-weight:700;fill:${s._color};cursor:pointer;" data-srv-open="${esc(s._sid)}">S${esc(s._sid)}</text>`
-        : "";
-      return `<g class="trend-series" data-srv-group="${esc(s._sid)}">${pts.length > 1 ? `<path class="trend-line" d="${d}" fill="none" stroke="${s._color}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>` : ""}${dots}${lblEl}</g>`;
+      return `<g class="trend-series" data-srv-group="${esc(s._sid)}">${pts.length > 1 ? `<path class="trend-line" d="${d}" fill="none" stroke="${s._color}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>` : ""}${dots}</g>`;
     }).join("");
 
-    // Voronoi-style hit columns per active date
-    const xs = activeDates.map(d => ({ d, x: xForTs(parseTs(d)) }));
-    const hitsSvg = xs.map(({ d, x }, idx) => {
-      const leftEdge = idx === 0 ? padL : (xs[idx - 1].x + x) / 2;
-      const rightEdge = idx === xs.length - 1 ? W - padR : (x + xs[idx + 1].x) / 2;
-      const rows = series.map(({ s, pts }) => {
-        const pt = pts.find(p => p.date === d);
-        return pt ? { s, pt } : null;
-      }).filter(Boolean).sort((a, b) => invertY ? (a.pt.val - b.pt.val) : (b.pt.val - a.pt.val));
-      if (!rows.length) return "";
-      const tipRows = rows.map(({ s, pt }) => {
-        const rawStr = cfg.fmt(pt.raw);
-        let extra = "";
-        if (effMode === "pct") extra = ` <span class="dim">(${fmtSignedPct(pt.val)})</span>`;
-        else if (effMode === "rel") extra = ` <span class="dim">(${fmtSignedPct(pt.val)})</span>`;
-        else if (pt.prevRaw != null) {
-          const stepDiff = pt.raw - pt.prevRaw;
-          const stepStr = cfg.deltaFmt(cfg.isPctPoint ? Number(stepDiff.toFixed(1)) : Math.round(stepDiff));
-          const goodStep = cfg.invert ? -stepDiff : stepDiff;
-          const cls = goodStep > 0 ? "up" : goodStep < 0 ? "down" : "flat";
-          extra = ` <span class="delta ${cls}" style="font-size:11px;">${esc(stepStr)}</span>`;
-        }
-        const scopeBit = (opts.hasMixedScope && !opts.scopeN) ? ` <span class="dim" style="font-size:10.5px;">(${pt.snap.raw_alliances}al)</span>` : "";
-        return `<div class="tip-row"><span><b style="color:${s._color}">S${esc(s._sid)}</b>${scopeBit}</span><span class="num"><b>${esc(rawStr)}</b>${extra}</span></div>`;
-      }).join("");
-      const tip = `<b>${esc(d)}</b> · ${esc(cfg.label())}<div style="margin-top:4px;display:grid;gap:2px;">${tipRows}</div>`;
-      return `<rect class="hit" x="${leftEdge.toFixed(1)}" y="${padT}" width="${Math.max(12, rightEdge - leftEdge).toFixed(1)}" height="${plotH}" data-hx="${x.toFixed(1)}" data-tip="${esc(tip)}"/>`;
-    }).join("");
+    const labelsSvg = `<g class="trend-lbl-group">${endLabels.map(lbl => {
+      const leader = Math.abs((lbl.y - 3) - lbl.endY) > 4
+        ? `<line class="trend-leader" x1="${lbl.endX.toFixed(1)}" y1="${lbl.endY.toFixed(1)}" x2="${(lbl.x - 2).toFixed(1)}" y2="${(lbl.y - 3).toFixed(1)}" stroke="${lbl.color}"/>`
+        : "";
+      return `<g class="trend-lbl-item" data-srv-group="${esc(lbl.sid)}" data-srv-open="${esc(lbl.sid)}">${leader}<text x="${lbl.x.toFixed(1)}" y="${lbl.y.toFixed(1)}" style="font-size:10.5px;font-weight:700;fill:${lbl.color};">${esc(lbl.txt)}</text></g>`;
+    }).join("")}</g>`;
 
     const ariaLbl = `${t("trends_explorer_title")}: ${cfg.label()} (${servers.length} ${t("server_label")})`;
-    container.innerHTML = `<svg class="trend-svg" role="img" aria-label="${esc(ariaLbl)}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${gridSvg}<line class="trend-crosshair" x1="0" y1="${padT}" x2="0" y2="${H - padB}" hidden/>${xLblsSvg}${seriesSvg}${hitsSvg}</svg>`;
+    container.innerHTML = `<svg class="trend-svg" role="img" aria-label="${esc(ariaLbl)}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
+      <defs><clipPath id="trendPlotClip"><rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}"/></clipPath></defs>
+      ${gridSvg}
+      <line class="trend-crosshair" x1="0" y1="${padT}" x2="0" y2="${H - padB}" hidden/>
+      ${xLblsSvg}
+      <g clip-path="url(#trendPlotClip)">${seriesSvg}</g>
+      <rect class="zoom-brush" x="${padL}" y="${padT}" width="${plotW}" height="0" hidden/>
+      <rect class="plot-overlay" x="${padL}" y="${padT}" width="${plotW}" height="${plotH}"/>
+      ${labelsSvg}
+    </svg>`;
 
     const svgEl = container.querySelector("svg");
     const crosshair = svgEl.querySelector(".trend-crosshair");
-    container.querySelectorAll(".hit").forEach(h => {
-      const show = e => {
-        if (crosshair) {
-          crosshair.setAttribute("x1", h.dataset.hx);
-          crosshair.setAttribute("x2", h.dataset.hx);
-          crosshair.hidden = false;
+    const brush = svgEl.querySelector(".zoom-brush");
+    const overlay = svgEl.querySelector(".plot-overlay");
+    const dateXs = activeDates.map(d => ({ d, ts: parseTs(d), x: xForTs(parseTs(d)) }));
+
+    const interpValAtTs = (pts, ts) => {
+      if (!pts.length) return null;
+      if (pts.length === 1 || ts <= pts[0].ts) return pts[0].val;
+      if (ts >= pts[pts.length - 1].ts) return pts[pts.length - 1].val;
+      for (let i = 1; i < pts.length; i++) {
+        if (ts <= pts[i].ts) {
+          const span = Math.max(1, pts[i].ts - pts[i - 1].ts);
+          const frac = (ts - pts[i - 1].ts) / span;
+          return pts[i - 1].val + frac * (pts[i].val - pts[i - 1].val);
         }
-        showTip(h.dataset.tip, e.clientX, e.clientY, true);
-      };
-      h.addEventListener("mouseenter", show);
-      h.addEventListener("mousemove", show);
-      h.addEventListener("mouseleave", () => { if (crosshair) crosshair.hidden = true; hideTip(); });
-      h.addEventListener("click", show);
-    });
-    container.querySelectorAll("[data-srv-group]").forEach(g => {
-      g.addEventListener("mouseenter", () => opts.onHover && opts.onHover(g.dataset.srvGroup));
-      g.addEventListener("mouseleave", () => opts.onHover && opts.onHover(""));
-    });
-    container.querySelectorAll("[data-srv-open]").forEach(node => {
-      node.addEventListener("click", e => { e.stopPropagation(); openServerFromAll(node.dataset.srvOpen); });
+      }
+      return pts[pts.length - 1].val;
+    };
+
+    const toSvgCoords = e => {
+      const r = svgEl.getBoundingClientRect();
+      const sx = ((e.clientX - r.left) / Math.max(1, r.width)) * W;
+      const sy = ((e.clientY - r.top) / Math.max(1, r.height)) * H;
+      return { sx, sy };
+    };
+
+    const inspectAtPointer = e => {
+      const { sx, sy } = toSvgCoords(e);
+      const fracX = Math.max(0, Math.min(1, (sx - padL) / Math.max(1, plotW)));
+      const cursorTs = tsMin + fracX * (tsMax - tsMin);
+
+      // Snap crosshair to nearest active date
+      let snapD = dateXs[0];
+      let bestDx = Infinity;
+      for (const dx of dateXs) {
+        const dist = Math.abs(dx.x - sx);
+        if (dist < bestDx) { bestDx = dist; snapD = dx; }
+      }
+      if (crosshair && snapD) {
+        crosshair.setAttribute("x1", snapD.x.toFixed(1));
+        crosshair.setAttribute("x2", snapD.x.toFixed(1));
+        crosshair.hidden = false;
+      }
+
+      // Find nearest server line to pointer Y at cursorTs
+      let nearest = null;
+      let bestDist = Infinity;
+      for (const item of series) {
+        const iv = interpValAtTs(item.pts, cursorTs);
+        if (iv == null) continue;
+        const iy = yFor(iv);
+        const dy = Math.abs(iy - sy);
+        if (dy < bestDist) { bestDist = dy; nearest = item; }
+      }
+      if (!nearest) return null;
+
+      opts.onHover && opts.onHover(nearest.s._sid);
+
+      // Focused tooltip: spotlighted server + up to 4 nearest neighbors on snapped date
+      const d = snapD?.d || activeDates[activeDates.length - 1];
+      const onDate = series.map(({ s, pts }) => {
+        const pt = pts.find(p => p.date === d) || pts[pts.length - 1];
+        return { s, pt };
+      }).sort((a, b) => invertY ? (a.pt.val - b.pt.val) : (b.pt.val - a.pt.val));
+
+      const focIdx = onDate.findIndex(x => x.s._sid === nearest.s._sid);
+      const focItem = onDate[Math.max(0, focIdx)];
+      const st = serverDeltaStat(nearest.s, metricKey);
+      const focDeltaStr = st.valid
+        ? `${cfg.deltaFmt(cfg.isPctPoint ? Number(st.rawDelta.toFixed(1)) : Math.round(st.rawDelta))}${st.pctDelta != null ? ` (${fmtSignedPct(st.pctDelta)})` : ""}`
+        : "";
+      const focRange = st.valid
+        ? `${cfg.fmt(st.start)} → <b>${cfg.fmt(st.end)}</b>`
+        : `<b>${cfg.fmt(focItem.pt.raw)}</b>`;
+
+      const startWin = Math.max(0, Math.min(onDate.length - 5, focIdx - 2));
+      const neighbors = onDate.slice(startWin, startWin + 5);
+      const nRows = neighbors.map(({ s, pt }) => {
+        const isFoc = s._sid === nearest.s._sid;
+        const stepBit = pt.prevRaw != null
+          ? (() => {
+              const sd = pt.raw - pt.prevRaw;
+              const good = cfg.invert ? -sd : sd;
+              const cls = good > 0 ? "up" : good < 0 ? "down" : "flat";
+              return ` <span class="delta ${cls}" style="font-size:11px;">${esc(cfg.deltaFmt(cfg.isPctPoint ? Number(sd.toFixed(1)) : Math.round(sd)))}</span>`;
+            })()
+          : "";
+        return `<div class="tip-row" style="${isFoc ? "font-weight:700;" : "opacity:.86;"}"><span><b style="color:${s._color}">S${esc(s._sid)}</b></span><span class="num"><b>${esc(cfg.fmt(pt.raw))}</b>${stepBit}</span></div>`;
+      }).join("");
+
+      const tip = `
+        <div><b style="color:${nearest.s._color}">S${esc(nearest.s._sid)}</b> · <span class="dim">${esc(cfg.label())}</span></div>
+        <div class="num" style="margin-top:2px;">${focRange}${focDeltaStr ? ` · <span class="delta ${st.goodDelta >= 0 ? "up" : "down"}">${esc(focDeltaStr)}</span>` : ""}</div>
+        <div style="margin-top:6px;padding-top:5px;border-top:1px solid var(--line);display:grid;gap:2px;">
+          <div class="dim" style="font-size:11px;">${esc(t("tip_nearby", { date: d }))}</div>
+          ${nRows}
+        </div>
+        <div class="dim" style="font-size:10.5px;margin-top:4px;">${esc(t("tip_drag_zoom"))}</div>
+      `;
+      showTip(tip, e.clientX, e.clientY, true);
+      return nearest.s._sid;
+    };
+
+    let dragState = null;
+    if (overlay) {
+      overlay.addEventListener("pointerdown", e => {
+        if (e.pointerType === "touch") return; // keep touch vertical scroll smooth
+        const { sy } = toSvgCoords(e);
+        dragState = { startY: Math.max(padT, Math.min(H - padB, sy)), curY: sy, clientY: e.clientY, active: false };
+        try { overlay.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+      overlay.addEventListener("pointermove", e => {
+        if (dragState) {
+          const { sy } = toSvgCoords(e);
+          const clampedY = Math.max(padT, Math.min(H - padB, sy));
+          dragState.curY = clampedY;
+          if (Math.abs(clampedY - dragState.startY) >= 10) {
+            dragState.active = true;
+            hideTip();
+            if (brush) {
+              const top = Math.min(dragState.startY, clampedY);
+              const h = Math.abs(clampedY - dragState.startY);
+              brush.setAttribute("y", top.toFixed(1));
+              brush.setAttribute("height", h.toFixed(1));
+              brush.hidden = false;
+            }
+            return;
+          }
+        }
+        inspectAtPointer(e);
+      });
+      overlay.addEventListener("pointerup", e => {
+        if (brush) brush.hidden = true;
+        if (dragState && dragState.active && Math.abs(dragState.curY - dragState.startY) >= 14) {
+          const y1 = Math.min(dragState.startY, dragState.curY);
+          const y2 = Math.max(dragState.startY, dragState.curY);
+          const valAtY = y => {
+            const norm = (y - padT) / Math.max(1, plotH);
+            return minV + (invertY ? norm : 1 - norm) * (maxV - minV);
+          };
+          const vA = valAtY(y1), vB = valAtY(y2);
+          const lo = Math.min(vA, vB), hi = Math.max(vA, vB);
+          dragState = null;
+          if (hi - lo > 1e-6) opts.onZoom && opts.onZoom([lo, hi]);
+          return;
+        }
+        dragState = null;
+        const sid = inspectAtPointer(e);
+        if (sid && opts.onPin) opts.onPin(sid);
+      });
+      overlay.addEventListener("pointercancel", () => {
+        dragState = null;
+        if (brush) brush.hidden = true;
+      });
+      overlay.addEventListener("pointerleave", () => {
+        if (!dragState) {
+          if (crosshair) crosshair.hidden = true;
+          hideTip();
+          opts.onHover && opts.onHover("");
+        }
+      });
+    }
+
+    container.querySelectorAll(".trend-lbl-item").forEach(lbl => {
+      lbl.addEventListener("mouseenter", () => opts.onHover && opts.onHover(lbl.dataset.srvGroup));
+      lbl.addEventListener("mouseleave", () => opts.onHover && opts.onHover(""));
+      lbl.addEventListener("click", e => { e.stopPropagation(); openServerFromAll(lbl.dataset.srvOpen); });
     });
   }
 
@@ -3785,6 +4087,8 @@
         <span class="chip-actions">
           ${state.allHiddenServers.size ? `<button type="button" class="btn chip-action-btn" id="trendsShowAllSrvsBtn">${esc(t("filter_all"))}</button>` : ""}
           ${servers.length > 5 ? `<button type="button" class="btn chip-action-btn" id="trendsTop5SrvsBtn">${esc(t("btn_top5"))}</button>` : ""}
+          ${servers.length > 5 ? `<button type="button" class="btn chip-action-btn" id="trendsFastest5SrvsBtn">${esc(t("btn_fastest5"))}</button>` : ""}
+          ${servers.some(s => s._sid === "117") && servers.length > 5 ? `<button type="button" class="btn chip-action-btn" id="trendsPeersSrvsBtn">${esc(t("btn_s117_peers"))}</button>` : ""}
           ${visibleServers.length ? `<button type="button" class="btn chip-action-btn" id="trendsClearSrvsBtn">${esc(t("btn_clear"))}</button>` : ""}
         </span>
       </div>
@@ -3810,6 +4114,9 @@
 
     const metricCfg = ALL_TREND_METRICS[state.allTrendMetric] || ALL_TREND_METRICS.total_power;
     const effMode = (metricCfg.noPct && (state.allTrendMode === "pct" || state.allTrendMode === "rel")) ? "raw" : state.allTrendMode;
+    const effLayout = state.allTrendLayout === "auto"
+      ? (visibleServers.length > 8 ? "grid" : "lines")
+      : state.allTrendLayout;
     const metricPresets = [
       ["total_power", "m_total_power"],
       ["avg_power", "m_avg_power"],
@@ -3826,6 +4133,10 @@
         <div class="toolbar" style="margin-bottom:10px;">
           <h2 style="margin:0">${esc(t("trends_explorer_title"))}</h2>
           <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-left:auto;">
+            <div class="segmented" id="allTrendLayoutSeg">
+              <button type="button" data-tlayout="grid" aria-pressed="${effLayout === "grid"}">${esc(t("tlayout_grid"))}</button>
+              <button type="button" data-tlayout="lines" aria-pressed="${effLayout === "lines"}">${esc(t("tlayout_lines"))}</button>
+            </div>
             <select class="select" id="allTrendMetricSel" aria-label="${esc(t("trends_explorer_title"))}" style="height:32px;font-size:12.5px;">${trendMetricOpts(state.allTrendMetric)}</select>
             <div class="segmented" id="allTrendModeSeg">
               <button type="button" data-tmode="raw" aria-pressed="${effMode === "raw"}">${esc(t("tmode_raw"))}</button>
@@ -3833,16 +4144,17 @@
               <button type="button" data-tmode="rel" aria-pressed="${effMode === "rel"}" ${metricCfg.noPct ? "hidden" : ""}>${esc(t("tmode_rel"))}</button>
               <button type="button" data-tmode="delta" aria-pressed="${effMode === "delta"}">${esc(t("tmode_delta"))}</button>
             </div>
+            ${effLayout === "lines" && state.allTrendZoomY ? `<button type="button" class="btn" id="resetTrendZoomBtn" style="min-height:32px;font-size:12px;">${esc(t("reset_zoom"))}</button>` : ""}
           </div>
         </div>
         <div class="preset-row" id="trendMetricPresets" style="margin-bottom:10px;">
           ${metricPresets.map(([k, lk]) => `<button type="button" class="pill toggle" data-tmetric="${k}" aria-pressed="${state.allTrendMetric === k}" style="cursor:pointer;">${esc(t(lk))}</button>`).join("")}
         </div>
-        <div class="legend" style="gap:4px 6px;">
+        ${effLayout === "lines" ? `<div class="legend" style="gap:4px 6px;">
           ${visibleServers.map(s => `<button type="button" class="legend-btn" data-legend-srv="${esc(s._sid)}" aria-pressed="${state.allTrendSpotlight === s._sid}"><i style="background:${s._color}"></i><span>S${esc(s._sid)}</span></button>`).join("")}
-        </div>
+        </div>` : ""}
         <div class="chart" id="chAllTrends"></div>
-        <p class="note">${esc(t("trends_explorer_note"))}</p>
+        <p class="note">${esc(t(effLayout === "grid" ? "trends_grid_note" : "trends_lines_note"))}</p>
         ${hasMixedScope && !scopeN ? `<p class="note" style="color:var(--gold);">${esc(t("mixed_scope_note", { min: minScopeAl, max: maxScopeAl }))}</p>` : ""}
         ${activeDates.length < 2 ? `<p class="note">${esc(t("need_two_updates_note"))}</p>` : ""}
       </div>`;
@@ -4060,9 +4372,21 @@
     el.innerHTML = kpisHtml + filterStripHtml + heroHtml + vizGridHtml + matrixHtml;
 
     const handleHoverSpotlight = sid => applyTrendSpotlight(el, sid);
-    const drawTrends = () => drawAllServersTrendsSvg(document.getElementById("chAllTrends"), visibleServers, activeDates, state.allTrendMetric, effMode, {
-      hasMixedScope, scopeN, onHover: handleHoverSpotlight,
-    });
+    const drawTrends = () => {
+      const holder = document.getElementById("chAllTrends");
+      if (effLayout === "grid") {
+        renderAllServersTrendsGrid(holder, visibleServers, activeDates, state.allTrendMetric, effMode, { hasMixedScope, scopeN });
+      } else {
+        drawAllServersTrendsSvg(holder, visibleServers, activeDates, state.allTrendMetric, effMode, {
+          hasMixedScope,
+          scopeN,
+          zoomY: state.allTrendZoomY,
+          onHover: handleHoverSpotlight,
+          onPin: sid => { state.allTrendSpotlight = state.allTrendSpotlight === sid ? "" : sid; applyTrendSpotlight(el, ""); },
+          onZoom: range => { state.allTrendZoomY = range; renderAllServersTrends(); },
+        });
+      }
+    };
     const drawTraj = () => drawAllServersTrajectorySvg(document.getElementById("chServerTraj"), visibleServers, state.allTrajX, state.allTrajY, {
       onHover: handleHoverSpotlight,
     });
@@ -4075,6 +4399,7 @@
 
     // Wire interactions
     el.querySelectorAll("[data-open-srv]").forEach(node => {
+      if (node.closest("#chAllTrends")) return;
       node.onclick = e => {
         if (e.target.closest("th[scope='col']")) return;
         openServerFromAll(node.dataset.openSrv);
@@ -4089,13 +4414,38 @@
       };
     });
     const showAllBtn = document.getElementById("trendsShowAllSrvsBtn");
-    if (showAllBtn) showAllBtn.onclick = () => { state.allHiddenServers.clear(); renderAllServersTrends(); };
+    if (showAllBtn) showAllBtn.onclick = () => { state.allHiddenServers.clear(); state.allTrendZoomY = null; renderAllServersTrends(); };
     const top5Btn = document.getElementById("trendsTop5SrvsBtn");
     if (top5Btn) {
       top5Btn.onclick = () => {
         const top5 = servers.slice().sort((a, b) => Number(b.last?.total_power || 0) - Number(a.last?.total_power || 0)).slice(0, 5).map(s => s._sid);
         const keep = new Set(top5);
         state.allHiddenServers = new Set(servers.map(s => s._sid).filter(id => !keep.has(id)));
+        state.allTrendZoomY = null;
+        renderAllServersTrends();
+      };
+    }
+    const fast5Btn = document.getElementById("trendsFastest5SrvsBtn");
+    if (fast5Btn) {
+      fast5Btn.onclick = () => {
+        const fast5 = servers.slice().sort((a, b) => serverDeltaStat(b, "total_power").goodDelta - serverDeltaStat(a, "total_power").goodDelta).slice(0, 5).map(s => s._sid);
+        const keep = new Set(fast5);
+        state.allHiddenServers = new Set(servers.map(s => s._sid).filter(id => !keep.has(id)));
+        state.allTrendZoomY = null;
+        renderAllServersTrends();
+      };
+    }
+    const peersBtn = document.getElementById("trendsPeersSrvsBtn");
+    if (peersBtn) {
+      peersBtn.onclick = () => {
+        const s117 = servers.find(s => s._sid === "117");
+        const p117 = Number(s117?.last?.total_power || 0);
+        const peers = servers.slice()
+          .sort((a, b) => Math.abs(Number(a.last?.total_power || 0) - p117) - Math.abs(Number(b.last?.total_power || 0) - p117))
+          .slice(0, 5).map(s => s._sid);
+        const keep = new Set(peers);
+        state.allHiddenServers = new Set(servers.map(s => s._sid).filter(id => !keep.has(id)));
+        state.allTrendZoomY = null;
         renderAllServersTrends();
       };
     }
@@ -4103,6 +4453,7 @@
     if (clearBtn) {
       clearBtn.onclick = () => {
         state.allHiddenServers = new Set(servers.map(s => s._sid));
+        state.allTrendZoomY = null;
         renderAllServersTrends();
       };
     }
@@ -4114,22 +4465,29 @@
         if (next.has(d)) next.delete(d);
         else next.add(d);
         state.allTrendSelectedDates = next;
+        state.allTrendZoomY = null;
         renderAllServersTrends();
       };
     });
     const allDatesBtn = document.getElementById("trendsAllDatesBtn");
-    if (allDatesBtn) allDatesBtn.onclick = () => { state.allTrendSelectedDates = new Set(allDates); renderAllServersTrends(); };
+    if (allDatesBtn) allDatesBtn.onclick = () => { state.allTrendSelectedDates = new Set(allDates); state.allTrendZoomY = null; renderAllServersTrends(); };
     const commonDatesBtn = document.getElementById("trendsCommonDatesBtn");
-    if (commonDatesBtn) commonDatesBtn.onclick = () => { state.allTrendSelectedDates = null; renderAllServersTrends(); };
+    if (commonDatesBtn) commonDatesBtn.onclick = () => { state.allTrendSelectedDates = null; state.allTrendZoomY = null; renderAllServersTrends(); };
     const scopeBtn = document.getElementById("matchScopeToggle");
-    if (scopeBtn) scopeBtn.onclick = () => { state.allTrendMatchScope = !state.allTrendMatchScope; renderAllServersTrends(); };
+    if (scopeBtn) scopeBtn.onclick = () => { state.allTrendMatchScope = !state.allTrendMatchScope; state.allTrendZoomY = null; renderAllServersTrends(); };
 
-    document.getElementById("allTrendMetricSel").onchange = e => { state.allTrendMetric = e.target.value; renderAllServersTrends(); };
+    el.querySelectorAll("#allTrendLayoutSeg [data-tlayout]").forEach(b => {
+      b.onclick = () => { state.allTrendLayout = b.dataset.tlayout; renderAllServersTrends(); };
+    });
+    const resetZoomBtn = document.getElementById("resetTrendZoomBtn");
+    if (resetZoomBtn) resetZoomBtn.onclick = () => { state.allTrendZoomY = null; renderAllServersTrends(); };
+
+    document.getElementById("allTrendMetricSel").onchange = e => { state.allTrendMetric = e.target.value; state.allTrendZoomY = null; renderAllServersTrends(); };
     el.querySelectorAll("#trendMetricPresets [data-tmetric]").forEach(b => {
-      b.onclick = () => { state.allTrendMetric = b.dataset.tmetric; renderAllServersTrends(); };
+      b.onclick = () => { state.allTrendMetric = b.dataset.tmetric; state.allTrendZoomY = null; renderAllServersTrends(); };
     });
     el.querySelectorAll("#allTrendModeSeg [data-tmode]").forEach(b => {
-      b.onclick = () => { state.allTrendMode = b.dataset.tmode; renderAllServersTrends(); };
+      b.onclick = () => { state.allTrendMode = b.dataset.tmode; state.allTrendZoomY = null; renderAllServersTrends(); };
     });
     el.querySelectorAll("[data-legend-srv]").forEach(b => {
       b.addEventListener("mouseenter", () => applyTrendSpotlight(el, b.dataset.legendSrv));
