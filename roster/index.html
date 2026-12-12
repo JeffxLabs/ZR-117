@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="./i18n.js?v=3"></script>
+  <script src="./i18n.js?v=4"></script>
   <style>
     @font-face {
       font-family: 'Noto Sans Thai'; font-style: normal; font-weight: 400 700; font-display: swap;
@@ -304,12 +304,14 @@
       .tabs { -webkit-mask-image: linear-gradient(to right, #000 84%, transparent); mask-image: linear-gradient(to right, #000 84%, transparent); padding-right: 32px; }
     }
     .tab {
-      flex: none; scroll-snap-align: start; background: none; border: 0;
-      border-bottom: 2px solid transparent; padding: 13px 14px 11px;
-      font-weight: 600; color: var(--text-2); cursor: pointer; white-space: nowrap;
+      position: relative; flex: none; scroll-snap-align: start; background: none; border: 0;
+      padding: 13px 14px; font-weight: 600; color: var(--text-2); cursor: pointer; white-space: nowrap;
     }
     .tab:hover { color: var(--text); }
-    .tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--home-ink); }
+    .tab[aria-selected="true"] { color: var(--text); }
+    .tab[aria-selected="true"]::after {
+      content: ""; position: absolute; inset: auto 0 0; border-block-end: 2px solid var(--home-ink);
+    }
 
     main:focus { outline: none; }
     .views { padding-top: 18px; padding-bottom: 44px; }
@@ -525,14 +527,100 @@
 
     .viz-grid { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); margin-top: 14px; }
     @media (min-width: 1020px) { .viz-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    #view-all-servers .kpis .tile-value { font-size: clamp(16px, 2vw, 24px); overflow: hidden; text-overflow: ellipsis; }
+    #view-all-servers .kpis .tile-value,
+    #view-all-trends .kpis .tile-value { font-size: clamp(16px, 2vw, 24px); overflow: hidden; text-overflow: ellipsis; }
     @media (max-width: 920px) {
-      #view-all-servers .kpis { grid-template-columns: 1fr 1fr; }
-      #view-all-servers .kpis > :nth-child(1), #view-all-servers .kpis > :nth-child(4) { grid-column: auto; }
-      #view-all-servers .kpis .tile-value { font-size: clamp(16px, 3.6vw, 23px); }
+      #view-all-servers .kpis,
+      #view-all-trends .kpis { grid-template-columns: 1fr 1fr; }
+      #view-all-servers .kpis > :nth-child(1), #view-all-servers .kpis > :nth-child(4),
+      #view-all-trends .kpis > :nth-child(1), #view-all-trends .kpis > :nth-child(4) { grid-column: auto; }
+      #view-all-servers .kpis .tile-value,
+      #view-all-trends .kpis .tile-value { font-size: clamp(16px, 3.6vw, 23px); }
     }
     @media (max-width: 440px) {
-      #view-all-servers .kpis .tile-value { font-size: clamp(14.5px, 4.1vw, 18px); }
+      #view-all-servers .kpis .tile-value,
+      #view-all-trends .kpis .tile-value { font-size: clamp(14.5px, 4.1vw, 18px); }
+    }
+
+    /* All-Servers Trends: filter strip, spotlight charts, diverging growth bars, sortable matrix */
+    .filter-strip { display: grid; gap: 8px; margin-top: 14px; }
+    .filter-strip .srv-chip-bar { margin-top: 0; }
+    .update-chip-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .update-lbl {
+      font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .06em; color: var(--text-3); margin-right: 2px;
+    }
+    .update-chip {
+      display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px;
+      border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface);
+      color: var(--text-3); font-size: 12.5px; font-weight: 650; cursor: pointer; white-space: nowrap;
+      transition: border-color .14s, background .14s, color .14s;
+    }
+    .update-chip[aria-pressed="true"] { color: var(--text); border-color: var(--home-ink); background: var(--surface-2); }
+    .update-chip:hover { border-color: var(--line-3); color: var(--text); }
+    .uchip-n { font-size: 11px; color: var(--text-3); font-weight: 600; }
+    .chip-actions { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .chip-action-btn { min-height: 30px; padding: 0 10px; font-size: 12px; }
+
+    .chart .trend-series { transition: opacity .12s; }
+    .chart svg.has-spotlight .trend-series { opacity: .16; }
+    .chart svg.has-spotlight .trend-series.is-spotlight { opacity: 1; }
+    .chart svg.has-spotlight .trend-series.is-spotlight path.trend-line { stroke-width: 3.3; }
+    .chart .trend-crosshair { stroke: var(--line-3); stroke-dasharray: 3 3; stroke-width: 1; pointer-events: none; }
+    .chart .traj-group { cursor: pointer; transition: opacity .12s; }
+    .chart svg.has-spotlight .traj-group { opacity: .15; }
+    .chart svg.has-spotlight .traj-group.is-spotlight { opacity: 1; }
+    .legend-btn {
+      background: none; border: 1px solid transparent; border-radius: 6px;
+      padding: 2px 7px; cursor: pointer; display: inline-flex; align-items: center;
+      gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--text-2);
+    }
+    .legend-btn i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+    .legend-btn:hover { border-color: var(--line-2); color: var(--text); }
+    .legend-btn[aria-pressed="true"] { border-color: var(--line-3); background: var(--surface-2); color: var(--text); }
+
+    .growth-list { display: grid; gap: 9px; }
+    .growth-row { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 8px 10px; align-items: center; }
+    .growth-track {
+      position: relative; height: 20px; border-radius: 5px;
+      background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; cursor: pointer;
+    }
+    .growth-zero { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line-3); z-index: 2; }
+    .growth-fill { position: absolute; top: 2px; bottom: 2px; border-radius: 3px; transition: filter .14s; min-width: 2px; }
+    .growth-fill.neg { opacity: .88; box-shadow: inset 0 0 0 1px rgba(240, 96, 90, .65); }
+    .growth-track:hover .growth-fill { filter: brightness(1.15); }
+    .growth-val { font-size: 12.5px; white-space: nowrap; text-align: right; min-width: 108px; }
+    @media (max-width: 440px) {
+      .growth-row { grid-template-columns: 46px minmax(0, 1fr); gap: 4px 8px; }
+      .growth-val { grid-column: 2; text-align: left; font-size: 11.5px; min-width: 0; }
+    }
+
+    th:has(> .th-sort-btn) { padding: 0; }
+    .th-sort-btn {
+      display: inline-flex; align-items: center; gap: 4px; width: 100%;
+      min-block-size: 34px; padding: 9px 11px; background: none; border: 0;
+      color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit;
+      cursor: pointer; white-space: nowrap;
+    }
+    th.r .th-sort-btn { justify-content: flex-end; }
+    .th-sort-btn:hover { color: var(--text); }
+    th[aria-sort] .th-sort-btn { color: var(--home-ink); }
+    .sort-icon { width: 11px; height: 11px; flex: none; opacity: .35; transition: transform .15s, opacity .15s; }
+    th[aria-sort="ascending"] .sort-icon { opacity: 1; transform: rotate(180deg); }
+    th[aria-sort="descending"] .sort-icon { opacity: 1; transform: none; }
+    tbody th { font-weight: inherit; text-transform: none; letter-spacing: normal; font-size: inherit; color: inherit; text-align: left; }
+    .rank-shift { font-size: 11px; font-weight: 700; margin-left: 3px; }
+    .rank-shift.up { color: var(--up); }
+    .rank-shift.down { color: var(--down); }
+    .rank-shift.flat { color: var(--text-3); }
+    .scope-tag {
+      display: inline-block; font-size: 10.5px; padding: 0 5px; border-radius: 4px;
+      border: 1px solid rgba(245, 185, 66, .45); color: var(--gold); margin-left: 4px;
+    }
+    .sparkline { display: block; width: 72px; height: 22px; overflow: visible; }
+    @media (max-width: 440px) { .th-sort-btn { padding: 7px 7px; font-size: 12px; } }
+    @media (prefers-reduced-motion: reduce) {
+      .sort-icon, .chart .trend-series, .chart .traj-group { transition: none; }
     }
 
     .chart .avg-line { stroke: var(--line-3); stroke-dasharray: 4 4; stroke-width: 1.25; }
@@ -618,6 +706,8 @@
       box-shadow: 0 6px 20px rgba(0, 0, 0, .28); font-size: 13px; line-height: 1.4;
       max-width: 260px; display: none;
     }
+    .tooltip.wide { max-width: 330px; font-size: 12px; line-height: 1.38; }
+    .tip-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; white-space: nowrap; }
 
     /* Profile Drawer / Full-screen mobile sheet (Capitol Frenzy pattern) */
     .scrim { position: fixed; inset: 0; background: var(--scrim); z-index: 70; display: none; }
@@ -824,16 +914,21 @@
     </div>
 
     <nav class="tabs-bar" id="tabsBar" aria-label="Sections">
-      <div class="wrap tabs" role="tablist" id="tabs">
-        <button class="tab" role="tab" id="tab-overview" aria-controls="view-overview" data-tab="overview" data-i18n="tab_overview">Overview</button>
-        <button class="tab" role="tab" id="tab-alliances" aria-controls="view-alliances" data-tab="alliances" data-i18n="tab_alliances">Alliances</button>
-        <button class="tab" role="tab" id="tab-players" aria-controls="view-players" data-tab="players" data-i18n="tab_players">Players</button>
-        <button class="tab" role="tab" id="tab-trends" aria-controls="view-trends" data-tab="trends" data-i18n="tab_trends">Trends</button>
+      <div class="wrap tabs" role="tablist" id="allTabs" aria-label="All servers views">
+        <button type="button" class="tab" role="tab" id="tab-all-comparison" data-all-tab="comparison" aria-selected="true" tabindex="0" data-i18n="tab_comparison">Comparison</button>
+        <button type="button" class="tab" role="tab" id="tab-all-trends" data-all-tab="trends" aria-selected="false" tabindex="-1" data-i18n="tab_server_trends">Server Trends</button>
+      </div>
+      <div class="wrap tabs" role="tablist" id="tabs" hidden>
+        <button type="button" class="tab" role="tab" id="tab-overview" aria-controls="view-overview" data-tab="overview" aria-selected="true" tabindex="0" data-i18n="tab_overview">Overview</button>
+        <button type="button" class="tab" role="tab" id="tab-alliances" aria-controls="view-alliances" data-tab="alliances" aria-selected="false" tabindex="-1" data-i18n="tab_alliances">Alliances</button>
+        <button type="button" class="tab" role="tab" id="tab-players" aria-controls="view-players" data-tab="players" aria-selected="false" tabindex="-1" data-i18n="tab_players">Players</button>
+        <button type="button" class="tab" role="tab" id="tab-trends" aria-controls="view-trends" data-tab="trends" aria-selected="false" tabindex="-1" data-i18n="tab_trends">Trends</button>
       </div>
     </nav>
 
     <div class="wrap views">
-      <section class="view" id="view-all-servers" hidden></section>
+      <section class="view" id="view-all-servers" role="tabpanel" aria-labelledby="tab-all-comparison" hidden></section>
+      <section class="view" id="view-all-trends" role="tabpanel" aria-labelledby="tab-all-trends" hidden></section>
       <section class="view" id="view-overview" role="tabpanel" aria-labelledby="tab-overview"></section>
       <section class="view" id="view-alliances" role="tabpanel" aria-labelledby="tab-alliances" hidden></section>
       <section class="view" id="view-players" role="tabpanel" aria-labelledby="tab-players" hidden></section>
@@ -901,6 +996,10 @@
   const VALID_BANNERS = new Set([101, 102, 103, 104, 105, 106]);
   const VALID_BUILTIN_AVATARS = new Set([90001, 90002, 90007, 90008, 90017, 100000]);
   const CHART_COLORS = ["#1aa3c2", "#f5b942", "#e5484d", "#9b7bea", "#3fb950", "#f08a3c", "#f472b6", "#a3e635"];
+  const SERVER_PALETTE = [
+    "#f5b942", "#e5484d", "#9b7bea", "#3fb950", "#f08a3c", "#f472b6", "#a3e635",
+    "#38bdf8", "#fb7185", "#2dd4bf", "#c084fc", "#facc15", "#60a5fa", "#fb923c", "#4ade80", "#e879f9"
+  ];
 
   const cache = { snaps: new Map(), trends: new Map() };
   const params = new URLSearchParams(location.search);
@@ -911,6 +1010,7 @@
     server: "",
     date: "latest",
     tab: "overview",
+    allTab: "comparison",  // "comparison" | "trends"
     compareOn: false,
     cmpScope: "server",   // "server" | "alliance" | "player"
     serverB: "",
@@ -935,6 +1035,19 @@
     curveMode: "rel",      // "rel" | "log" | "nth"
     matrixSort: "total_power",
     matrixDir: "desc",
+    allTrendMetric: "total_power",
+    allTrendMode: "raw",       // "raw" | "pct" | "rel" | "delta"
+    allTrendSelectedDates: null, // null = smart common dates; Set<string> = explicit
+    allTrendMatchScope: false,
+    allTrendSpotlight: "",
+    allGrowthMode: "abs",      // "abs" | "pct" | "daily"
+    allGrowthSort: "growth_desc",
+    allTrajPreset: "pwr_pop",
+    allTrajX: "total_members",
+    allTrajY: "total_power",
+    allTrendsMatrixBasis: "delta", // "delta" | "pct" | "latest"
+    allTrendsMatrixSort: "total_power",
+    allTrendsMatrixDir: "desc",
     profile: null,        // { type: "p" | "a", srv, id }
   };
 
@@ -962,6 +1075,20 @@
     return String(Math.round(v));
   };
   const fmtPct = (n, d = 1) => new Intl.NumberFormat(locale(), { style: "percent", maximumFractionDigits: d, minimumFractionDigits: d }).format(n);
+  const fmtSignedShort = n => {
+    const v = Number(n || 0);
+    if (v === 0) return "0";
+    return (v > 0 ? "+" : "") + fmtShort(v);
+  };
+  const fmtSignedInt = n => {
+    const v = Math.round(Number(n || 0));
+    if (v === 0) return "0";
+    return (v > 0 ? "+" : "") + fmt(v);
+  };
+  const fmtSignedPct = (n, d = 1) => {
+    const v = Number(n || 0);
+    return `${v > 0 ? "+" : ""}${v.toFixed(d)}%`;
+  };
   const fmtJoined = ms => {
     const v = Number(ms || 0);
     if (!v || v < 1e11) return "";
@@ -1158,7 +1285,8 @@
     const sp = u.searchParams;
     sp.delete("s");
     if (!state.server) {
-      sp.delete("server"); sp.delete("date"); sp.delete("tab");
+      sp.delete("server"); sp.delete("date");
+      if (state.allTab === "trends") sp.set("tab", "trends"); else sp.delete("tab");
       sp.delete("compare"); sp.delete("dateB"); sp.delete("scope"); sp.delete("a"); sp.delete("b");
     } else {
       sp.set("server", state.server);
@@ -1213,6 +1341,7 @@
     state.date = sp.get("date") || "latest";
     const tab = sp.get("tab");
     state.tab = ["overview", "alliances", "players", "trends"].includes(tab) ? tab : "overview";
+    state.allTab = tab === "trends" ? "trends" : "comparison";
     if (state.server && cmp && servers.includes(String(cmp))) {
       state.compareOn = true;
       state.serverB = String(cmp);
@@ -1235,7 +1364,8 @@
 
   // ---------- Tooltip (same pattern as Capitol Frenzy) ----------
   const tipEl = document.getElementById("tooltip");
-  function showTip(html, x, y) {
+  function showTip(html, x, y, wide = false) {
+    tipEl.classList.toggle("wide", !!wide);
     tipEl.innerHTML = html;
     tipEl.style.display = "block";
     const r = tipEl.getBoundingClientRect();
@@ -1244,7 +1374,7 @@
     tipEl.style.left = lx + "px";
     tipEl.style.top = ty + "px";
   }
-  function hideTip() { tipEl.style.display = "none"; }
+  function hideTip() { tipEl.style.display = "none"; tipEl.classList.remove("wide"); }
 
   // ---------- Header controls & search ----------
   function populateServerSelect() {
@@ -2346,8 +2476,7 @@
       .filter(s => s !== "117")
       .sort((a, b) => Number(a) - Number(b));
     const idx = others.indexOf(id);
-    const palette = CHART_COLORS.slice(1);
-    return idx >= 0 ? palette[idx % palette.length] : CHART_COLORS[1];
+    return idx >= 0 ? SERVER_PALETTE[idx % SERVER_PALETTE.length] : SERVER_PALETTE[0];
   }
 
   function computeAnalyticsFromSnap(snap) {
@@ -2746,10 +2875,10 @@
   async function renderAllServers() {
     document.getElementById("compareToggle").hidden = true;
     document.getElementById("svsPanel").hidden = true;
-    document.getElementById("tabsBar").hidden = true;
     ["overview", "alliances", "players", "trends"].forEach(k => {
       document.getElementById(`view-${k}`).hidden = true;
     });
+    document.getElementById("view-all-trends").hidden = true;
     const el = document.getElementById("view-all-servers");
     el.hidden = false;
 
@@ -2759,6 +2888,7 @@
     qCmpBtn.textContent = t("compare_two_btn");
 
     document.getElementById("pageTitle").textContent = t("all_servers_title");
+    document.title = `ZR-117 · ${t("all_servers_title")}`;
     const totAlliances = allServers.reduce((a, s) => a + Number(s.total_alliances || 0), 0);
     const totPlayers = allServers.reduce((a, s) => a + Number(s.total_members || 0), 0);
     const alCounts = allServers.map(s => Number(s.total_alliances || 0)).filter(n => n > 0);
@@ -3053,10 +3183,1118 @@
     });
   }
 
+  // ---------- All-Servers Trends Dashboard ----------
+  const ALL_TREND_METRICS = {
+    total_power: { label: () => t("m_total_power"), fmt: fmtShort, axisFmt: fmtShort, deltaFmt: fmtSignedShort, isInt: false, invert: false },
+    avg_power: { label: () => t("m_avg_power"), fmt: fmtShort, axisFmt: fmtShort, deltaFmt: fmtSignedShort, isInt: false, invert: false },
+    total_members: { label: () => t("m_population"), fmt: fmt, axisFmt: fmt, deltaFmt: fmtSignedInt, isInt: true, invert: false },
+    top10_power: { label: () => t("m_top10_power"), fmt: fmtShort, axisFmt: fmtShort, deltaFmt: fmtSignedShort, isInt: false, invert: false },
+    hq30_count: { label: () => t("m_hq30_count"), fmt: fmt, axisFmt: fmt, deltaFmt: fmtSignedInt, isInt: true, invert: false },
+    hq30_pct: { label: () => t("m_hq30_pct"), fmt: v => `${Number(v).toFixed(1)}%`, axisFmt: v => `${Number(v).toFixed(1)}%`, deltaFmt: v => `${Number(v) > 0 ? "+" : ""}${Number(v).toFixed(1)} pp`, isPctPoint: true, invert: false },
+    total_kills: { label: () => t("m_total_kills"), fmt: fmtShort, axisFmt: fmtShort, deltaFmt: fmtSignedShort, isInt: false, invert: false },
+    kills_per_member: { label: () => t("m_kills_per_pop"), fmt: fmtShort, axisFmt: fmtShort, deltaFmt: fmtSignedShort, isInt: false, invert: false },
+    top1_alliance_power: { label: () => t("m_top1_alliance"), fmt: fmtShort, axisFmt: fmtShort, deltaFmt: fmtSignedShort, isInt: false, invert: false },
+    top3_alliance_power: { label: () => t("m_top3_alliance"), fmt: fmtShort, axisFmt: fmtShort, deltaFmt: fmtSignedShort, isInt: false, invert: false },
+    power_rank: { label: () => t("m_power_rank"), fmt: v => `#${Math.round(v)}`, axisFmt: v => `#${Math.round(v)}`, deltaFmt: v => v === 0 ? "0" : (v < 0 ? `▲${Math.abs(Math.round(v))}` : `▼${Math.round(v)}`), invert: true, noPct: true },
+  };
+
+  function daysBetween(d1, d2) {
+    const parse = d => {
+      const [y, m, day] = String(d || "").split("-").map(Number);
+      return (y && m && day) ? Date.UTC(y, m - 1, day) : NaN;
+    };
+    const t1 = parse(d1), t2 = parse(d2);
+    if (isNaN(t1) || isNaN(t2)) return 1;
+    return Math.max(1, Math.round(Math.abs(t2 - t1) / 86400000));
+  }
+
+  function snapshotMetrics(sn, scopeN = 0) {
+    const rawAlliances = (sn.alliances || []).slice().sort((a, b) =>
+      (Number(a.power_rank) || 9999) - (Number(b.power_rank) || 9999) || Number(b.battle_power || 0) - Number(a.battle_power || 0)
+    );
+    const useMatched = scopeN > 0 && rawAlliances.length > scopeN;
+    const al = useMatched ? rawAlliances.slice(0, scopeN) : rawAlliances;
+    const totalPower = useMatched ? al.reduce((s, a) => s + Number(a.battle_power || 0), 0) : Number(sn.total_power || 0);
+    const totalMembers = useMatched ? al.reduce((s, a) => s + Number(a.member_count || 0), 0) : Number(sn.total_members || 0);
+    const totalKills = useMatched ? al.reduce((s, a) => s + Number(a.total_kills || 0), 0) : Number(sn.total_kills || 0);
+    const hq30Count = useMatched ? al.reduce((s, a) => s + Number(a.hq30_count || 0), 0) : Number(sn.hq30_count || 0);
+    const byPwr = rawAlliances.slice().sort((a, b) => Number(b.battle_power || 0) - Number(a.battle_power || 0));
+    const pop = Math.max(1, totalMembers);
+    return {
+      date: sn.date,
+      captured_at_et: sn.captured_at_et || "",
+      total_alliances: useMatched ? al.length : Number(sn.total_alliances || rawAlliances.length || 0),
+      raw_alliances: Number(sn.total_alliances || rawAlliances.length || 0),
+      total_power: totalPower,
+      total_members: totalMembers,
+      total_kills: totalKills,
+      hq30_count: hq30Count,
+      top10_power: Number(sn.top10_power || 0),
+      avg_power: totalMembers ? Math.round(totalPower / pop) : 0,
+      hq30_pct: totalMembers ? Number(((hq30Count / pop) * 100).toFixed(1)) : 0,
+      kills_per_member: totalMembers ? Math.round(totalKills / pop) : 0,
+      top1_alliance_power: Number(byPwr[0]?.battle_power || 0),
+      top1_alliance_tag: String(byPwr[0]?.tag || ""),
+      top3_alliance_power: byPwr.slice(0, 3).reduce((s, a) => s + Number(a.battle_power || 0), 0),
+      power_rank: 0,
+      rank_total: 0,
+    };
+  }
+
+  async function ensureAllServerTrends() {
+    const rawServers = state.catalog?.servers || [];
+    const loaded = await Promise.all(rawServers.map(async s => {
+      try {
+        const tr = await loadServerTrends(s.server_id);
+        return {
+          _sid: String(s.server_id),
+          _color: serverColor(s.server_id),
+          server_id: String(s.server_id),
+          rawSnapshots: (tr?.snapshots || []).slice().sort((a, b) => String(a.date).localeCompare(String(b.date))),
+        };
+      } catch (_) {
+        return {
+          _sid: String(s.server_id),
+          _color: serverColor(s.server_id),
+          server_id: String(s.server_id),
+          rawSnapshots: [],
+        };
+      }
+    }));
+    return loaded;
+  }
+
+  function buildAllTrendDataset(rawServers) {
+    const allDates = [...new Set(rawServers.flatMap(s => s.rawSnapshots.map(sn => sn.date)))].sort();
+    const visibleRaw = rawServers.filter(s => !state.allHiddenServers.has(s._sid));
+    const covBase = visibleRaw.length ? visibleRaw : rawServers;
+    const dateCoverage = new Map(allDates.map(d => [d, rawServers.filter(s => s.rawSnapshots.some(sn => sn.date === d)).length]));
+    const visCoverage = new Map(allDates.map(d => [d, covBase.filter(s => s.rawSnapshots.some(sn => sn.date === d)).length]));
+    const minNeeded = Math.ceil(Math.max(1, covBase.length) * 0.5);
+    const commonCand = allDates.filter(d => (visCoverage.get(d) || 0) >= minNeeded);
+    const commonDates = commonCand.length >= 2 ? commonCand : allDates;
+    const activeDates = state.allTrendSelectedDates instanceof Set
+      ? allDates.filter(d => state.allTrendSelectedDates.has(d))
+      : commonDates;
+    const activeSet = new Set(activeDates);
+
+    const scopeCounts = covBase.flatMap(s =>
+      s.rawSnapshots.filter(sn => activeSet.has(sn.date)).map(sn => Number(sn.total_alliances || (sn.alliances || []).length || 0))
+    ).filter(n => n > 0);
+    const minScopeAl = scopeCounts.length ? Math.min(...scopeCounts) : 0;
+    const maxScopeAl = scopeCounts.length ? Math.max(...scopeCounts) : 0;
+    const hasMixedScope = minScopeAl > 0 && maxScopeAl > minScopeAl;
+    const scopeN = (hasMixedScope && state.allTrendMatchScope) ? minScopeAl : 0;
+
+    // Normalize snapshots for every server & compute per-date power_rank across all servers present on that date
+    const servers = rawServers.map(s => {
+      const allSnaps = s.rawSnapshots.map(sn => snapshotMetrics(sn, scopeN));
+      return { ...s, allSnaps, snapByDate: new Map(allSnaps.map(sn => [sn.date, sn])) };
+    });
+    for (const d of allDates) {
+      const onDate = servers
+        .map(s => ({ s, sn: s.snapByDate.get(d) }))
+        .filter(x => !!x.sn)
+        .sort((a, b) => b.sn.total_power - a.sn.total_power || Number(a.s._sid) - Number(b.s._sid));
+      onDate.forEach((x, idx) => {
+        x.sn.power_rank = idx + 1;
+        x.sn.rank_total = onDate.length;
+      });
+    }
+    for (const s of servers) {
+      s.snaps = s.allSnaps.filter(sn => activeSet.has(sn.date));
+      s.first = s.snaps[0] || null;
+      s.last = s.snaps[s.snaps.length - 1] || null;
+      s.days = (s.first && s.last && s.snaps.length >= 2) ? daysBetween(s.first.date, s.last.date) : 0;
+    }
+
+    return { servers, allDates, dateCoverage, commonDates, activeDates, minScopeAl, maxScopeAl, hasMixedScope, scopeN };
+  }
+
+  function serverDeltaStat(s, metricKey) {
+    const cfg = ALL_TREND_METRICS[metricKey] || ALL_TREND_METRICS.total_power;
+    if (!s.snaps || s.snaps.length < 2) {
+      const val = s.last ? Number(s.last[metricKey] || 0) : 0;
+      return { valid: false, start: val, end: val, rawDelta: 0, goodDelta: 0, pctDelta: null, dailyDelta: 0, days: 0 };
+    }
+    const start = Number(s.first[metricKey] || 0);
+    const end = Number(s.last[metricKey] || 0);
+    const rawDelta = end - start;
+    const goodDelta = cfg.invert ? -rawDelta : rawDelta;
+    const pctDelta = (!cfg.noPct && !cfg.isPctPoint && start) ? (rawDelta / start) * 100 : null;
+    const days = s.days || 1;
+    const dailyDelta = goodDelta / days;
+    return { valid: true, start, end, rawDelta, goodDelta, pctDelta, dailyDelta, days };
+  }
+
+  function applyTrendSpotlight(root, sid) {
+    const target = sid || state.allTrendSpotlight || "";
+    root.querySelectorAll(".trend-svg").forEach(svg => {
+      svg.classList.toggle("has-spotlight", !!target);
+      svg.querySelectorAll("[data-srv-group]").forEach(g => {
+        g.classList.toggle("is-spotlight", !!target && g.dataset.srvGroup === target);
+      });
+    });
+    root.querySelectorAll("[data-legend-srv]").forEach(btn => {
+      btn.setAttribute("aria-pressed", String(state.allTrendSpotlight === btn.dataset.legendSrv));
+    });
+  }
+
+  function drawAllServersTrendsSvg(container, servers, activeDates, metricKey, mode, opts = {}) {
+    if (!container) return;
+    if (!servers.length) {
+      container.innerHTML = `<div class="dim" style="padding:28px 0;text-align:center;">${esc(t("need_server_selected"))}</div>`;
+      return;
+    }
+    if (!activeDates.length) {
+      container.innerHTML = `<div class="dim" style="padding:28px 0;text-align:center;">${esc(t("need_update_selected"))}</div>`;
+      return;
+    }
+    const cfg = ALL_TREND_METRICS[metricKey] || ALL_TREND_METRICS.total_power;
+    const effMode = (cfg.noPct && (mode === "pct" || mode === "rel")) ? "raw" : mode;
+    const cw = Math.max(300, container.clientWidth || 680);
+    const W = cw, H = cw < 460 ? 250 : 300;
+    const padL = cw < 460 ? 52 : 62, padR = 46, padT = 20, padB = 30;
+
+    // Cross-server date average for "rel" mode
+    const dateAvg = new Map();
+    if (effMode === "rel") {
+      for (const d of activeDates) {
+        const vals = servers.map(s => s.snapByDate.get(d)).filter(Boolean).map(sn => Number(sn[metricKey] || 0));
+        dateAvg.set(d, vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 1);
+      }
+    }
+
+    const parseTs = d => {
+      const [y, m, day] = String(d).split("-").map(Number);
+      return Date.UTC(y, m - 1, day);
+    };
+
+    const series = servers.map(s => {
+      if (!s.snaps.length) return null;
+      const baseRaw = Number(s.snaps[0][metricKey] || 0);
+      const pts = s.snaps.map((sn, i) => {
+        const raw = Number(sn[metricKey] || 0);
+        const prevRaw = i > 0 ? Number(s.snaps[i - 1][metricKey] || 0) : null;
+        let val = raw;
+        if (effMode === "pct") val = baseRaw ? ((raw - baseRaw) / baseRaw) * 100 : 0;
+        else if (effMode === "rel") {
+          const avg = dateAvg.get(sn.date) || 1;
+          val = avg ? ((raw / avg) - 1) * 100 : 0;
+        } else if (effMode === "delta") {
+          val = cfg.invert ? (baseRaw - raw) : (raw - baseRaw);
+        }
+        return { date: sn.date, ts: parseTs(sn.date), raw, prevRaw, val, snap: sn };
+      });
+      return { s, pts };
+    }).filter(Boolean);
+
+    const allVals = series.flatMap(x => x.pts.map(p => p.val));
+    if (!allVals.length) {
+      container.innerHTML = `<div class="dim" style="padding:24px 0;text-align:center;">${esc(t("no_matches"))}</div>`;
+      return;
+    }
+
+    const tsList = activeDates.map(parseTs);
+    const tsMin = Math.min(...tsList), tsMax = Math.max(...tsList);
+    const xForTs = ts => tsMax === tsMin
+      ? padL + (W - padL - padR) / 2
+      : padL + ((ts - tsMin) / (tsMax - tsMin)) * (W - padL - padR);
+
+    const invertY = effMode === "raw" && !!cfg.invert;
+    let minV = Math.min(...allVals), maxV = Math.max(...allVals);
+    if (effMode === "pct" || effMode === "rel" || effMode === "delta") {
+      minV = Math.min(0, minV);
+      maxV = Math.max(0, maxV);
+    }
+    if (minV === maxV) {
+      if (invertY) { minV = Math.max(1, minV - 1); maxV = maxV + 1; }
+      else if (effMode === "pct" || effMode === "rel") { minV = -2; maxV = 2; }
+      else { minV = Math.max(0, minV * 0.88); maxV = maxV * 1.12 || 1; }
+    } else {
+      const span = maxV - minV;
+      if (invertY) {
+        minV = Math.max(1, minV - 0.5);
+        maxV = maxV + 0.5;
+      } else {
+        minV = (effMode === "raw" && minV >= 0) ? Math.max(0, minV - span * 0.1) : minV - span * 0.1;
+        maxV = maxV + span * 0.1;
+      }
+    }
+
+    const yFor = v => {
+      const norm = (v - minV) / Math.max(1e-9, maxV - minV);
+      return padT + (invertY ? norm : 1 - norm) * (H - padT - padB);
+    };
+
+    const yTicks = invertY
+      ? (() => {
+          const lo = Math.max(1, Math.round(minV)), hi = Math.max(lo + 1, Math.round(maxV));
+          const mid = Math.round((lo + hi) / 2);
+          return [...new Set([lo, mid, hi])];
+        })()
+      : (minV < 0 && maxV > 0)
+        ? [minV, 0, maxV]
+        : [minV, (minV + maxV) / 2, maxV];
+
+    const fmtY = v => {
+      if (effMode === "pct" || effMode === "rel") return fmtSignedPct(v, Math.abs(maxV - minV) < 10 ? 1 : 0);
+      if (effMode === "delta") return cfg.deltaFmt(cfg.isPctPoint ? Number(v.toFixed(1)) : Math.round(v));
+      return cfg.axisFmt(cfg.isPctPoint ? Number(v.toFixed(1)) : Math.round(v));
+    };
+
+    let gridSvg = yTicks.map(v => {
+      const y = yFor(v).toFixed(1);
+      const isZero = (effMode === "pct" || effMode === "rel" || effMode === "delta") && Math.abs(v) < 1e-6;
+      return `<line class="${isZero ? "avg-line" : "grid-line"}" x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}"/><text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end">${esc(fmtY(v))}</text>`;
+    }).join("");
+
+    if (effMode === "rel") {
+      gridSvg += `<text class="iso-lbl" x="${padL + 4}" y="${(yFor(0) - 4).toFixed(1)}">${esc(t("avg_line_lbl"))}</text>`;
+    }
+
+    // X-axis date labels with overlap skip
+    const xLabelPositions = [];
+    let lastLblX = -999;
+    const minLblGap = cw < 520 ? 48 : 74;
+    activeDates.forEach((d, idx) => {
+      const x = xForTs(parseTs(d));
+      const isLast = idx === activeDates.length - 1;
+      if (idx === 0 || isLast || x - lastLblX >= minLblGap) {
+        if (isLast && x - lastLblX < minLblGap && xLabelPositions.length > 1) {
+          xLabelPositions.pop();
+        }
+        xLabelPositions.push({ d, x });
+        lastLblX = x;
+      }
+    });
+    const xLblsSvg = xLabelPositions.map(({ d, x }, i) => {
+      const shortD = cw < 520 ? d.slice(5) : d;
+      const anchor = i === 0 && activeDates.length > 1 ? "start" : (i === xLabelPositions.length - 1 && activeDates.length > 1 ? "end" : "middle");
+      return `<line class="grid-line" x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${H - padB}" stroke-opacity="0.45"/><text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="${anchor}">${esc(shortD)}</text>`;
+    }).join("");
+
+    // Right-edge server labels with bidirectional collision avoidance
+    const plotH = H - padT - padB;
+    const minLblY = padT + 9, maxLblY = H - padB - 2;
+    const minStep = Math.min(13, Math.max(9.5, plotH / Math.max(1, series.length)));
+    const endLabels = series.map(({ s, pts }) => {
+      const last = pts[pts.length - 1];
+      return { sid: s._sid, color: s._color, x: xForTs(last.ts) + 7, y: Math.max(minLblY, Math.min(maxLblY, yFor(last.val) + 3.5)) };
+    }).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < endLabels.length; i++) {
+      if (endLabels[i].y - endLabels[i - 1].y < minStep) endLabels[i].y = endLabels[i - 1].y + minStep;
+    }
+    if (endLabels.length && endLabels[endLabels.length - 1].y > maxLblY) {
+      endLabels[endLabels.length - 1].y = maxLblY;
+      for (let i = endLabels.length - 2; i >= 0; i--) {
+        if (endLabels[i + 1].y - endLabels[i].y < minStep) endLabels[i].y = Math.max(minLblY, endLabels[i + 1].y - minStep);
+      }
+    }
+    const lblBySid = new Map(endLabels.map(l => [l.sid, l]));
+
+    const seriesSvg = series.map(({ s, pts }) => {
+      const d = pts.map((p, k) => `${k === 0 ? "M" : "L"}${xForTs(p.ts).toFixed(1)},${yFor(p.val).toFixed(1)}`).join(" ");
+      const dots = pts.map(p => `<circle cx="${xForTs(p.ts).toFixed(1)}" cy="${yFor(p.val).toFixed(1)}" r="${pts.length === 1 ? 4.5 : 3}" fill="${s._color}" stroke="var(--surface)" stroke-width="1.4"/>`).join("");
+      const lbl = lblBySid.get(s._sid);
+      const lblEl = lbl
+        ? `<text x="${lbl.x.toFixed(1)}" y="${lbl.y.toFixed(1)}" style="font-size:10.5px;font-weight:700;fill:${s._color};cursor:pointer;" data-srv-open="${esc(s._sid)}">S${esc(s._sid)}</text>`
+        : "";
+      return `<g class="trend-series" data-srv-group="${esc(s._sid)}">${pts.length > 1 ? `<path class="trend-line" d="${d}" fill="none" stroke="${s._color}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>` : ""}${dots}${lblEl}</g>`;
+    }).join("");
+
+    // Voronoi-style hit columns per active date
+    const xs = activeDates.map(d => ({ d, x: xForTs(parseTs(d)) }));
+    const hitsSvg = xs.map(({ d, x }, idx) => {
+      const leftEdge = idx === 0 ? padL : (xs[idx - 1].x + x) / 2;
+      const rightEdge = idx === xs.length - 1 ? W - padR : (x + xs[idx + 1].x) / 2;
+      const rows = series.map(({ s, pts }) => {
+        const pt = pts.find(p => p.date === d);
+        return pt ? { s, pt } : null;
+      }).filter(Boolean).sort((a, b) => invertY ? (a.pt.val - b.pt.val) : (b.pt.val - a.pt.val));
+      if (!rows.length) return "";
+      const tipRows = rows.map(({ s, pt }) => {
+        const rawStr = cfg.fmt(pt.raw);
+        let extra = "";
+        if (effMode === "pct") extra = ` <span class="dim">(${fmtSignedPct(pt.val)})</span>`;
+        else if (effMode === "rel") extra = ` <span class="dim">(${fmtSignedPct(pt.val)})</span>`;
+        else if (pt.prevRaw != null) {
+          const stepDiff = pt.raw - pt.prevRaw;
+          const stepStr = cfg.deltaFmt(cfg.isPctPoint ? Number(stepDiff.toFixed(1)) : Math.round(stepDiff));
+          const goodStep = cfg.invert ? -stepDiff : stepDiff;
+          const cls = goodStep > 0 ? "up" : goodStep < 0 ? "down" : "flat";
+          extra = ` <span class="delta ${cls}" style="font-size:11px;">${esc(stepStr)}</span>`;
+        }
+        const scopeBit = (opts.hasMixedScope && !opts.scopeN) ? ` <span class="dim" style="font-size:10.5px;">(${pt.snap.raw_alliances}al)</span>` : "";
+        return `<div class="tip-row"><span><b style="color:${s._color}">S${esc(s._sid)}</b>${scopeBit}</span><span class="num"><b>${esc(rawStr)}</b>${extra}</span></div>`;
+      }).join("");
+      const tip = `<b>${esc(d)}</b> · ${esc(cfg.label())}<div style="margin-top:4px;display:grid;gap:2px;">${tipRows}</div>`;
+      return `<rect class="hit" x="${leftEdge.toFixed(1)}" y="${padT}" width="${Math.max(12, rightEdge - leftEdge).toFixed(1)}" height="${plotH}" data-hx="${x.toFixed(1)}" data-tip="${esc(tip)}"/>`;
+    }).join("");
+
+    const ariaLbl = `${t("trends_explorer_title")}: ${cfg.label()} (${servers.length} ${t("server_label")})`;
+    container.innerHTML = `<svg class="trend-svg" role="img" aria-label="${esc(ariaLbl)}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${gridSvg}<line class="trend-crosshair" x1="0" y1="${padT}" x2="0" y2="${H - padB}" hidden/>${xLblsSvg}${seriesSvg}${hitsSvg}</svg>`;
+
+    const svgEl = container.querySelector("svg");
+    const crosshair = svgEl.querySelector(".trend-crosshair");
+    container.querySelectorAll(".hit").forEach(h => {
+      const show = e => {
+        if (crosshair) {
+          crosshair.setAttribute("x1", h.dataset.hx);
+          crosshair.setAttribute("x2", h.dataset.hx);
+          crosshair.hidden = false;
+        }
+        showTip(h.dataset.tip, e.clientX, e.clientY, true);
+      };
+      h.addEventListener("mouseenter", show);
+      h.addEventListener("mousemove", show);
+      h.addEventListener("mouseleave", () => { if (crosshair) crosshair.hidden = true; hideTip(); });
+      h.addEventListener("click", show);
+    });
+    container.querySelectorAll("[data-srv-group]").forEach(g => {
+      g.addEventListener("mouseenter", () => opts.onHover && opts.onHover(g.dataset.srvGroup));
+      g.addEventListener("mouseleave", () => opts.onHover && opts.onHover(""));
+    });
+    container.querySelectorAll("[data-srv-open]").forEach(node => {
+      node.addEventListener("click", e => { e.stopPropagation(); openServerFromAll(node.dataset.srvOpen); });
+    });
+  }
+
+  function drawAllServersTrajectorySvg(container, servers, xKey, yKey, opts = {}) {
+    if (!container) return;
+    if (!servers.length) {
+      container.innerHTML = `<div class="dim" style="padding:28px 0;text-align:center;">${esc(t("need_server_selected"))}</div>`;
+      return;
+    }
+    const xCfg = ALL_TREND_METRICS[xKey] || ALL_TREND_METRICS.total_members;
+    const yCfg = ALL_TREND_METRICS[yKey] || ALL_TREND_METRICS.total_power;
+    const withSnaps = servers.filter(s => s.snaps.length >= 1);
+    if (!withSnaps.length) {
+      container.innerHTML = `<div class="dim" style="padding:28px 0;text-align:center;">${esc(t("need_update_selected"))}</div>`;
+      return;
+    }
+
+    const cw = Math.max(300, container.clientWidth || 560);
+    const W = cw, H = cw < 460 ? 256 : 300;
+    const padL = cw < 460 ? 52 : 60, padR = 24, padT = 22, padB = 40;
+
+    const allX = withSnaps.flatMap(s => s.snaps.map(sn => Number(sn[xKey] || 0)));
+    const allY = withSnaps.flatMap(s => s.snaps.map(sn => Number(sn[yKey] || 0)));
+    const span = (arr, padFrac = 0.14) => {
+      let lo = Math.min(...arr), hi = Math.max(...arr);
+      if (lo === hi) { lo = Math.max(0, lo * 0.85); hi = hi * 1.15 || 1; }
+      const d = hi - lo;
+      return [Math.max(0, lo - d * padFrac), hi + d * padFrac];
+    };
+    const [xMin, xMax] = span(allX, 0.14);
+    const [yMin, yMax] = span(allY, 0.16);
+    const xFor = v => padL + ((v - xMin) / Math.max(1e-9, xMax - xMin)) * (W - padL - padR);
+    const yFor = v => padT + (1 - (v - yMin) / Math.max(1e-9, yMax - yMin)) * (H - padT - padB);
+
+    const xTicks = [xMin, (xMin + xMax) / 2, xMax];
+    const yTicks = [yMin, (yMin + yMax) / 2, yMax];
+    let gridSvg = yTicks.map(v => {
+      const y = yFor(v).toFixed(1);
+      return `<line class="grid-line" x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}"/><text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end">${esc(yCfg.axisFmt(yCfg.isPctPoint ? Number(v.toFixed(1)) : Math.round(v)))}</text>`;
+    }).join("");
+    gridSvg += xTicks.map((v, idx) => {
+      const x = xFor(v).toFixed(1);
+      const anchor = idx === 0 ? "start" : idx === xTicks.length - 1 ? "end" : "middle";
+      return `<line class="grid-line" x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}"/><text x="${x}" y="${H - 22}" text-anchor="${anchor}">${esc(xCfg.axisFmt(xCfg.isPctPoint ? Number(v.toFixed(1)) : Math.round(v)))}</text>`;
+    }).join("");
+    gridSvg += `<text x="${((padL + W - padR) / 2).toFixed(1)}" y="${H - 5}" text-anchor="middle" style="font-weight:600;fill:var(--text-3);">${esc(xCfg.label())}</text>`;
+
+    // Cross-server latest averages
+    const latestSnaps = withSnaps.map(s => s.last);
+    const avgX = latestSnaps.reduce((a, sn) => a + Number(sn[xKey] || 0), 0) / latestSnaps.length;
+    const avgY = latestSnaps.reduce((a, sn) => a + Number(sn[yKey] || 0), 0) / latestSnaps.length;
+    const ax = xFor(avgX).toFixed(1), ay = yFor(avgY).toFixed(1);
+    const avgSvg = `
+      <line class="avg-line" x1="${ax}" y1="${padT}" x2="${ax}" y2="${H - padB}"/>
+      <line class="avg-line" x1="${padL}" y1="${ay}" x2="${W - padR}" y2="${ay}"/>
+      <text class="iso-lbl" x="${Number(ax) + 4}" y="${padT + 11}">${esc(t("avg_line_lbl"))}</text>
+    `;
+
+    const nodes = withSnaps.map(s => {
+      const pts = s.snaps.map(sn => ({ x: xFor(Number(sn[xKey] || 0)), y: yFor(Number(sn[yKey] || 0)), sn }));
+      const end = pts[pts.length - 1];
+      return { s, pts, end, lx: end.x, ly: Math.max(padT + 13, end.y - 10) };
+    });
+    for (let iter = 0; iter < 65; iter++) {
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const a = nodes[i], b = nodes[j];
+          const dx = a.lx - b.lx, dy = a.ly - b.ly;
+          if (Math.abs(dx) < 40 && Math.abs(dy) < 16) {
+            const py = (dy >= 0 ? 1 : -1) * 2.6;
+            const px = (dx >= 0 ? 1 : -1) * 2.2;
+            a.ly += py; b.ly -= py; a.lx += px; b.lx -= px;
+          }
+        }
+        for (let j = 0; j < nodes.length; j++) {
+          if (i === j) continue;
+          const dx = nodes[i].lx - nodes[j].end.x, dy = nodes[i].ly - nodes[j].end.y;
+          if (Math.abs(dx) < 24 && Math.abs(dy) < 12) {
+            nodes[i].ly += (dy >= 0 ? 1 : -1) * 2.0;
+          }
+        }
+        nodes[i].lx = Math.max(padL + 18, Math.min(W - padR - 18, nodes[i].lx));
+        nodes[i].ly = Math.max(padT + 13, Math.min(H - padB - 6, nodes[i].ly));
+      }
+    }
+
+    const trajSvg = nodes.map(({ s, pts, end, lx, ly }) => {
+      const start = pts[0];
+      const sx = Number(start.sn[xKey] || 0), ex = Number(end.sn[xKey] || 0);
+      const sy = Number(start.sn[yKey] || 0), ey = Number(end.sn[yKey] || 0);
+      const tip = pts.length >= 2
+        ? `<b>S${esc(s._sid)}</b> <span class="dim">(${esc(start.sn.date)} → ${esc(end.sn.date)})</span><br>${esc(xCfg.label())}: <span class="num">${esc(xCfg.fmt(sx))} → <b>${esc(xCfg.fmt(ex))}</b></span> (${esc(xCfg.deltaFmt(ex - sx))})<br>${esc(yCfg.label())}: <span class="num">${esc(yCfg.fmt(sy))} → <b>${esc(yCfg.fmt(ey))}</b></span> (${esc(yCfg.deltaFmt(ey - sy))})<br><span class="dim">${esc(t("click_open_srv", { n: s._sid }))}</span>`
+        : `<b>S${esc(s._sid)}</b> <span class="dim">(${esc(end.sn.date)})</span><br>${esc(xCfg.label())}: <b class="num">${esc(xCfg.fmt(ex))}</b><br>${esc(yCfg.label())}: <b class="num">${esc(yCfg.fmt(ey))}</b><br><span class="dim">${esc(t("click_open_srv", { n: s._sid }))}</span>`;
+      let pathHtml = "";
+      let arrowHtml = "";
+      if (pts.length >= 2) {
+        const polyPts = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+        pathHtml += `<polyline points="${polyPts}" fill="none" stroke="${s._color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.88"/>`;
+        pathHtml += `<circle cx="${start.x.toFixed(1)}" cy="${start.y.toFixed(1)}" r="4" fill="var(--surface)" stroke="${s._color}" stroke-width="2"/>`;
+        const prev = pts[pts.length - 2];
+        const dx = end.x - prev.x, dy = end.y - prev.y;
+        if (Math.hypot(dx, dy) > 4) {
+          const deg = (Math.atan2(dy, dx) * 180 / Math.PI).toFixed(1);
+          arrowHtml = `<path d="M-8,-4 L0,0 L-8,4" fill="none" stroke="${s._color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(${end.x.toFixed(1)},${end.y.toFixed(1)}) rotate(${deg})"/>`;
+        }
+      }
+      const dist = Math.hypot(lx - end.x, ly - end.y);
+      const leader = dist > 16
+        ? `<line x1="${end.x.toFixed(1)}" y1="${end.y.toFixed(1)}" x2="${lx.toFixed(1)}" y2="${(ly + 2).toFixed(1)}" stroke="${s._color}" stroke-opacity="0.4" stroke-width="1"/>`
+        : "";
+      return `<g class="traj-group" data-srv-group="${esc(s._sid)}" data-srv-open="${esc(s._sid)}" data-tip="${esc(tip)}">
+        ${leader}${pathHtml}${arrowHtml}
+        <circle cx="${end.x.toFixed(1)}" cy="${end.y.toFixed(1)}" r="5" fill="${s._color}" stroke="var(--surface)" stroke-width="1.5"/>
+        <circle cx="${end.x.toFixed(1)}" cy="${end.y.toFixed(1)}" r="12" fill="transparent"/>
+        <text class="bubble-lbl" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle">S${esc(s._sid)}</text>
+      </g>`;
+    }).join("");
+
+    const ariaLbl = `${t("traj_title")}: ${xCfg.label()} vs ${yCfg.label()}`;
+    container.innerHTML = `<svg class="trend-svg" role="img" aria-label="${esc(ariaLbl)}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${gridSvg}${avgSvg}${trajSvg}</svg>`;
+
+    container.querySelectorAll(".traj-group").forEach(g => {
+      g.addEventListener("mouseenter", e => { opts.onHover && opts.onHover(g.dataset.srvGroup); showTip(g.dataset.tip, e.clientX, e.clientY, true); });
+      g.addEventListener("mousemove", e => showTip(g.dataset.tip, e.clientX, e.clientY, true));
+      g.addEventListener("mouseleave", () => { opts.onHover && opts.onHover(""); hideTip(); });
+      g.addEventListener("click", () => openServerFromAll(g.dataset.srvOpen));
+    });
+  }
+
+  function sparklineSvg(snaps, key, color, invert = false) {
+    if (!snaps || snaps.length < 2) return `<span class="dim">—</span>`;
+    const vals = snaps.map(sn => Number(sn[key] || 0));
+    let minV = Math.min(...vals), maxV = Math.max(...vals);
+    if (minV === maxV) { minV -= 1; maxV += 1; }
+    const W = 72, H = 22, pad = 3;
+    const pts = vals.map((v, i) => {
+      const x = pad + (i / (vals.length - 1)) * (W - pad * 2);
+      const norm = (v - minV) / (maxV - minV);
+      const y = pad + (invert ? norm : 1 - norm) * (H - pad * 2);
+      return [x, y];
+    });
+    const d = pts.map(([x, y], i) => `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+    const [lx, ly] = pts[pts.length - 1];
+    return `<svg class="sparkline" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><path d="${d}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="2.4" fill="${color}"/></svg>`;
+  }
+
+  async function renderAllServersTrends() {
+    document.getElementById("compareToggle").hidden = true;
+    document.getElementById("svsPanel").hidden = true;
+    ["overview", "alliances", "players", "trends"].forEach(k => {
+      document.getElementById(`view-${k}`).hidden = true;
+    });
+    document.getElementById("view-all-servers").hidden = true;
+    const el = document.getElementById("view-all-trends");
+    el.hidden = false;
+
+    const rawServers = await ensureAllServerTrends();
+    const ds = buildAllTrendDataset(rawServers);
+    const { servers, allDates, dateCoverage, commonDates, activeDates, minScopeAl, maxScopeAl, hasMixedScope, scopeN } = ds;
+
+    const qCmpBtn = document.getElementById("quickCompareBtn");
+    qCmpBtn.hidden = servers.length < 2;
+    qCmpBtn.textContent = t("compare_two_btn");
+
+    document.getElementById("pageTitle").textContent = t("all_trends_title");
+    document.title = `ZR-117 · ${t("all_trends_title")}`;
+    const dateRangeStr = activeDates.length >= 2
+      ? `${activeDates[0]} → ${activeDates[activeDates.length - 1]}`
+      : (activeDates[0] || "—");
+    const scopePill = scopeN > 0
+      ? t("matched_scope_pill", { n: fmt(scopeN) })
+      : (maxScopeAl ? t("scope_top_alliances", { n: minScopeAl === maxScopeAl ? fmt(maxScopeAl) : `${fmt(minScopeAl)}–${fmt(maxScopeAl)}` }) : "");
+    document.getElementById("serverMeta").innerHTML = `
+      <span class="pill pill-home">${esc(t("servers_n", { n: fmt(servers.length) }))}</span>
+      <span class="pill">${esc(t("updates_n", { n: fmt(activeDates.length) }))} · ${esc(dateRangeStr)}</span>
+      ${scopePill ? `<span class="pill">${esc(scopePill)}</span>` : ""}
+      ${state.catalog?.updated_at_et ? `<span class="pill">${esc(t("captured_at", { time: state.catalog.updated_at_et }))}</span>` : ""}
+    `;
+    document.getElementById("footerStamp").textContent = state.catalog?.updated_at_et || "";
+
+    const visibleServers = servers.filter(s => !state.allHiddenServers.has(s._sid));
+    if (state.allTrendSpotlight && !visibleServers.some(s => s._sid === state.allTrendSpotlight)) {
+      state.allTrendSpotlight = "";
+    }
+
+    const withTwo = visibleServers.filter(s => s.snaps.length >= 2);
+    const pickBestGrowth = key => withTwo
+      .map(s => ({ s, st: serverDeltaStat(s, key) }))
+      .sort((a, b) => b.st.goodDelta - a.st.goodDelta || (b.st.pctDelta || 0) - (a.st.pctDelta || 0))[0] || null;
+
+    const kpiCard = (item, labelKey, isInt = false) => {
+      if (!item) {
+        return `<div class="card"><div class="tile-label">${esc(t(labelKey))}</div><div class="tile-value dim">—</div><div class="tile-sub">${esc(t("need_two_updates_note"))}</div></div>`;
+      }
+      const { s, st } = item;
+      const valStr = isInt ? fmtSignedInt(st.rawDelta) : fmtSignedShort(st.rawDelta);
+      const pctStr = st.pctDelta != null ? fmtSignedPct(st.pctDelta) : "";
+      const dailyStr = isInt ? fmtSignedInt(st.dailyDelta) : fmtSignedShort(st.dailyDelta);
+      return `<button type="button" class="card" data-open-srv="${esc(s._sid)}">
+        <div class="tile-label">${esc(t(labelKey))}</div>
+        <div class="tile-value num" style="color:${s._color}">S${esc(s._sid)} · ${esc(valStr)}</div>
+        <div class="tile-sub">${pctStr ? `<b class="num">${esc(pctStr)}</b> · ` : ""}<span class="num">${esc(t("kpi_per_day", { v: dailyStr }))}</span> · <span class="num">${esc(isInt ? `${fmt(st.start)} → ${fmt(st.end)}` : `${fmtShort(st.start)} → ${fmtShort(st.end)}`)}</span></div>
+      </button>`;
+    };
+
+    const kpisHtml = servers.length ? `<div class="kpis">
+      ${kpiCard(pickBestGrowth("total_power"), "kpi_fastest_power", false)}
+      ${kpiCard(pickBestGrowth("avg_power"), "kpi_fastest_avg", false)}
+      ${kpiCard(pickBestGrowth("hq30_count"), "kpi_fastest_hq30", true)}
+      ${kpiCard(pickBestGrowth("top10_power"), "kpi_fastest_top10", false)}
+    </div>` : "";
+
+    const activeDateSet = new Set(activeDates);
+    const isCommonActive = activeDates.length === commonDates.length && activeDates.every((d, i) => d === commonDates[i]);
+    const showCommonBtn = commonDates.length < allDates.length && !isCommonActive;
+    const showAllDatesBtn = activeDates.length < allDates.length;
+
+    const filterStripHtml = `<div class="filter-strip">
+      <div class="srv-chip-bar" role="group" aria-label="${esc(t("server_label"))}">
+        ${servers.map(s => {
+          const active = !state.allHiddenServers.has(s._sid);
+          return `<button type="button" class="srv-chip" data-toggle-srv="${esc(s._sid)}" aria-pressed="${active}" style="--chip-c:${s._color}">
+            <i class="dot"></i><span>S${esc(s._sid)}</span>
+          </button>`;
+        }).join("")}
+        <span class="chip-actions">
+          ${state.allHiddenServers.size ? `<button type="button" class="btn chip-action-btn" id="trendsShowAllSrvsBtn">${esc(t("filter_all"))}</button>` : ""}
+          ${servers.length > 5 ? `<button type="button" class="btn chip-action-btn" id="trendsTop5SrvsBtn">${esc(t("btn_top5"))}</button>` : ""}
+          ${visibleServers.length ? `<button type="button" class="btn chip-action-btn" id="trendsClearSrvsBtn">${esc(t("btn_clear"))}</button>` : ""}
+        </span>
+      </div>
+      <div class="update-chip-bar" role="group" aria-label="${esc(t("updates_label"))}">
+        <span class="update-lbl">${esc(t("updates_label"))}:</span>
+        ${allDates.map(d => {
+          const on = activeDateSet.has(d);
+          const cnt = dateCoverage.get(d) || 0;
+          return `<button type="button" class="update-chip" data-toggle-date="${esc(d)}" aria-pressed="${on}">
+            <span>${esc(d)}</span><span class="uchip-n num">· ${cnt}</span>
+          </button>`;
+        }).join("")}
+        <span class="chip-actions">
+          ${showAllDatesBtn ? `<button type="button" class="btn chip-action-btn" id="trendsAllDatesBtn">${esc(t("filter_all"))}</button>` : ""}
+          ${showCommonBtn ? `<button type="button" class="btn chip-action-btn" id="trendsCommonDatesBtn">${esc(t("updates_common"))}</button>` : ""}
+          ${hasMixedScope ? `<button type="button" class="pill toggle" id="matchScopeToggle" aria-pressed="${state.allTrendMatchScope}" style="height:30px;font-size:12px;">
+            <span class="toggle-track" aria-hidden="true"><span></span></span>
+            <span>${esc(t("match_top_alliances", { n: minScopeAl }))}</span>
+          </button>` : ""}
+        </span>
+      </div>
+    </div>`;
+
+    const metricCfg = ALL_TREND_METRICS[state.allTrendMetric] || ALL_TREND_METRICS.total_power;
+    const effMode = (metricCfg.noPct && (state.allTrendMode === "pct" || state.allTrendMode === "rel")) ? "raw" : state.allTrendMode;
+    const metricPresets = [
+      ["total_power", "m_total_power"],
+      ["avg_power", "m_avg_power"],
+      ["hq30_count", "m_hq30_count"],
+      ["top10_power", "m_top10_power"],
+      ["power_rank", "m_power_rank"],
+    ];
+    const trendMetricOpts = sel => Object.entries(ALL_TREND_METRICS).map(([k, m]) =>
+      `<option value="${esc(k)}" ${sel === k ? "selected" : ""}>${esc(m.label())}</option>`
+    ).join("");
+
+    const heroHtml = `
+      <div class="card section">
+        <div class="toolbar" style="margin-bottom:10px;">
+          <h2 style="margin:0">${esc(t("trends_explorer_title"))}</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-left:auto;">
+            <select class="select" id="allTrendMetricSel" aria-label="${esc(t("trends_explorer_title"))}" style="height:32px;font-size:12.5px;">${trendMetricOpts(state.allTrendMetric)}</select>
+            <div class="segmented" id="allTrendModeSeg">
+              <button type="button" data-tmode="raw" aria-pressed="${effMode === "raw"}">${esc(t("tmode_raw"))}</button>
+              <button type="button" data-tmode="pct" aria-pressed="${effMode === "pct"}" ${metricCfg.noPct ? "hidden" : ""}>${esc(t("tmode_pct"))}</button>
+              <button type="button" data-tmode="rel" aria-pressed="${effMode === "rel"}" ${metricCfg.noPct ? "hidden" : ""}>${esc(t("tmode_rel"))}</button>
+              <button type="button" data-tmode="delta" aria-pressed="${effMode === "delta"}">${esc(t("tmode_delta"))}</button>
+            </div>
+          </div>
+        </div>
+        <div class="preset-row" id="trendMetricPresets" style="margin-bottom:10px;">
+          ${metricPresets.map(([k, lk]) => `<button type="button" class="pill toggle" data-tmetric="${k}" aria-pressed="${state.allTrendMetric === k}" style="cursor:pointer;">${esc(t(lk))}</button>`).join("")}
+        </div>
+        <div class="legend" style="gap:4px 6px;">
+          ${visibleServers.map(s => `<button type="button" class="legend-btn" data-legend-srv="${esc(s._sid)}" aria-pressed="${state.allTrendSpotlight === s._sid}"><i style="background:${s._color}"></i><span>S${esc(s._sid)}</span></button>`).join("")}
+        </div>
+        <div class="chart" id="chAllTrends"></div>
+        <p class="note">${esc(t("trends_explorer_note"))}</p>
+        ${hasMixedScope && !scopeN ? `<p class="note" style="color:var(--gold);">${esc(t("mixed_scope_note", { min: minScopeAl, max: maxScopeAl }))}</p>` : ""}
+        ${activeDates.length < 2 ? `<p class="note">${esc(t("need_two_updates_note"))}</p>` : ""}
+      </div>`;
+
+    // Growth & Velocity horizontal diverging bars
+    const allowPctGrowth = !metricCfg.noPct && !metricCfg.isPctPoint;
+    const effGrowthMode = (!allowPctGrowth && state.allGrowthMode === "pct") ? "abs" : state.allGrowthMode;
+    const growthItems = visibleServers.map(s => {
+      const st = serverDeltaStat(s, state.allTrendMetric);
+      const val = effGrowthMode === "pct" ? (st.pctDelta ?? 0) : effGrowthMode === "daily" ? st.dailyDelta : st.goodDelta;
+      return { s, st, val };
+    });
+    growthItems.sort((a, b) => {
+      if (state.allGrowthSort === "growth_asc") return a.val - b.val || Number(a.s._sid) - Number(b.s._sid);
+      if (state.allGrowthSort === "latest_desc") return (metricCfg.invert ? (a.st.end - b.st.end) : (b.st.end - a.st.end)) || b.val - a.val;
+      if (state.allGrowthSort === "srv") return Number(a.s._sid) - Number(b.s._sid);
+      return b.val - a.val || Number(a.s._sid) - Number(b.s._sid);
+    });
+
+    const gVals = growthItems.filter(x => x.st.valid).map(x => x.val);
+    const gMin = gVals.length ? Math.min(0, ...gVals) : 0;
+    const gMax = gVals.length ? Math.max(0, ...gVals) : 1;
+    const gSpan = Math.max(1e-9, gMax - gMin);
+    const zeroPct = gMin < 0 && gMax > 0 ? (-gMin / gSpan) * 100 : (gMax <= 0 ? 100 : 0);
+
+    const growthRowsHtml = !visibleServers.length
+      ? `<p class="dim" style="margin:0;">${esc(t("need_server_selected"))}</p>`
+      : withTwo.length === 0
+        ? `<p class="dim" style="margin:0;">${esc(t("need_two_updates_note"))}</p>`
+        : growthItems.map(({ s, st, val }) => {
+            if (!st.valid) {
+              return `<div class="growth-row">
+                <button type="button" class="stack-srv" data-open-srv="${esc(s._sid)}"><i style="background:${s._color}"></i><span>S${esc(s._sid)}</span></button>
+                <div class="growth-track" style="opacity:.4;"><div class="growth-zero" style="left:${zeroPct.toFixed(1)}%"></div></div>
+                <span class="growth-val dim num">—</span>
+              </div>`;
+            }
+            const leftPct = val >= 0 ? zeroPct : Math.max(0, zeroPct - (Math.abs(val) / gSpan) * 100);
+            const widthPct = Math.max(1.5, (Math.abs(val) / gSpan) * 100);
+            const cls = val > 0 ? "up" : val < 0 ? "down" : "flat";
+            let lblStr;
+            if (effGrowthMode === "pct") lblStr = fmtSignedPct(val);
+            else if (effGrowthMode === "daily") {
+              const dVal = cfgOrRound(metricCfg, st.dailyDelta);
+              lblStr = metricCfg.invert
+                ? (st.dailyDelta === 0 ? "0" : t("kpi_per_day", { v: (st.dailyDelta > 0 ? "▲" : "▼") + Math.abs(st.dailyDelta).toFixed(1) }))
+                : t("kpi_per_day", { v: metricCfg.deltaFmt(dVal) });
+            } else {
+              lblStr = metricCfg.deltaFmt(metricCfg.isPctPoint ? Number(st.rawDelta.toFixed(1)) : Math.round(st.rawDelta));
+            }
+            const tip = `<b>S${esc(s._sid)} · ${esc(metricCfg.label())}</b><br>${esc(s.first.date)} → ${esc(s.last.date)} (${st.days}d)<br>${esc(metricCfg.fmt(st.start))} → <b>${esc(metricCfg.fmt(st.end))}</b><br>${esc(t("col_delta"))}: <span class="num"><b>${esc(metricCfg.deltaFmt(metricCfg.isPctPoint ? Number(st.rawDelta.toFixed(1)) : Math.round(st.rawDelta)))}</b>${st.pctDelta != null ? ` (${esc(fmtSignedPct(st.pctDelta))})` : ""}</span>${hasMixedScope && !scopeN ? `<br><span class="dim">${s.first.raw_alliances} → ${s.last.raw_alliances} ${esc(t("kpi_alliances"))}</span>` : ""}`;
+            return `<div class="growth-row">
+              <button type="button" class="stack-srv" data-open-srv="${esc(s._sid)}"><i style="background:${s._color}"></i><span>S${esc(s._sid)}</span></button>
+              <div class="growth-track" data-tip="${esc(tip)}">
+                ${gMin < 0 && gMax > 0 ? `<div class="growth-zero" style="left:${zeroPct.toFixed(2)}%"></div>` : ""}
+                <div class="growth-fill${val < 0 ? " neg" : ""}" style="left:${leftPct.toFixed(2)}%;width:${widthPct.toFixed(2)}%;background:${val < 0 ? "var(--down)" : s._color}"></div>
+              </div>
+              <span class="growth-val num"><span class="delta ${cls}">${esc(lblStr)}</span></span>
+            </div>`;
+          }).join("");
+
+    function cfgOrRound(cfg, v) {
+      return cfg.isPctPoint ? Number(v.toFixed(1)) : Math.round(v);
+    }
+
+    // Trajectory Explorer controls
+    const trajOpts = sel => Object.entries(ALL_TREND_METRICS)
+      .filter(([k]) => k !== "power_rank")
+      .map(([k, m]) => `<option value="${esc(k)}" ${sel === k ? "selected" : ""}>${esc(m.label())}</option>`).join("");
+
+    const vizGridHtml = `
+      <div class="viz-grid">
+        <div class="card">
+          <div class="toolbar" style="margin-bottom:10px;">
+            <h2 style="margin:0">${esc(t("growth_title"))} · ${esc(metricCfg.label())}</h2>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-left:auto;">
+              <div class="segmented" id="growthModeSeg">
+                <button type="button" data-gmode="abs" aria-pressed="${effGrowthMode === "abs"}">${esc(t("gmode_abs"))}</button>
+                <button type="button" data-gmode="pct" aria-pressed="${effGrowthMode === "pct"}" ${!allowPctGrowth ? "hidden" : ""}>${esc(t("gmode_pct"))}</button>
+                <button type="button" data-gmode="daily" aria-pressed="${effGrowthMode === "daily"}">${esc(t("gmode_daily"))}</button>
+              </div>
+              <select class="select" id="growthSortSel" aria-label="${esc(t("growth_title"))}" style="height:32px;font-size:12.5px;">
+                <option value="growth_desc" ${state.allGrowthSort === "growth_desc" ? "selected" : ""}>${esc(t("gsort_high"))}</option>
+                <option value="growth_asc" ${state.allGrowthSort === "growth_asc" ? "selected" : ""}>${esc(t("gsort_low"))}</option>
+                <option value="latest_desc" ${state.allGrowthSort === "latest_desc" ? "selected" : ""}>${esc(t("gsort_latest"))}</option>
+                <option value="srv" ${state.allGrowthSort === "srv" ? "selected" : ""}>${esc(t("gsort_srv"))}</option>
+              </select>
+            </div>
+          </div>
+          <div class="growth-list" id="growthList">${growthRowsHtml}</div>
+          <p class="note">${esc(t("growth_note"))}</p>
+        </div>
+
+        <div class="card">
+          <div class="toolbar" style="margin-bottom:10px;">
+            <h2 style="margin:0">${esc(t("traj_title"))}</h2>
+          </div>
+          <div class="explorer-controls">
+            <div class="preset-row" id="trajPresets">
+              ${[
+                ["pwr_pop", "preset_pwr_pop"],
+                ["quality_top", "preset_quality_top"],
+                ["hq_pop", "preset_hq_pop"],
+                ["kills_pwr", "preset_kills_pwr"],
+              ].map(([k, lk]) => `<button type="button" class="pill toggle" data-trajpreset="${k}" aria-pressed="${state.allTrajPreset === k}" style="cursor:pointer;">${esc(t(lk))}</button>`).join("")}
+            </div>
+            <div class="axis-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+              <div class="axis-field"><label for="trajXSel">${esc(t("axis_x"))}</label><select class="select" id="trajXSel">${trajOpts(state.allTrajX)}</select></div>
+              <div class="axis-field"><label for="trajYSel">${esc(t("axis_y"))}</label><select class="select" id="trajYSel">${trajOpts(state.allTrajY)}</select></div>
+            </div>
+          </div>
+          <div class="chart" id="chServerTraj"></div>
+          <p class="note">${esc(t("traj_note"))}</p>
+        </div>
+      </div>`;
+
+    // Server Trends Matrix (sortable-table compliant)
+    const basis = state.allTrendsMatrixBasis;
+    const mKey = state.allTrendsMatrixSort;
+    const mDir = state.allTrendsMatrixDir;
+    const sortVal = (s, key) => {
+      if (key === "server") return Number(s._sid);
+      const st = serverDeltaStat(s, key);
+      if (basis === "latest") return st.end;
+      if (basis === "pct") return st.pctDelta != null ? st.pctDelta : st.goodDelta;
+      return st.goodDelta;
+    };
+    const matrixServers = visibleServers.slice().sort((a, b) => {
+      const av = sortVal(a, mKey), bv = sortVal(b, mKey);
+      const mul = mDir === "asc" ? 1 : -1;
+      return (av - bv) * mul || Number(b.last?.total_power || 0) - Number(a.last?.total_power || 0);
+    });
+
+    const sortIconSvg = `<svg class="sort-icon" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg>`;
+    const tmTh = (key, label, cls = "r") => {
+      const active = mKey === key;
+      const ariaSort = active ? ` aria-sort="${mDir === "asc" ? "ascending" : "descending"}"` : "";
+      return `<th scope="col" class="${cls}" data-type="number" data-tsort="${esc(key)}"${ariaSort}><button type="button" class="th-sort-btn" commandfor="allTrendsMatrixTable" command="--sort" aria-description="${esc(t("sortable_desc"))}"><span>${esc(label)}</span>${sortIconSvg}</button></th>`;
+    };
+
+    const metricCell = (s, key, extraCls = "") => {
+      const cfg = ALL_TREND_METRICS[key];
+      const st = serverDeltaStat(s, key);
+      const dAttr = `data-val-delta="${st.goodDelta}" data-val-pct="${st.pctDelta != null ? st.pctDelta : st.goodDelta}" data-val-latest="${st.end}"`;
+      if (!s.last) return `<td class="r num dim ${extraCls}" ${dAttr}>—</td>`;
+      const endStr = cfg.fmt(st.end);
+      if (!st.valid) return `<td class="r num ${extraCls}" ${dAttr}><b>${esc(endStr)}</b></td>`;
+      const dStr = cfg.deltaFmt(cfg.isPctPoint ? Number(st.rawDelta.toFixed(1)) : Math.round(st.rawDelta));
+      const dCls = st.goodDelta > 0 ? "up" : st.goodDelta < 0 ? "down" : "flat";
+      const pctBit = st.pctDelta != null ? ` (${fmtSignedPct(st.pctDelta)})` : "";
+      return `<td class="r num ${extraCls}" ${dAttr}><b>${esc(endStr)}</b><span class="sub"><span class="delta ${dCls}">${esc(dStr)}${esc(pctBit)}</span></span></td>`;
+    };
+
+    const matrixHtml = `
+      <div class="card section" style="padding:0;">
+        <div style="padding:14px 16px 8px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <h2 id="allTrendsMatrixHeading" style="margin:0;">${esc(t("tmatrix_title"))}</h2>
+            <span class="dim" style="font-size:12px;">${esc(t("tmatrix_hint"))}</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+            <div class="segmented" id="trendsMatrixBasisSeg">
+              <button type="button" data-mbasis="delta" aria-pressed="${basis === "delta"}">${esc(t("tmatrix_basis_delta"))}</button>
+              <button type="button" data-mbasis="pct" aria-pressed="${basis === "pct"}">${esc(t("tmatrix_basis_pct"))}</button>
+              <button type="button" data-mbasis="latest" aria-pressed="${basis === "latest"}">${esc(t("tmatrix_basis_latest"))}</button>
+            </div>
+            <button type="button" class="btn" id="allTrendsCsvBtn" style="min-height:32px;font-size:12.5px;">${esc(t("export_csv"))}</button>
+          </div>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="allTrendsMatrixHeading" style="border:0;">
+          <table id="allTrendsMatrixTable">
+            <caption class="sr-only">${esc(t("tmatrix_title"))} (${esc(dateRangeStr)})</caption>
+            <thead><tr>
+              ${tmTh("server", t("col_server"), "")}
+              ${tmTh("power_rank", t("col_rank"), "r hide-sm")}
+              ${tmTh("total_power", t("col_power"), "r")}
+              ${tmTh("total_members", t("col_pop"), "r")}
+              ${tmTh("avg_power", t("col_avg"), "r")}
+              ${tmTh("top10_power", t("col_top10"), "r hide-md")}
+              ${tmTh("hq30_count", t("metric_hq30"), "r hide-sm")}
+              ${tmTh("total_kills", t("col_kills"), "r hide-md")}
+              <th scope="col" class="r hide-sm">${esc(t("col_trend"))}</th>
+            </tr></thead>
+            <tbody>${matrixServers.map(s => {
+              const rkSt = serverDeltaStat(s, "power_rank");
+              const rkShift = rkSt.valid
+                ? (rkSt.goodDelta > 0 ? `<span class="rank-shift up">▲${Math.round(rkSt.goodDelta)}</span>` : rkSt.goodDelta < 0 ? `<span class="rank-shift down">▼${Math.abs(Math.round(rkSt.goodDelta))}</span>` : `<span class="rank-shift flat">—</span>`)
+                : "";
+              const srvScopeNote = s.first && s.last && s.first.raw_alliances !== s.last.raw_alliances && !scopeN
+                ? `<span class="scope-tag">${s.first.raw_alliances}→${s.last.raw_alliances}</span>`
+                : "";
+              const srvDates = s.snaps.length >= 2 ? `${s.first.date} → ${s.last.date}` : (s.last ? s.last.date : "—");
+              const hqSt = serverDeltaStat(s, "hq30_count");
+              const srvAttr = `data-val-delta="${Number(s._sid)}" data-val-pct="${Number(s._sid)}" data-val-latest="${Number(s._sid)}"`;
+              const rkAttr = `data-val-delta="${rkSt.goodDelta}" data-val-pct="${rkSt.goodDelta}" data-val-latest="${rkSt.end}"`;
+              return `<tr class="clickable" data-open-srv="${esc(s._sid)}">
+                <th scope="row" ${srvAttr}>
+                  <span class="name-with-media"><i style="width:9px;height:9px;border-radius:50%;background:${s._color};display:inline-block;flex:none;"></i><span><button type="button" class="row-link">S${esc(s._sid)}</button>${srvScopeNote}<span class="sub">${esc(srvDates)}</span></span></span>
+                  <span class="sub sub-row show-sm num">${s.last ? `#${s.last.power_rank}` : ""}${rkShift} · HQ30+ ${s.last ? fmt(s.last.hq30_count) : "—"} (${hqSt.valid ? esc(fmtSignedInt(hqSt.rawDelta)) : "—"})</span>
+                </th>
+                <td class="r num hide-sm" ${rkAttr}><b>${s.last ? `#${s.last.power_rank}` : "—"}</b>${rkShift}</td>
+                ${metricCell(s, "total_power")}
+                ${metricCell(s, "total_members")}
+                ${metricCell(s, "avg_power")}
+                ${metricCell(s, "top10_power", "hide-md")}
+                ${metricCell(s, "hq30_count", "hide-sm")}
+                ${metricCell(s, "total_kills", "hide-md")}
+                <td class="r hide-sm">${sparklineSvg(s.snaps, state.allTrendMetric, s._color, !!metricCfg.invert)}</td>
+              </tr>`;
+            }).join("") || `<tr><td colspan="9" class="dim" style="padding:24px;text-align:center;">${esc(t("need_server_selected"))}</td></tr>`}</tbody>
+          </table>
+        </div>
+      </div>`;
+
+    el.innerHTML = kpisHtml + filterStripHtml + heroHtml + vizGridHtml + matrixHtml;
+
+    const handleHoverSpotlight = sid => applyTrendSpotlight(el, sid);
+    const drawTrends = () => drawAllServersTrendsSvg(document.getElementById("chAllTrends"), visibleServers, activeDates, state.allTrendMetric, effMode, {
+      hasMixedScope, scopeN, onHover: handleHoverSpotlight,
+    });
+    const drawTraj = () => drawAllServersTrajectorySvg(document.getElementById("chServerTraj"), visibleServers, state.allTrajX, state.allTrajY, {
+      onHover: handleHoverSpotlight,
+    });
+    chartRedraws.clear();
+    chartRedraws.add(drawTrends);
+    chartRedraws.add(drawTraj);
+    drawTrends();
+    drawTraj();
+    if (state.allTrendSpotlight) applyTrendSpotlight(el, "");
+
+    // Wire interactions
+    el.querySelectorAll("[data-open-srv]").forEach(node => {
+      node.onclick = e => {
+        if (e.target.closest("th[scope='col']")) return;
+        openServerFromAll(node.dataset.openSrv);
+      };
+    });
+    el.querySelectorAll("[data-toggle-srv]").forEach(btn => {
+      btn.onclick = () => {
+        const sid = btn.dataset.toggleSrv;
+        if (state.allHiddenServers.has(sid)) state.allHiddenServers.delete(sid);
+        else state.allHiddenServers.add(sid);
+        renderAllServersTrends();
+      };
+    });
+    const showAllBtn = document.getElementById("trendsShowAllSrvsBtn");
+    if (showAllBtn) showAllBtn.onclick = () => { state.allHiddenServers.clear(); renderAllServersTrends(); };
+    const top5Btn = document.getElementById("trendsTop5SrvsBtn");
+    if (top5Btn) {
+      top5Btn.onclick = () => {
+        const top5 = servers.slice().sort((a, b) => Number(b.last?.total_power || 0) - Number(a.last?.total_power || 0)).slice(0, 5).map(s => s._sid);
+        const keep = new Set(top5);
+        state.allHiddenServers = new Set(servers.map(s => s._sid).filter(id => !keep.has(id)));
+        renderAllServersTrends();
+      };
+    }
+    const clearBtn = document.getElementById("trendsClearSrvsBtn");
+    if (clearBtn) {
+      clearBtn.onclick = () => {
+        state.allHiddenServers = new Set(servers.map(s => s._sid));
+        renderAllServersTrends();
+      };
+    }
+
+    el.querySelectorAll("[data-toggle-date]").forEach(btn => {
+      btn.onclick = () => {
+        const d = btn.dataset.toggleDate;
+        const next = new Set(activeDates);
+        if (next.has(d)) next.delete(d);
+        else next.add(d);
+        state.allTrendSelectedDates = next;
+        renderAllServersTrends();
+      };
+    });
+    const allDatesBtn = document.getElementById("trendsAllDatesBtn");
+    if (allDatesBtn) allDatesBtn.onclick = () => { state.allTrendSelectedDates = new Set(allDates); renderAllServersTrends(); };
+    const commonDatesBtn = document.getElementById("trendsCommonDatesBtn");
+    if (commonDatesBtn) commonDatesBtn.onclick = () => { state.allTrendSelectedDates = null; renderAllServersTrends(); };
+    const scopeBtn = document.getElementById("matchScopeToggle");
+    if (scopeBtn) scopeBtn.onclick = () => { state.allTrendMatchScope = !state.allTrendMatchScope; renderAllServersTrends(); };
+
+    document.getElementById("allTrendMetricSel").onchange = e => { state.allTrendMetric = e.target.value; renderAllServersTrends(); };
+    el.querySelectorAll("#trendMetricPresets [data-tmetric]").forEach(b => {
+      b.onclick = () => { state.allTrendMetric = b.dataset.tmetric; renderAllServersTrends(); };
+    });
+    el.querySelectorAll("#allTrendModeSeg [data-tmode]").forEach(b => {
+      b.onclick = () => { state.allTrendMode = b.dataset.tmode; renderAllServersTrends(); };
+    });
+    el.querySelectorAll("[data-legend-srv]").forEach(b => {
+      b.addEventListener("mouseenter", () => applyTrendSpotlight(el, b.dataset.legendSrv));
+      b.addEventListener("mouseleave", () => applyTrendSpotlight(el, ""));
+      b.addEventListener("click", () => {
+        const sid = b.dataset.legendSrv;
+        state.allTrendSpotlight = state.allTrendSpotlight === sid ? "" : sid;
+        applyTrendSpotlight(el, "");
+      });
+    });
+
+    el.querySelectorAll("#growthModeSeg [data-gmode]").forEach(b => {
+      b.onclick = () => { state.allGrowthMode = b.dataset.gmode; renderAllServersTrends(); };
+    });
+    document.getElementById("growthSortSel").onchange = e => { state.allGrowthSort = e.target.value; renderAllServersTrends(); };
+    el.querySelectorAll("#growthList [data-tip]").forEach(row => {
+      row.addEventListener("mouseenter", e => showTip(row.dataset.tip, e.clientX, e.clientY, true));
+      row.addEventListener("mousemove", e => showTip(row.dataset.tip, e.clientX, e.clientY, true));
+      row.addEventListener("mouseleave", hideTip);
+      row.addEventListener("click", e => { e.stopPropagation(); showTip(row.dataset.tip, e.clientX, e.clientY, true); });
+    });
+
+    el.querySelectorAll("#trajPresets [data-trajpreset]").forEach(b => {
+      b.onclick = () => {
+        const p = b.dataset.trajpreset;
+        state.allTrajPreset = p;
+        if (p === "pwr_pop") { state.allTrajX = "total_members"; state.allTrajY = "total_power"; }
+        else if (p === "quality_top") { state.allTrajX = "avg_power"; state.allTrajY = "top10_power"; }
+        else if (p === "hq_pop") { state.allTrajX = "total_members"; state.allTrajY = "hq30_count"; }
+        else if (p === "kills_pwr") { state.allTrajX = "total_power"; state.allTrajY = "total_kills"; }
+        renderAllServersTrends();
+      };
+    });
+    document.getElementById("trajXSel").onchange = e => { state.allTrajX = e.target.value; state.allTrajPreset = ""; renderAllServersTrends(); };
+    document.getElementById("trajYSel").onchange = e => { state.allTrajY = e.target.value; state.allTrajPreset = ""; renderAllServersTrends(); };
+
+    el.querySelectorAll("#trendsMatrixBasisSeg [data-mbasis]").forEach(b => {
+      b.onclick = () => { state.allTrendsMatrixBasis = b.dataset.mbasis; renderAllServersTrends(); };
+    });
+
+    // Sortable table via Invoker Commands + in-place DOM row reordering (moveBefore fallback)
+    const tbl = document.getElementById("allTrendsMatrixTable");
+    if (tbl) {
+      const sortMatrixBy = btn => {
+        const th = btn.closest("th");
+        const key = th?.dataset.tsort;
+        if (!key || !tbl.tBodies[0]) return;
+        const curSort = th.getAttribute("aria-sort");
+        const nextDir = curSort ? (curSort === "ascending" ? "descending" : "ascending") : (key === "server" ? "ascending" : "descending");
+        state.allTrendsMatrixSort = key;
+        state.allTrendsMatrixDir = nextDir === "ascending" ? "asc" : "desc";
+        for (const cell of tbl.tHead.rows[0].cells) cell.removeAttribute("aria-sort");
+        th.setAttribute("aria-sort", nextDir);
+
+        const tbody = tbl.tBodies[0];
+        const attrName = state.allTrendsMatrixBasis === "latest" ? "valLatest" : state.allTrendsMatrixBasis === "pct" ? "valPct" : "valDelta";
+        const idx = th.cellIndex;
+        const factor = nextDir === "ascending" ? 1 : -1;
+        const rows = [...tbody.rows].map(r => ({ r, v: Number(r.cells[idx]?.dataset[attrName] ?? 0) }));
+        rows.sort((a, b) => factor * (a.v - b.v));
+        for (const { r } of rows) {
+          if (typeof tbody.moveBefore === "function") tbody.moveBefore(r, null);
+          else tbody.appendChild(r);
+        }
+        const sr = document.getElementById("srStatus");
+        if (sr) {
+          sr.textContent = t("sorted_announcement", {
+            col: btn.textContent.trim(),
+            dir: t(nextDir === "ascending" ? "sort_asc" : "sort_desc"),
+            n: rows.length,
+          });
+        }
+      };
+      tbl.addEventListener("command", e => {
+        if (e.command === "--sort" && e.source) sortMatrixBy(e.source);
+      });
+      if (!("commandForElement" in HTMLButtonElement.prototype)) {
+        tbl.tHead.querySelectorAll('button[command="--sort"]').forEach(btn => {
+          btn.addEventListener("click", () => sortMatrixBy(btn));
+        });
+      }
+    }
+
+    const csvBtn = document.getElementById("allTrendsCsvBtn");
+    if (csvBtn) {
+      csvBtn.onclick = () => {
+        const header = [
+          "Server", "StartDate", "EndDate", "Days", "StartAlliances", "EndAlliances",
+          "PowerStart", "PowerEnd", "PowerDelta", "PowerPct",
+          "PopStart", "PopEnd", "PopDelta",
+          "AvgPowerStart", "AvgPowerEnd", "AvgPowerDelta",
+          "Top10Start", "Top10End", "Top10Delta",
+          "HQ30Start", "HQ30End", "HQ30Delta",
+          "KillsStart", "KillsEnd", "KillsDelta"
+        ];
+        const csv = [header.join(",")].concat(matrixServers.map(s => {
+          const p = serverDeltaStat(s, "total_power"), m = serverDeltaStat(s, "total_members");
+          const avg = serverDeltaStat(s, "avg_power"), t10 = serverDeltaStat(s, "top10_power");
+          const hq = serverDeltaStat(s, "hq30_count"), kl = serverDeltaStat(s, "total_kills");
+          return [
+            `S${s._sid}`, s.first?.date || "", s.last?.date || "", s.days || 0,
+            s.first?.total_alliances || 0, s.last?.total_alliances || 0,
+            p.start, p.end, p.rawDelta, p.pctDelta != null ? p.pctDelta.toFixed(2) : "",
+            m.start, m.end, m.rawDelta,
+            avg.start, avg.end, avg.rawDelta,
+            t10.start, t10.end, t10.rawDelta,
+            hq.start, hq.end, hq.rawDelta,
+            kl.start, kl.end, kl.rawDelta,
+          ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",");
+        })).join("\n");
+        const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `zr117-server-trends-${activeDates[0] || "all"}-to-${activeDates[activeDates.length - 1] || "latest"}.csv`;
+        a.click();
+      };
+    }
+  }
+
   // ---------- Main render orchestration ----------
+  function wireTablistKeyboard(tablistEl, onActivate) {
+    if (!tablistEl) return;
+    tablistEl.addEventListener("keydown", e => {
+      const tabs = [...tablistEl.querySelectorAll('[role="tab"]')].filter(el => !el.hidden);
+      const idx = tabs.indexOf(document.activeElement);
+      if (idx < 0) return;
+      const rtl = getComputedStyle(tablistEl).direction === "rtl";
+      const nextKey = rtl ? "ArrowLeft" : "ArrowRight";
+      const prevKey = rtl ? "ArrowRight" : "ArrowLeft";
+      let nextIdx = -1;
+      if (e.key === nextKey) nextIdx = (idx + 1) % tabs.length;
+      else if (e.key === prevKey) nextIdx = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") nextIdx = 0;
+      else if (e.key === "End") nextIdx = tabs.length - 1;
+      else return;
+      e.preventDefault();
+      tabs[nextIdx].focus();
+      tabs[nextIdx].scrollIntoView({ block: "nearest", inline: "nearest" });
+    });
+    tablistEl.addEventListener("click", e => {
+      const btn = e.target.closest('[role="tab"]');
+      if (btn) onActivate(btn);
+    });
+  }
+
+  function syncTablistSelection(tablistEl, matchFn) {
+    if (!tablistEl) return;
+    tablistEl.querySelectorAll('[role="tab"]').forEach(b => {
+      const selected = matchFn(b);
+      b.setAttribute("aria-selected", String(selected));
+      b.setAttribute("tabindex", selected ? "0" : "-1");
+      if (selected) b.scrollIntoView({ block: "nearest", inline: "nearest" });
+    });
+  }
+
+  async function switchAllTab(tab, push) {
+    state.allTab = tab === "trends" ? "trends" : "comparison";
+    syncTablistSelection(document.getElementById("allTabs"), b => b.dataset.allTab === state.allTab);
+    if (push) syncUrl(false);
+    await renderAll();
+  }
+
   async function switchTab(tab, push) {
     state.tab = tab;
-    document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
+    syncTablistSelection(document.getElementById("tabs"), b => b.dataset.tab === tab);
     ["overview", "alliances", "players", "trends"].forEach(k => {
       document.getElementById(`view-${k}`).hidden = k !== tab;
     });
@@ -3066,13 +4304,23 @@
 
   async function renderAll() {
     populateServerSelect();
+    document.getElementById("tabsBar").hidden = false;
     if (!state.server) {
-      await renderAllServers();
+      document.getElementById("allTabs").hidden = false;
+      document.getElementById("tabs").hidden = true;
+      syncTablistSelection(document.getElementById("allTabs"), b => b.dataset.allTab === state.allTab);
+      if (state.allTab === "trends") {
+        await renderAllServersTrends();
+      } else {
+        await renderAllServers();
+      }
       return;
     }
+    document.getElementById("allTabs").hidden = true;
+    document.getElementById("tabs").hidden = false;
     document.getElementById("view-all-servers").hidden = true;
-    document.getElementById("tabsBar").hidden = false;
-    document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === state.tab)));
+    document.getElementById("view-all-trends").hidden = true;
+    syncTablistSelection(document.getElementById("tabs"), b => b.dataset.tab === state.tab);
     ["overview", "alliances", "players", "trends"].forEach(k => {
       document.getElementById(`view-${k}`).hidden = k !== state.tab;
     });
@@ -3174,11 +4422,14 @@
     }
   });
 
-  document.getElementById("tabs").onclick = e => {
-    const btn = e.target.closest("[data-tab]");
-    if (btn) switchTab(btn.dataset.tab, true);
-  };
+  wireTablistKeyboard(document.getElementById("allTabs"), btn => {
+    if (btn.dataset.allTab) switchAllTab(btn.dataset.allTab, true);
+  });
+  wireTablistKeyboard(document.getElementById("tabs"), btn => {
+    if (btn.dataset.tab) switchTab(btn.dataset.tab, true);
+  });
   document.getElementById("serverSelect").onchange = async e => {
+    const prevServer = state.server;
     state.server = e.target.value;
     state.date = "latest";
     state.playerAlliance = "";
@@ -3186,6 +4437,7 @@
     state.trendSelectedAlliances = [];
     if (!state.server) {
       state.compareOn = false;
+      if (prevServer) state.allTab = state.tab === "trends" ? "trends" : "comparison";
     } else if (state.compareOn && state.serverB === state.server) {
       const alt = (state.catalog?.servers || []).find(s => String(s.server_id) !== String(state.server));
       if (alt) { state.serverB = String(alt.server_id); state.dateB = "latest"; }
