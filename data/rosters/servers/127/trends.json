@@ -234,6 +234,239 @@
           "hq30_count": 0
         }
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "captured_at_utc": "2026-12-12T02:05:16+00:00",
+      "captured_at_et": "2026-12-11 09:05 PM EST",
+      "total_alliances": 20,
+      "total_members": 1457,
+      "total_power": 44375703802,
+      "total_kills": 271708651,
+      "hq30_count": 36,
+      "top10_power": 1110228259,
+      "alliances": [
+        {
+          "union_id": "36854",
+          "tag": "Lava",
+          "name": "Lavapit",
+          "badge_id": 104,
+          "power_rank": 1,
+          "battle_power": 6550551986,
+          "member_count": 100,
+          "total_kills": 87392080,
+          "hq30_count": 9
+        },
+        {
+          "union_id": "36707",
+          "tag": "STIL",
+          "name": "SteelEarth",
+          "badge_id": 106,
+          "power_rank": 2,
+          "battle_power": 6063992721,
+          "member_count": 100,
+          "total_kills": 72835524,
+          "hq30_count": 14
+        },
+        {
+          "union_id": "36792",
+          "tag": "LFKG",
+          "name": "LegendsFightTogether",
+          "badge_id": 103,
+          "power_rank": 3,
+          "battle_power": 5896440428,
+          "member_count": 100,
+          "total_kills": 37049764,
+          "hq30_count": 11
+        },
+        {
+          "union_id": "36462",
+          "tag": "VDK",
+          "name": "VooDooKings",
+          "badge_id": 105,
+          "power_rank": 4,
+          "battle_power": 3957533971,
+          "member_count": 84,
+          "total_kills": 11528781,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "36546",
+          "tag": "M1R",
+          "name": "Mirage",
+          "badge_id": 104,
+          "power_rank": 5,
+          "battle_power": 3692374417,
+          "member_count": 77,
+          "total_kills": 20915763,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "37060",
+          "tag": "JusT",
+          "name": "JustDоIt",
+          "badge_id": 104,
+          "power_rank": 6,
+          "battle_power": 2874148819,
+          "member_count": 82,
+          "total_kills": 10488916,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "37276",
+          "tag": "GOLE",
+          "name": "gaulois",
+          "badge_id": 102,
+          "power_rank": 7,
+          "battle_power": 2730128680,
+          "member_count": 71,
+          "total_kills": 9143162,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "37093",
+          "tag": "DN13",
+          "name": "DarkNight13",
+          "badge_id": 104,
+          "power_rank": 8,
+          "battle_power": 2371160696,
+          "member_count": 73,
+          "total_kills": 3523267,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "36394",
+          "tag": "OBG",
+          "name": "OldButGold",
+          "badge_id": 106,
+          "power_rank": 9,
+          "battle_power": 2342419233,
+          "member_count": 70,
+          "total_kills": 9331357,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "36617",
+          "tag": "PWS",
+          "name": "PostWarSurvivors",
+          "badge_id": 104,
+          "power_rank": 10,
+          "battle_power": 1985181346,
+          "member_count": 82,
+          "total_kills": 2788687,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "37104",
+          "tag": "HAYQ",
+          "name": "EREBUNI",
+          "badge_id": 101,
+          "power_rank": 11,
+          "battle_power": 939414495,
+          "member_count": 99,
+          "total_kills": 1195680,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "36512",
+          "tag": "Nuts",
+          "name": "BallsDeep",
+          "badge_id": 103,
+          "power_rank": 12,
+          "battle_power": 832540733,
+          "member_count": 51,
+          "total_kills": 1292777,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "36551",
+          "tag": "koi7",
+          "name": "pattapatta",
+          "badge_id": 106,
+          "power_rank": 13,
+          "battle_power": 724324434,
+          "member_count": 71,
+          "total_kills": 808245,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "36505",
+          "tag": "ASRR",
+          "name": "ASRRT",
+          "badge_id": 105,
+          "power_rank": 14,
+          "battle_power": 679477316,
+          "member_count": 95,
+          "total_kills": 969259,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "36979",
+          "tag": "SM40",
+          "name": "SmokeMafia",
+          "badge_id": 104,
+          "power_rank": 15,
+          "battle_power": 578213515,
+          "member_count": 41,
+          "total_kills": 327165,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "36644",
+          "tag": "SOB",
+          "name": "SonsOfB",
+          "badge_id": 101,
+          "power_rank": 16,
+          "battle_power": 499577945,
+          "member_count": 45,
+          "total_kills": 736215,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "37247",
+          "tag": "V0OP",
+          "name": "Straightthroughwit",
+          "badge_id": 105,
+          "power_rank": 17,
+          "battle_power": 450612404,
+          "member_count": 100,
+          "total_kills": 212069,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "36991",
+          "tag": "nutz",
+          "name": "GermanNuts",
+          "badge_id": 106,
+          "power_rank": 18,
+          "battle_power": 428355026,
+          "member_count": 25,
+          "total_kills": 443677,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "36752",
+          "tag": "PNSH",
+          "name": "ThePUNISHER",
+          "badge_id": 103,
+          "power_rank": 19,
+          "battle_power": 403558408,
+          "member_count": 34,
+          "total_kills": 419845,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "36846",
+          "tag": "SHS",
+          "name": "SHSSS",
+          "badge_id": 105,
+          "power_rank": 20,
+          "battle_power": 375697229,
+          "member_count": 57,
+          "total_kills": 306418,
+          "hq30_count": 0
+        }
+      ]
     }
   ]
 }

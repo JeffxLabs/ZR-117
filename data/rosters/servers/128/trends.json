@@ -234,6 +234,239 @@
           "hq30_count": 0
         }
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "captured_at_utc": "2026-12-12T02:05:16+00:00",
+      "captured_at_et": "2026-12-11 09:05 PM EST",
+      "total_alliances": 20,
+      "total_members": 1515,
+      "total_power": 45296992970,
+      "total_kills": 375382371,
+      "hq30_count": 22,
+      "top10_power": 1242692873,
+      "alliances": [
+        {
+          "union_id": "37192",
+          "tag": "koa",
+          "name": "newKOREA",
+          "badge_id": 103,
+          "power_rank": 1,
+          "battle_power": 6423576334,
+          "member_count": 98,
+          "total_kills": 120285482,
+          "hq30_count": 12
+        },
+        {
+          "union_id": "36521",
+          "tag": "DRMT",
+          "name": "DreamTeamUnforgiven",
+          "badge_id": 105,
+          "power_rank": 2,
+          "battle_power": 6103688542,
+          "member_count": 97,
+          "total_kills": 74119438,
+          "hq30_count": 5
+        },
+        {
+          "union_id": "36464",
+          "tag": "MVPs",
+          "name": "TheAVENGERS",
+          "badge_id": 104,
+          "power_rank": 3,
+          "battle_power": 5332965176,
+          "member_count": 96,
+          "total_kills": 33088570,
+          "hq30_count": 3
+        },
+        {
+          "union_id": "37190",
+          "tag": "RAVE",
+          "name": "РатьВеликая",
+          "badge_id": 106,
+          "power_rank": 4,
+          "battle_power": 4901335563,
+          "member_count": 95,
+          "total_kills": 55438770,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "37334",
+          "tag": "DKRS",
+          "name": "DarknessRising",
+          "badge_id": 106,
+          "power_rank": 5,
+          "battle_power": 4017490619,
+          "member_count": 97,
+          "total_kills": 15617830,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "36893",
+          "tag": "Tyz",
+          "name": "Administrаtion",
+          "badge_id": 106,
+          "power_rank": 6,
+          "battle_power": 3345508174,
+          "member_count": 76,
+          "total_kills": 25254705,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "36481",
+          "tag": "TUG",
+          "name": "UnforgivingDreamTeam",
+          "badge_id": 105,
+          "power_rank": 7,
+          "battle_power": 3247007971,
+          "member_count": 94,
+          "total_kills": 6185236,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "36525",
+          "tag": "ANE",
+          "name": "AutumnNight",
+          "badge_id": 104,
+          "power_rank": 8,
+          "battle_power": 1983545580,
+          "member_count": 53,
+          "total_kills": 14820560,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "37586",
+          "tag": "GF01",
+          "name": "좋은친구들",
+          "badge_id": 105,
+          "power_rank": 9,
+          "battle_power": 1765155856,
+          "member_count": 42,
+          "total_kills": 13772632,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "36422",
+          "tag": "SSG",
+          "name": "SSGLD",
+          "badge_id": 106,
+          "power_rank": 10,
+          "battle_power": 1663253024,
+          "member_count": 93,
+          "total_kills": 4445768,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "36851",
+          "tag": "AIX",
+          "name": "AEGIS",
+          "badge_id": 104,
+          "power_rank": 11,
+          "battle_power": 1146733298,
+          "member_count": 47,
+          "total_kills": 6735705,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "36631",
+          "tag": "SKL",
+          "name": "SkírnirKin",
+          "badge_id": 106,
+          "power_rank": 12,
+          "battle_power": 817690612,
+          "member_count": 50,
+          "total_kills": 831414,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "37290",
+          "tag": "HDS",
+          "name": "HermanosDeSangre",
+          "badge_id": 106,
+          "power_rank": 13,
+          "battle_power": 740857867,
+          "member_count": 82,
+          "total_kills": 870131,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "37061",
+          "tag": "401S",
+          "name": "401Strong",
+          "badge_id": 104,
+          "power_rank": 14,
+          "battle_power": 714871072,
+          "member_count": 43,
+          "total_kills": 377597,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "36667",
+          "tag": "GCN",
+          "name": "GildedCanon",
+          "badge_id": 103,
+          "power_rank": 15,
+          "battle_power": 643748338,
+          "member_count": 75,
+          "total_kills": 412801,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "36650",
+          "tag": "muxe",
+          "name": "CHRDW",
+          "badge_id": 106,
+          "power_rank": 16,
+          "battle_power": 523069050,
+          "member_count": 96,
+          "total_kills": 480786,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "37139",
+          "tag": "HELP",
+          "name": "살려주세요",
+          "badge_id": 103,
+          "power_rank": 17,
+          "battle_power": 514383931,
+          "member_count": 95,
+          "total_kills": 194847,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "36896",
+          "tag": "TRM",
+          "name": "TREMOR",
+          "badge_id": 106,
+          "power_rank": 18,
+          "battle_power": 497726083,
+          "member_count": 55,
+          "total_kills": 1243392,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "38092",
+          "tag": "RFKR",
+          "name": "RealForce",
+          "badge_id": 106,
+          "power_rank": 19,
+          "battle_power": 479947664,
+          "member_count": 97,
+          "total_kills": 589579,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "37155",
+          "tag": "CPS",
+          "name": "Corporation312",
+          "badge_id": 102,
+          "power_rank": 20,
+          "battle_power": 434438216,
+          "member_count": 34,
+          "total_kills": 617128,
+          "hq30_count": 0
+        }
+      ]
     }
   ]
 }

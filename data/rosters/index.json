@@ -1,6 +1,6 @@
 {
-  "latest_date": "2026-12-06",
-  "captured_at_et": "2026-12-06 08:15 PM EST",
+  "latest_date": "2026-12-11",
+  "captured_at_et": "2026-12-11 09:05 PM EST",
   "servers": [
     "113",
     "114",
@@ -20,8 +20,9 @@
     "128"
   ],
   "total_alliances": 320,
-  "total_members": 25380,
+  "total_members": 25182,
   "history": [
+    "2026-12-11",
     "2026-12-06",
     "2026-12-05"
   ]

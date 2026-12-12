@@ -234,6 +234,239 @@
           "hq30_count": 0
         }
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "captured_at_utc": "2026-12-12T02:05:16+00:00",
+      "captured_at_et": "2026-12-11 09:05 PM EST",
+      "total_alliances": 20,
+      "total_members": 1590,
+      "total_power": 66006316010,
+      "total_kills": 509592437,
+      "hq30_count": 35,
+      "top10_power": 1275333412,
+      "alliances": [
+        {
+          "union_id": "33143",
+          "tag": "Dmax",
+          "name": "TheResistance",
+          "badge_id": 106,
+          "power_rank": 1,
+          "battle_power": 7033297601,
+          "member_count": 98,
+          "total_kills": 92246534,
+          "hq30_count": 4
+        },
+        {
+          "union_id": "33157",
+          "tag": "DND",
+          "name": "DeadEnd",
+          "badge_id": 106,
+          "power_rank": 2,
+          "battle_power": 6916182834,
+          "member_count": 94,
+          "total_kills": 114499164,
+          "hq30_count": 15
+        },
+        {
+          "union_id": "33297",
+          "tag": "UFAs",
+          "name": "UnityForeverAliance",
+          "badge_id": 102,
+          "power_rank": 3,
+          "battle_power": 5643797153,
+          "member_count": 90,
+          "total_kills": 66602450,
+          "hq30_count": 4
+        },
+        {
+          "union_id": "34029",
+          "tag": "L4T",
+          "name": "Latam4All",
+          "badge_id": 104,
+          "power_rank": 4,
+          "battle_power": 5148124466,
+          "member_count": 97,
+          "total_kills": 24653568,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "33226",
+          "tag": "UBU",
+          "name": "UnionBears",
+          "badge_id": 103,
+          "power_rank": 5,
+          "battle_power": 5070900216,
+          "member_count": 96,
+          "total_kills": 23258846,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "33159",
+          "tag": "G0W",
+          "name": "GhostOfWar",
+          "badge_id": 104,
+          "power_rank": 6,
+          "battle_power": 4553635250,
+          "member_count": 98,
+          "total_kills": 9662590,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "33346",
+          "tag": "ult",
+          "name": "ULTIMA",
+          "badge_id": 104,
+          "power_rank": 7,
+          "battle_power": 4121539218,
+          "member_count": 83,
+          "total_kills": 22953586,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "33940",
+          "tag": "PIC",
+          "name": "picard",
+          "badge_id": 103,
+          "power_rank": 8,
+          "battle_power": 3516943979,
+          "member_count": 63,
+          "total_kills": 25626314,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "33112",
+          "tag": "ZOO",
+          "name": "ZenithOfOrigin",
+          "badge_id": 105,
+          "power_rank": 9,
+          "battle_power": 3368657325,
+          "member_count": 61,
+          "total_kills": 69978958,
+          "hq30_count": 8
+        },
+        {
+          "union_id": "33211",
+          "tag": "Bch",
+          "name": "BeachBums",
+          "badge_id": 104,
+          "power_rank": 10,
+          "battle_power": 3331090163,
+          "member_count": 85,
+          "total_kills": 10529626,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "33206",
+          "tag": "BGW",
+          "name": "BanditZgoneWild",
+          "badge_id": 104,
+          "power_rank": 11,
+          "battle_power": 3237017090,
+          "member_count": 95,
+          "total_kills": 12673754,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "33144",
+          "tag": "WHE",
+          "name": "WhiteGraces",
+          "badge_id": 106,
+          "power_rank": 12,
+          "battle_power": 2685475585,
+          "member_count": 99,
+          "total_kills": 3487974,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "33436",
+          "tag": "Ded0",
+          "name": "Ded09",
+          "badge_id": 104,
+          "power_rank": 13,
+          "battle_power": 2674712903,
+          "member_count": 59,
+          "total_kills": 9633184,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "33135",
+          "tag": "QVM",
+          "name": "AmericanFamilies",
+          "badge_id": 104,
+          "power_rank": 14,
+          "battle_power": 2341582015,
+          "member_count": 76,
+          "total_kills": 11070362,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "33285",
+          "tag": "PFF",
+          "name": "PlayForFun",
+          "badge_id": 103,
+          "power_rank": 15,
+          "battle_power": 1661107130,
+          "member_count": 84,
+          "total_kills": 1746405,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "33215",
+          "tag": "IMT",
+          "name": "IMORTAIS",
+          "badge_id": 101,
+          "power_rank": 16,
+          "battle_power": 1300026988,
+          "member_count": 39,
+          "total_kills": 5552527,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "33197",
+          "tag": "4owo",
+          "name": "UYTUOP",
+          "badge_id": 106,
+          "power_rank": 17,
+          "battle_power": 1192320202,
+          "member_count": 97,
+          "total_kills": 2956106,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "33178",
+          "tag": "Zart",
+          "name": "Freyr",
+          "badge_id": 103,
+          "power_rank": 18,
+          "battle_power": 782684381,
+          "member_count": 100,
+          "total_kills": 587755,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "33404",
+          "tag": "UFA2",
+          "name": "UnityForeverAliance2",
+          "badge_id": 102,
+          "power_rank": 19,
+          "battle_power": 773586172,
+          "member_count": 41,
+          "total_kills": 790142,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "33227",
+          "tag": "A2A",
+          "name": "Alliаnсe",
+          "badge_id": 104,
+          "power_rank": 20,
+          "battle_power": 653635339,
+          "member_count": 35,
+          "total_kills": 1082592,
+          "hq30_count": 1
+        }
+      ]
     }
   ]
 }
