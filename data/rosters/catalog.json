@@ -1,124 +1,125 @@
 {
   "schema_version": 2,
-  "updated_at_utc": "2026-12-14T09:02:08+00:00",
-  "updated_at_et": "2026-12-14 04:02 AM EST",
+  "updated_at_utc": "2026-12-17T06:07:10+00:00",
+  "updated_at_et": "2026-12-17 01:07 AM EST",
   "servers": [
     {
       "server_id": "113",
-      "latest_date": "2026-12-11",
-      "captured_at_utc": "2026-12-12T02:05:16+00:00",
-      "captured_at_et": "2026-12-11 09:05 PM EST",
+      "latest_date": "2026-12-17",
+      "captured_at_utc": "2026-12-17T06:07:10+00:00",
+      "captured_at_et": "2026-12-17 01:07 AM EST",
       "total_alliances": 20,
-      "total_members": 1595,
-      "total_power": 61209347544,
-      "total_kills": 598621656,
-      "hq30_count": 66,
-      "member_power_sum": 61209347544,
-      "avg_power": 38375766,
-      "median_power": 36976907,
-      "p75_power": 58023958,
-      "p90_power": 77535561,
-      "max_power": 172747319,
-      "kills_per_member": 375311,
-      "avg_hq": 22.49,
-      "hq30_pct": 4.1,
-      "top10_power": 1417396786,
-      "top25_power": 3068896731,
-      "top50_power": 5573392993,
-      "top100_power": 10038880378,
-      "top200_power": 17881107651,
-      "top300_power": 24776086708,
+      "total_members": 1506,
+      "total_power": 61383343561,
+      "total_kills": 626422094,
+      "hq30_count": 81,
+      "member_power_sum": 61383343561,
+      "avg_power": 40759192,
+      "median_power": 39918653,
+      "p75_power": 60199874,
+      "p90_power": 80361332,
+      "max_power": 166250654,
+      "kills_per_member": 415951,
+      "avg_hq": 23.08,
+      "hq30_pct": 5.4,
+      "top10_power": 1408223166,
+      "top25_power": 3087564403,
+      "top50_power": 5597662825,
+      "top100_power": 10157595130,
+      "top200_power": 18202365912,
+      "top300_power": 25228219226,
       "top10_share_pct": 2.3,
       "top50_share_pct": 9.1,
-      "top100_share_pct": 16.4,
-      "top1_alliance_power": 7273125309,
-      "top3_alliance_power": 20623815750,
+      "top100_share_pct": 16.5,
+      "top1_alliance_power": 7362562169,
+      "top3_alliance_power": 21349107711,
       "top1_alliance_tag": "PNXL",
       "power_tiers": [
         {
           "key": "100m_plus",
-          "count": 38,
-          "power": 4411627463
+          "count": 36,
+          "power": 4225451164
         },
         {
           "key": "70_100m",
-          "count": 200,
-          "power": 16204118347
+          "count": 215,
+          "power": 17703573358
         },
         {
           "key": "50_70m",
-          "count": 313,
-          "power": 18418539989
+          "count": 300,
+          "power": 17643372684
         },
         {
           "key": "35_50m",
-          "count": 282,
-          "power": 12026333811
+          "count": 272,
+          "power": 11678203622
         },
         {
           "key": "20_35m",
-          "count": 237,
-          "power": 6445050488
+          "count": 257,
+          "power": 7019418673
         },
         {
           "key": "under_20m",
-          "count": 525,
-          "power": 3703677446
+          "count": 426,
+          "power": 3113324060
         }
       ],
       "rank_curve": [
         {
           "rank": 10,
-          "cum_power": 1417396786,
-          "nth_power": 125124997
+          "cum_power": 1408223166,
+          "nth_power": 124887407
         },
         {
           "rank": 25,
-          "cum_power": 3068896731,
-          "nth_power": 104948933
+          "cum_power": 3087564403,
+          "nth_power": 106462948
         },
         {
           "rank": 50,
-          "cum_power": 5573392993,
-          "nth_power": 95651914
+          "cum_power": 5597662825,
+          "nth_power": 96433373
         },
         {
           "rank": 100,
-          "cum_power": 10038880378,
-          "nth_power": 84207073
+          "cum_power": 10157595130,
+          "nth_power": 87341426
         },
         {
           "rank": 200,
-          "cum_power": 17881107651,
-          "nth_power": 73847001
+          "cum_power": 18202365912,
+          "nth_power": 75215134
         },
         {
           "rank": 300,
-          "cum_power": 24776086708,
-          "nth_power": 65014428
+          "cum_power": 25228219226,
+          "nth_power": 65310165
         },
         {
           "rank": 500,
-          "cum_power": 36422130490,
-          "nth_power": 52464760
+          "cum_power": 36954510889,
+          "nth_power": 52651140
         },
         {
           "rank": 800,
-          "cum_power": 49873856336,
-          "nth_power": 36785749
+          "cum_power": 50429845053,
+          "nth_power": 36466497
         },
         {
           "rank": 1000,
-          "cum_power": 55968235760,
-          "nth_power": 24066975
+          "cum_power": 56498646434,
+          "nth_power": 24199557
         },
         {
-          "rank": 1595,
-          "cum_power": 61209347544,
-          "nth_power": 235296
+          "rank": 1506,
+          "cum_power": 61383343561,
+          "nth_power": 199674
         }
       ],
       "history": [
+        "2026-12-17",
         "2026-12-11",
         "2026-12-06",
         "2026-12-05"
@@ -126,480 +127,484 @@
     },
     {
       "server_id": "114",
-      "latest_date": "2026-12-11",
-      "captured_at_utc": "2026-12-12T02:05:16+00:00",
-      "captured_at_et": "2026-12-11 09:05 PM EST",
+      "latest_date": "2026-12-17",
+      "captured_at_utc": "2026-12-17T06:07:10+00:00",
+      "captured_at_et": "2026-12-17 01:07 AM EST",
       "total_alliances": 20,
-      "total_members": 1683,
-      "total_power": 84777647876,
-      "total_kills": 840794386,
-      "hq30_count": 50,
-      "member_power_sum": 84777647876,
-      "avg_power": 50372934,
-      "median_power": 49677389,
-      "p75_power": 64581777,
-      "p90_power": 79191749,
-      "max_power": 188037517,
-      "kills_per_member": 499581,
-      "avg_hq": 25.32,
-      "hq30_pct": 3.0,
-      "top10_power": 1194578567,
-      "top25_power": 2750866487,
-      "top50_power": 5173607978,
-      "top100_power": 9623367862,
-      "top200_power": 17730950533,
-      "top300_power": 25090174889,
-      "top10_share_pct": 1.4,
-      "top50_share_pct": 6.1,
-      "top100_share_pct": 11.4,
-      "top1_alliance_power": 7363929205,
-      "top3_alliance_power": 20863320221,
-      "top1_alliance_tag": "RaC",
+      "total_members": 1680,
+      "total_power": 84689126821,
+      "total_kills": 883851538,
+      "hq30_count": 65,
+      "member_power_sum": 84689126821,
+      "avg_power": 50410195,
+      "median_power": 49862053,
+      "p75_power": 65051584,
+      "p90_power": 78196998,
+      "max_power": 135861171,
+      "kills_per_member": 526102,
+      "avg_hq": 25.38,
+      "hq30_pct": 3.9,
+      "top10_power": 1131435957,
+      "top25_power": 2648349497,
+      "top50_power": 5036468324,
+      "top100_power": 9453374856,
+      "top200_power": 17466189983,
+      "top300_power": 24737629554,
+      "top10_share_pct": 1.3,
+      "top50_share_pct": 5.9,
+      "top100_share_pct": 11.2,
+      "top1_alliance_power": 7232126344,
+      "top3_alliance_power": 20327486346,
+      "top1_alliance_tag": "ValX",
       "power_tiers": [
         {
           "key": "100m_plus",
-          "count": 27,
-          "power": 2952432886
+          "count": 22,
+          "power": 2351311916
         },
         {
           "key": "70_100m",
-          "count": 297,
-          "power": 23831749063
+          "count": 295,
+          "power": 23579414202
         },
         {
           "key": "50_70m",
-          "count": 505,
-          "power": 29825210529
+          "count": 518,
+          "power": 30841082013
         },
         {
           "key": "35_50m",
-          "count": 409,
-          "power": 17498058761
+          "count": 422,
+          "power": 18087961527
         },
         {
           "key": "20_35m",
-          "count": 321,
-          "power": 9042187616
+          "count": 300,
+          "power": 8405253418
         },
         {
           "key": "under_20m",
-          "count": 124,
-          "power": 1628009021
+          "count": 123,
+          "power": 1424103745
         }
       ],
       "rank_curve": [
         {
           "rank": 10,
-          "cum_power": 1194578567,
-          "nth_power": 107080751
+          "cum_power": 1131435957,
+          "nth_power": 103652191
         },
         {
           "rank": 25,
-          "cum_power": 2750866487,
-          "nth_power": 101252467
+          "cum_power": 2648349497,
+          "nth_power": 98427199
         },
         {
           "rank": 50,
-          "cum_power": 5173607978,
-          "nth_power": 93562514
+          "cum_power": 5036468324,
+          "nth_power": 93247359
         },
         {
           "rank": 100,
-          "cum_power": 9623367862,
-          "nth_power": 85332723
+          "cum_power": 9453374856,
+          "nth_power": 85294474
         },
         {
           "rank": 200,
-          "cum_power": 17730950533,
-          "nth_power": 77029373
+          "cum_power": 17466189983,
+          "nth_power": 75496573
         },
         {
           "rank": 300,
-          "cum_power": 25090174889,
-          "nth_power": 70895611
+          "cum_power": 24737629554,
+          "nth_power": 70368200
         },
         {
           "rank": 500,
-          "cum_power": 38296582127,
-          "nth_power": 61546285
+          "cum_power": 37935657292,
+          "nth_power": 62065434
         },
         {
           "rank": 800,
-          "cum_power": 55151333497,
-          "nth_power": 50605181
+          "cum_power": 54985907401,
+          "nth_power": 51672499
         },
         {
           "rank": 1000,
-          "cum_power": 64640401140,
-          "nth_power": 44099952
+          "cum_power": 64613768437,
+          "nth_power": 44613779
         },
         {
-          "rank": 1683,
-          "cum_power": 84777647876,
+          "rank": 1680,
+          "cum_power": 84689126821,
           "nth_power": 125128
         }
       ],
       "history": [
+        "2026-12-17",
         "2026-12-11",
         "2026-12-06"
       ]
     },
     {
       "server_id": "115",
-      "latest_date": "2026-12-11",
-      "captured_at_utc": "2026-12-12T02:05:16+00:00",
-      "captured_at_et": "2026-12-11 09:05 PM EST",
+      "latest_date": "2026-12-17",
+      "captured_at_utc": "2026-12-17T06:07:10+00:00",
+      "captured_at_et": "2026-12-17 01:07 AM EST",
       "total_alliances": 20,
-      "total_members": 1555,
-      "total_power": 60284522503,
-      "total_kills": 489841873,
-      "hq30_count": 38,
-      "member_power_sum": 60284522503,
-      "avg_power": 38768182,
-      "median_power": 38013284,
-      "p75_power": 56776245,
-      "p90_power": 75257678,
-      "max_power": 156764239,
-      "kills_per_member": 315011,
-      "avg_hq": 23.0,
-      "hq30_pct": 2.4,
-      "top10_power": 1309379602,
-      "top25_power": 2970122013,
-      "top50_power": 5431538043,
-      "top100_power": 9803435228,
-      "top200_power": 17426171875,
-      "top300_power": 24069561749,
+      "total_members": 1519,
+      "total_power": 60522521366,
+      "total_kills": 501629991,
+      "hq30_count": 47,
+      "member_power_sum": 60522521366,
+      "avg_power": 39843661,
+      "median_power": 39170944,
+      "p75_power": 59007594,
+      "p90_power": 76078557,
+      "max_power": 173589345,
+      "kills_per_member": 330237,
+      "avg_hq": 23.2,
+      "hq30_pct": 3.1,
+      "top10_power": 1348336483,
+      "top25_power": 2954794887,
+      "top50_power": 5373073841,
+      "top100_power": 9754613050,
+      "top200_power": 17427691326,
+      "top300_power": 24256215455,
       "top10_share_pct": 2.2,
-      "top50_share_pct": 9.0,
-      "top100_share_pct": 16.3,
-      "top1_alliance_power": 7555233542,
-      "top3_alliance_power": 21236142633,
+      "top50_share_pct": 8.9,
+      "top100_share_pct": 16.1,
+      "top1_alliance_power": 8068736007,
+      "top3_alliance_power": 20573330453,
       "top1_alliance_tag": "zmc",
       "power_tiers": [
         {
           "key": "100m_plus",
-          "count": 33,
-          "power": 3787816254
+          "count": 28,
+          "power": 3255154067
         },
         {
           "key": "70_100m",
-          "count": 183,
-          "power": 14768209192
+          "count": 202,
+          "power": 16309321497
         },
         {
           "key": "50_70m",
-          "count": 308,
-          "power": 17991089036
+          "count": 307,
+          "power": 18125679756
         },
         {
           "key": "35_50m",
-          "count": 317,
-          "power": 13440268172
+          "count": 306,
+          "power": 13055896044
         },
         {
           "key": "20_35m",
-          "count": 231,
-          "power": 6471651653
+          "count": 223,
+          "power": 6297023676
         },
         {
           "key": "under_20m",
-          "count": 483,
-          "power": 3825488196
+          "count": 453,
+          "power": 3479446326
         }
       ],
       "rank_curve": [
         {
           "rank": 10,
-          "cum_power": 1309379602,
-          "nth_power": 119097237
+          "cum_power": 1348336483,
+          "nth_power": 116319296
         },
         {
           "rank": 25,
-          "cum_power": 2970122013,
-          "nth_power": 104470156
+          "cum_power": 2954794887,
+          "nth_power": 100536209
         },
         {
           "rank": 50,
-          "cum_power": 5431538043,
-          "nth_power": 94377584
+          "cum_power": 5373073841,
+          "nth_power": 93229712
         },
         {
           "rank": 100,
-          "cum_power": 9803435228,
-          "nth_power": 82701273
+          "cum_power": 9754613050,
+          "nth_power": 82571263
         },
         {
           "rank": 200,
-          "cum_power": 17426171875,
-          "nth_power": 71123320
+          "cum_power": 17427691326,
+          "nth_power": 72403038
         },
         {
           "rank": 300,
-          "cum_power": 24069561749,
-          "nth_power": 61627421
+          "cum_power": 24256215455,
+          "nth_power": 64415654
         },
         {
           "rank": 500,
-          "cum_power": 35334999453,
-          "nth_power": 50919758
+          "cum_power": 35817382328,
+          "nth_power": 51477601
         },
         {
           "rank": 800,
-          "cum_power": 48518526568,
-          "nth_power": 36788649
+          "cum_power": 49192952832,
+          "nth_power": 37289290
         },
         {
           "rank": 1000,
-          "cum_power": 54810703851,
-          "nth_power": 25489221
+          "cum_power": 55534699868,
+          "nth_power": 25499105
         },
         {
-          "rank": 1555,
-          "cum_power": 60284522503,
-          "nth_power": 205229
+          "rank": 1519,
+          "cum_power": 60522521366,
+          "nth_power": 357468
         }
       ],
       "history": [
+        "2026-12-17",
         "2026-12-11",
         "2026-12-06"
       ]
     },
     {
       "server_id": "116",
-      "latest_date": "2026-12-11",
-      "captured_at_utc": "2026-12-12T02:05:16+00:00",
-      "captured_at_et": "2026-12-11 09:05 PM EST",
+      "latest_date": "2026-12-17",
+      "captured_at_utc": "2026-12-17T06:07:10+00:00",
+      "captured_at_et": "2026-12-17 01:07 AM EST",
       "total_alliances": 20,
-      "total_members": 1674,
-      "total_power": 82657340389,
-      "total_kills": 825262303,
-      "hq30_count": 75,
-      "member_power_sum": 82657340389,
-      "avg_power": 49377145,
-      "median_power": 49280014,
-      "p75_power": 63341555,
-      "p90_power": 78748647,
-      "max_power": 142172729,
-      "kills_per_member": 492988,
-      "avg_hq": 25.38,
-      "hq30_pct": 4.5,
-      "top10_power": 1186093392,
-      "top25_power": 2719165959,
-      "top50_power": 5097306844,
-      "top100_power": 9491511895,
-      "top200_power": 17521296907,
-      "top300_power": 24837474876,
+      "total_members": 1638,
+      "total_power": 83631839189,
+      "total_kills": 876297922,
+      "hq30_count": 88,
+      "member_power_sum": 83631839189,
+      "avg_power": 51057289,
+      "median_power": 51269136,
+      "p75_power": 66513326,
+      "p90_power": 79983711,
+      "max_power": 129030384,
+      "kills_per_member": 534980,
+      "avg_hq": 25.64,
+      "hq30_pct": 5.4,
+      "top10_power": 1157890836,
+      "top25_power": 2656521740,
+      "top50_power": 4988793287,
+      "top100_power": 9358354563,
+      "top200_power": 17425872289,
+      "top300_power": 24899525079,
       "top10_share_pct": 1.4,
-      "top50_share_pct": 6.2,
-      "top100_share_pct": 11.5,
-      "top1_alliance_power": 6818312246,
-      "top3_alliance_power": 19494770663,
-      "top1_alliance_tag": "BlW",
+      "top50_share_pct": 6.0,
+      "top100_share_pct": 11.2,
+      "top1_alliance_power": 6981210894,
+      "top3_alliance_power": 19697097112,
+      "top1_alliance_tag": "RedR",
       "power_tiers": [
         {
           "key": "100m_plus",
-          "count": 23,
-          "power": 2522995002
+          "count": 17,
+          "power": 1870534114
         },
         {
           "key": "70_100m",
-          "count": 276,
-          "power": 22244498777
+          "count": 321,
+          "power": 25731927611
         },
         {
           "key": "50_70m",
-          "count": 506,
-          "power": 29789452723
+          "count": 529,
+          "power": 31150706100
         },
         {
           "key": "35_50m",
-          "count": 430,
-          "power": 18460854613
+          "count": 378,
+          "power": 16210756730
         },
         {
           "key": "20_35m",
-          "count": 281,
-          "power": 7950939327
+          "count": 254,
+          "power": 7239828780
         },
         {
           "key": "under_20m",
-          "count": 158,
-          "power": 1688599947
+          "count": 139,
+          "power": 1428085854
         }
       ],
       "rank_curve": [
         {
           "rank": 10,
-          "cum_power": 1186093392,
-          "nth_power": 107215717
+          "cum_power": 1157890836,
+          "nth_power": 107559356
         },
         {
           "rank": 25,
-          "cum_power": 2719165959,
-          "nth_power": 97420688
+          "cum_power": 2656521740,
+          "nth_power": 96240519
         },
         {
           "rank": 50,
-          "cum_power": 5097306844,
-          "nth_power": 92822876
+          "cum_power": 4988793287,
+          "nth_power": 90758664
         },
         {
           "rank": 100,
-          "cum_power": 9491511895,
-          "nth_power": 84699604
+          "cum_power": 9358354563,
+          "nth_power": 84905116
         },
         {
           "rank": 200,
-          "cum_power": 17521296907,
-          "nth_power": 76399404
+          "cum_power": 17425872289,
+          "nth_power": 77555067
         },
         {
           "rank": 300,
-          "cum_power": 24837474876,
-          "nth_power": 69981097
+          "cum_power": 24899525079,
+          "nth_power": 72171008
         },
         {
           "rank": 500,
-          "cum_power": 37730685410,
-          "nth_power": 60113897
+          "cum_power": 38281101421,
+          "nth_power": 62149386
         },
         {
           "rank": 800,
-          "cum_power": 54306254184,
-          "nth_power": 50258784
+          "cum_power": 55336049433,
+          "nth_power": 52081397
         },
         {
           "rank": 1000,
-          "cum_power": 63744002600,
-          "nth_power": 43688319
+          "cum_power": 65089446091,
+          "nth_power": 45017497
         },
         {
-          "rank": 1674,
-          "cum_power": 82657340389,
-          "nth_power": 117154
+          "rank": 1638,
+          "cum_power": 83631839189,
+          "nth_power": 113304
         }
       ],
       "history": [
+        "2026-12-17",
         "2026-12-11",
         "2026-12-06"
       ]
     },
     {
       "server_id": "117",
-      "latest_date": "2026-12-14",
-      "captured_at_utc": "2026-12-14T09:02:08+00:00",
-      "captured_at_et": "2026-12-14 04:02 AM EST",
-      "total_alliances": 15,
-      "total_members": 1146,
-      "total_power": 47767244429,
-      "total_kills": 413337231,
-      "hq30_count": 40,
-      "member_power_sum": 47767244429,
-      "avg_power": 41681714,
-      "median_power": 39744857,
-      "p75_power": 57154129,
-      "p90_power": 74434198,
-      "max_power": 179199134,
-      "kills_per_member": 360678,
-      "avg_hq": 23.91,
-      "hq30_pct": 3.5,
-      "top10_power": 1508796972,
-      "top25_power": 3109402358,
-      "top50_power": 5436084191,
-      "top100_power": 9503653918,
-      "top200_power": 16440745836,
-      "top300_power": 22418084391,
-      "top10_share_pct": 3.2,
-      "top50_share_pct": 11.4,
-      "top100_share_pct": 19.9,
-      "top1_alliance_power": 7411509237,
-      "top3_alliance_power": 18369856967,
+      "latest_date": "2026-12-17",
+      "captured_at_utc": "2026-12-17T06:07:10+00:00",
+      "captured_at_et": "2026-12-17 01:07 AM EST",
+      "total_alliances": 20,
+      "total_members": 1432,
+      "total_power": 53197346360,
+      "total_kills": 426275617,
+      "hq30_count": 48,
+      "member_power_sum": 53197346360,
+      "avg_power": 37148985,
+      "median_power": 35246978,
+      "p75_power": 56675611,
+      "p90_power": 73399612,
+      "max_power": 187600849,
+      "kills_per_member": 297679,
+      "avg_hq": 22.13,
+      "hq30_pct": 3.4,
+      "top10_power": 1546074447,
+      "top25_power": 3194671120,
+      "top50_power": 5626942500,
+      "top100_power": 9969064489,
+      "top200_power": 17289839786,
+      "top300_power": 23662759399,
+      "top10_share_pct": 2.9,
+      "top50_share_pct": 10.6,
+      "top100_share_pct": 18.7,
+      "top1_alliance_power": 7756157513,
+      "top3_alliance_power": 19236456416,
       "top1_alliance_tag": "P1MP",
       "power_tiers": [
         {
           "key": "100m_plus",
-          "count": 24,
-          "power": 3009892609
+          "count": 30,
+          "power": 3701276937
         },
         {
           "key": "70_100m",
-          "count": 118,
-          "power": 9572337043
+          "count": 142,
+          "power": 11664105116
         },
         {
           "key": "50_70m",
-          "count": 267,
-          "power": 15651622125
+          "count": 298,
+          "power": 17658509541
         },
         {
           "key": "35_50m",
-          "count": 261,
-          "power": 10950070576
+          "count": 251,
+          "power": 10654240071
         },
         {
           "key": "20_35m",
-          "count": 229,
-          "power": 6233153800
+          "count": 242,
+          "power": 6577380789
         },
         {
           "key": "under_20m",
-          "count": 247,
-          "power": 2350168276
+          "count": 469,
+          "power": 2941833906
         }
       ],
       "rank_curve": [
         {
           "rank": 10,
-          "cum_power": 1508796972,
-          "nth_power": 123410392
+          "cum_power": 1546074447,
+          "nth_power": 121560238
         },
         {
           "rank": 25,
-          "cum_power": 3109402358,
-          "nth_power": 99509749
+          "cum_power": 3194671120,
+          "nth_power": 103684177
         },
         {
           "rank": 50,
-          "cum_power": 5436084191,
-          "nth_power": 87307378
+          "cum_power": 5626942500,
+          "nth_power": 92871518
         },
         {
           "rank": 100,
-          "cum_power": 9503653918,
-          "nth_power": 76078816
+          "cum_power": 9969064489,
+          "nth_power": 81732769
         },
         {
           "rank": 200,
-          "cum_power": 16440745836,
-          "nth_power": 63764061
+          "cum_power": 17289839786,
+          "nth_power": 67304108
         },
         {
           "rank": 300,
-          "cum_power": 22418084391,
-          "nth_power": 56467142
+          "cum_power": 23662759399,
+          "nth_power": 60313352
         },
         {
           "rank": 500,
-          "cum_power": 32505487686,
-          "nth_power": 44229759
+          "cum_power": 34494667672,
+          "nth_power": 48110301
         },
         {
           "rank": 800,
-          "cum_power": 43158874769,
-          "nth_power": 26010907
+          "cum_power": 46243322706,
+          "nth_power": 29781530
         },
         {
           "rank": 1000,
-          "cum_power": 47025422861,
-          "nth_power": 11634580
+          "cum_power": 50935010043,
+          "nth_power": 16696285
         },
         {
-          "rank": 1146,
-          "cum_power": 47767244429,
-          "nth_power": 162928
+          "rank": 1432,
+          "cum_power": 53197346360,
+          "nth_power": 202788
         }
       ],
       "history": [
+        "2026-12-17",
         "2026-12-14",
         "2026-12-11",
         "2026-12-06",
@@ -608,480 +613,484 @@
     },
     {
       "server_id": "118",
-      "latest_date": "2026-12-11",
-      "captured_at_utc": "2026-12-12T02:05:16+00:00",
-      "captured_at_et": "2026-12-11 09:05 PM EST",
+      "latest_date": "2026-12-17",
+      "captured_at_utc": "2026-12-17T06:07:10+00:00",
+      "captured_at_et": "2026-12-17 01:07 AM EST",
       "total_alliances": 20,
-      "total_members": 1508,
-      "total_power": 57788395530,
-      "total_kills": 426435139,
-      "hq30_count": 39,
-      "member_power_sum": 57788395530,
-      "avg_power": 38321217,
-      "median_power": 35790879,
-      "p75_power": 55988613,
-      "p90_power": 74228689,
-      "max_power": 175313321,
-      "kills_per_member": 282782,
-      "avg_hq": 23.02,
-      "hq30_pct": 2.6,
-      "top10_power": 1302572140,
-      "top25_power": 2874162723,
-      "top50_power": 5258514354,
-      "top100_power": 9592351181,
-      "top200_power": 17084686830,
-      "top300_power": 23575674743,
-      "top10_share_pct": 2.3,
-      "top50_share_pct": 9.1,
-      "top100_share_pct": 16.6,
-      "top1_alliance_power": 7895844094,
-      "top3_alliance_power": 19555449596,
+      "total_members": 1475,
+      "total_power": 56996660457,
+      "total_kills": 443137009,
+      "hq30_count": 49,
+      "member_power_sum": 56996660457,
+      "avg_power": 38641804,
+      "median_power": 37211441,
+      "p75_power": 57355736,
+      "p90_power": 74450613,
+      "max_power": 172556555,
+      "kills_per_member": 300432,
+      "avg_hq": 23.19,
+      "hq30_pct": 3.3,
+      "top10_power": 1227828852,
+      "top25_power": 2722502682,
+      "top50_power": 5026720428,
+      "top100_power": 9233955761,
+      "top200_power": 16681142509,
+      "top300_power": 23224768559,
+      "top10_share_pct": 2.2,
+      "top50_share_pct": 8.8,
+      "top100_share_pct": 16.2,
+      "top1_alliance_power": 7282500596,
+      "top3_alliance_power": 18728722941,
       "top1_alliance_tag": "VLK1",
       "power_tiers": [
         {
           "key": "100m_plus",
-          "count": 22,
-          "power": 2575884915
+          "count": 17,
+          "power": 1942212958
         },
         {
           "key": "70_100m",
-          "count": 172,
-          "power": 14091001793
+          "count": 183,
+          "power": 14738929551
         },
         {
           "key": "50_70m",
-          "count": 293,
-          "power": 17245399057
+          "count": 292,
+          "power": 17290140694
         },
         {
           "key": "35_50m",
-          "count": 284,
-          "power": 12085843710
+          "count": 283,
+          "power": 11952915935
         },
         {
           "key": "20_35m",
-          "count": 283,
-          "power": 7809563363
+          "count": 267,
+          "power": 7371205853
         },
         {
           "key": "under_20m",
-          "count": 454,
-          "power": 3980702692
+          "count": 433,
+          "power": 3701255466
         }
       ],
       "rank_curve": [
         {
           "rank": 10,
-          "cum_power": 1302572140,
-          "nth_power": 114759263
+          "cum_power": 1227828852,
+          "nth_power": 105308327
         },
         {
           "rank": 25,
-          "cum_power": 2874162723,
-          "nth_power": 99263962
+          "cum_power": 2722502682,
+          "nth_power": 95816799
         },
         {
           "rank": 50,
-          "cum_power": 5258514354,
-          "nth_power": 92303547
+          "cum_power": 5026720428,
+          "nth_power": 89774124
         },
         {
           "rank": 100,
-          "cum_power": 9592351181,
-          "nth_power": 81923524
+          "cum_power": 9233955761,
+          "nth_power": 80374695
         },
         {
           "rank": 200,
-          "cum_power": 17084686830,
-          "nth_power": 69415941
+          "cum_power": 16681142509,
+          "nth_power": 70047748
         },
         {
           "rank": 300,
-          "cum_power": 23575674743,
-          "nth_power": 60733234
+          "cum_power": 23224768559,
+          "nth_power": 61735981
         },
         {
           "rank": 500,
-          "cum_power": 34558168617,
-          "nth_power": 49375657
+          "cum_power": 34367540788,
+          "nth_power": 49201064
         },
         {
           "rank": 800,
-          "cum_power": 46992656979,
-          "nth_power": 33808027
+          "cum_power": 46780309943,
+          "nth_power": 33548388
         },
         {
           "rank": 1000,
-          "cum_power": 52660527254,
-          "nth_power": 23110810
+          "cum_power": 52406964859,
+          "nth_power": 22189324
         },
         {
-          "rank": 1508,
-          "cum_power": 57788395530,
-          "nth_power": 343016
+          "rank": 1475,
+          "cum_power": 56996660457,
+          "nth_power": 241523
         }
       ],
       "history": [
+        "2026-12-17",
         "2026-12-11",
         "2026-12-06"
       ]
     },
     {
       "server_id": "119",
-      "latest_date": "2026-12-11",
-      "captured_at_utc": "2026-12-12T02:05:16+00:00",
-      "captured_at_et": "2026-12-11 09:05 PM EST",
+      "latest_date": "2026-12-17",
+      "captured_at_utc": "2026-12-17T06:07:10+00:00",
+      "captured_at_et": "2026-12-17 01:07 AM EST",
       "total_alliances": 20,
-      "total_members": 1669,
-      "total_power": 79281462822,
-      "total_kills": 806496350,
-      "hq30_count": 53,
-      "member_power_sum": 79281462822,
-      "avg_power": 47502374,
-      "median_power": 48456229,
-      "p75_power": 62760202,
-      "p90_power": 74471458,
-      "max_power": 165858909,
-      "kills_per_member": 483221,
-      "avg_hq": 25.08,
-      "hq30_pct": 3.2,
-      "top10_power": 1268394089,
-      "top25_power": 2812358850,
-      "top50_power": 5164535006,
-      "top100_power": 9331742512,
-      "top200_power": 16936153607,
-      "top300_power": 23919044868,
-      "top10_share_pct": 1.6,
+      "total_members": 1617,
+      "total_power": 78609465605,
+      "total_kills": 835871473,
+      "hq30_count": 57,
+      "member_power_sum": 78609465605,
+      "avg_power": 48614388,
+      "median_power": 49541588,
+      "p75_power": 63486326,
+      "p90_power": 75346106,
+      "max_power": 172557620,
+      "kills_per_member": 516927,
+      "avg_hq": 25.39,
+      "hq30_pct": 3.5,
+      "top10_power": 1315801296,
+      "top25_power": 2838009834,
+      "top50_power": 5144033818,
+      "top100_power": 9343920728,
+      "top200_power": 16975786509,
+      "top300_power": 23978953209,
+      "top10_share_pct": 1.7,
       "top50_share_pct": 6.5,
-      "top100_share_pct": 11.8,
-      "top1_alliance_power": 6506913935,
-      "top3_alliance_power": 18345604765,
+      "top100_share_pct": 11.9,
+      "top1_alliance_power": 6493644502,
+      "top3_alliance_power": 18287882169,
       "top1_alliance_tag": "DOOM",
       "power_tiers": [
         {
           "key": "100m_plus",
-          "count": 23,
-          "power": 2613213503
+          "count": 18,
+          "power": 2147126652
         },
         {
           "key": "70_100m",
-          "count": 221,
-          "power": 17450518319
+          "count": 229,
+          "power": 18183306329
         },
         {
           "key": "50_70m",
-          "count": 548,
-          "power": 32660931492
+          "count": 550,
+          "power": 32645448781
         },
         {
           "key": "35_50m",
-          "count": 369,
-          "power": 15814364571
+          "count": 372,
+          "power": 15911683032
         },
         {
           "key": "20_35m",
-          "count": 307,
-          "power": 8574535709
+          "count": 279,
+          "power": 7804363117
         },
         {
           "key": "under_20m",
-          "count": 201,
-          "power": 2167899228
+          "count": 169,
+          "power": 1917537694
         }
       ],
       "rank_curve": [
         {
           "rank": 10,
-          "cum_power": 1268394089,
-          "nth_power": 107163061
+          "cum_power": 1315801296,
+          "nth_power": 108503166
         },
         {
           "rank": 25,
-          "cum_power": 2812358850,
-          "nth_power": 99560243
+          "cum_power": 2838009834,
+          "nth_power": 97659120
         },
         {
           "rank": 50,
-          "cum_power": 5164535006,
-          "nth_power": 87826656
+          "cum_power": 5144033818,
+          "nth_power": 89203155
         },
         {
           "rank": 100,
-          "cum_power": 9331742512,
-          "nth_power": 80145582
+          "cum_power": 9343920728,
+          "nth_power": 80369411
         },
         {
           "rank": 200,
-          "cum_power": 16936153607,
-          "nth_power": 72533419
+          "cum_power": 16975786509,
+          "nth_power": 72540195
         },
         {
           "rank": 300,
-          "cum_power": 23919044868,
-          "nth_power": 67799741
+          "cum_power": 23978953209,
+          "nth_power": 67746295
         },
         {
           "rank": 500,
-          "cum_power": 36633255841,
-          "nth_power": 59747800
+          "cum_power": 36684733567,
+          "nth_power": 59846435
         },
         {
           "rank": 800,
-          "cum_power": 53123650671,
-          "nth_power": 49744184
+          "cum_power": 53125650846,
+          "nth_power": 49895915
         },
         {
           "rank": 1000,
-          "cum_power": 62313399731,
-          "nth_power": 42094929
+          "cum_power": 62344298581,
+          "nth_power": 42320190
         },
         {
-          "rank": 1669,
-          "cum_power": 79281462822,
-          "nth_power": 444273
+          "rank": 1617,
+          "cum_power": 78609465605,
+          "nth_power": 138415
         }
       ],
       "history": [
+        "2026-12-17",
         "2026-12-11",
         "2026-12-06"
       ]
     },
     {
       "server_id": "120",
-      "latest_date": "2026-12-11",
-      "captured_at_utc": "2026-12-12T02:05:16+00:00",
-      "captured_at_et": "2026-12-11 09:05 PM EST",
+      "latest_date": "2026-12-17",
+      "captured_at_utc": "2026-12-17T06:07:10+00:00",
+      "captured_at_et": "2026-12-17 01:07 AM EST",
       "total_alliances": 20,
-      "total_members": 1590,
-      "total_power": 66006316010,
-      "total_kills": 509592437,
-      "hq30_count": 35,
-      "member_power_sum": 66006316010,
-      "avg_power": 41513406,
-      "median_power": 40424693,
-      "p75_power": 58280788,
-      "p90_power": 74550248,
-      "max_power": 156201912,
-      "kills_per_member": 320498,
-      "avg_hq": 23.74,
-      "hq30_pct": 2.2,
-      "top10_power": 1275333412,
-      "top25_power": 2955529738,
-      "top50_power": 5386196689,
-      "top100_power": 9764559281,
-      "top200_power": 17371067751,
-      "top300_power": 24086366250,
+      "total_members": 1556,
+      "total_power": 65793914313,
+      "total_kills": 536327204,
+      "hq30_count": 45,
+      "member_power_sum": 65793914313,
+      "avg_power": 42284007,
+      "median_power": 41794008,
+      "p75_power": 59485857,
+      "p90_power": 75783373,
+      "max_power": 161593521,
+      "kills_per_member": 344683,
+      "avg_hq": 23.96,
+      "hq30_pct": 2.9,
+      "top10_power": 1278056354,
+      "top25_power": 2902984755,
+      "top50_power": 5309756688,
+      "top100_power": 9688456484,
+      "top200_power": 17427074229,
+      "top300_power": 24219494830,
       "top10_share_pct": 1.9,
-      "top50_share_pct": 8.2,
-      "top100_share_pct": 14.8,
-      "top1_alliance_power": 7033297601,
-      "top3_alliance_power": 19593277588,
+      "top50_share_pct": 8.1,
+      "top100_share_pct": 14.7,
+      "top1_alliance_power": 7248028235,
+      "top3_alliance_power": 19692226198,
       "top1_alliance_tag": "Dmax",
       "power_tiers": [
         {
           "key": "100m_plus",
           "count": 27,
-          "power": 3163155968
+          "power": 3103955263
         },
         {
           "key": "70_100m",
-          "count": 190,
-          "power": 15406383577
+          "count": 198,
+          "power": 16096401043
         },
         {
           "key": "50_70m",
-          "count": 358,
-          "power": 21042812043
+          "count": 361,
+          "power": 21197522892
         },
         {
           "key": "35_50m",
-          "count": 335,
-          "power": 14337581689
+          "count": 325,
+          "power": 13863086238
         },
         {
           "key": "20_35m",
-          "count": 301,
-          "power": 8354860209
+          "count": 290,
+          "power": 8057319537
         },
         {
           "key": "under_20m",
-          "count": 379,
-          "power": 3701522524
+          "count": 355,
+          "power": 3475629340
         }
       ],
       "rank_curve": [
         {
           "rank": 10,
-          "cum_power": 1275333412,
-          "nth_power": 119261774
+          "cum_power": 1278056354,
+          "nth_power": 116725107
         },
         {
           "rank": 25,
-          "cum_power": 2955529738,
-          "nth_power": 104847629
+          "cum_power": 2902984755,
+          "nth_power": 100882576
         },
         {
           "rank": 50,
-          "cum_power": 5386196689,
-          "nth_power": 93877568
+          "cum_power": 5309756688,
+          "nth_power": 92652667
         },
         {
           "rank": 100,
-          "cum_power": 9764559281,
-          "nth_power": 82989085
+          "cum_power": 9688456484,
+          "nth_power": 84051980
         },
         {
           "rank": 200,
-          "cum_power": 17371067751,
-          "nth_power": 71205939
+          "cum_power": 17427074229,
+          "nth_power": 72332010
         },
         {
           "rank": 300,
-          "cum_power": 24086366250,
-          "nth_power": 63631214
+          "cum_power": 24219494830,
+          "nth_power": 64271986
         },
         {
           "rank": 500,
-          "cum_power": 35731488480,
-          "nth_power": 53333271
+          "cum_power": 35938098281,
+          "nth_power": 53738622
         },
         {
           "rank": 800,
-          "cum_power": 49785678064,
-          "nth_power": 40169179
+          "cum_power": 50065225962,
+          "nth_power": 40515405
         },
         {
           "rank": 1000,
-          "cum_power": 56905579626,
-          "nth_power": 30705421
+          "cum_power": 57157263370,
+          "nth_power": 30622310
         },
         {
-          "rank": 1590,
-          "cum_power": 66006316010,
+          "rank": 1556,
+          "cum_power": 65793914313,
           "nth_power": 282868
         }
       ],
       "history": [
+        "2026-12-17",
         "2026-12-11",
         "2026-12-06"
       ]
     },
     {
       "server_id": "121",
-      "latest_date": "2026-12-14",
-      "captured_at_utc": "2026-12-14T09:02:08+00:00",
-      "captured_at_et": "2026-12-14 04:02 AM EST",
-      "total_alliances": 15,
-      "total_members": 1264,
-      "total_power": 65797658810,
-      "total_kills": 940410801,
-      "hq30_count": 41,
-      "member_power_sum": 65797658810,
-      "avg_power": 52055110,
-      "median_power": 52142599,
-      "p75_power": 64786640,
-      "p90_power": 75402614,
-      "max_power": 196355393,
-      "kills_per_member": 743996,
-      "avg_hq": 26.05,
-      "hq30_pct": 3.2,
-      "top10_power": 1325421216,
-      "top25_power": 2790836302,
-      "top50_power": 4984221701,
-      "top100_power": 8998671033,
-      "top200_power": 16371201900,
-      "top300_power": 23151207006,
-      "top10_share_pct": 2.0,
-      "top50_share_pct": 7.6,
-      "top100_share_pct": 13.7,
-      "top1_alliance_power": 7075243734,
-      "top3_alliance_power": 19287221038,
+      "latest_date": "2026-12-17",
+      "captured_at_utc": "2026-12-17T06:07:10+00:00",
+      "captured_at_et": "2026-12-17 01:07 AM EST",
+      "total_alliances": 20,
+      "total_members": 1593,
+      "total_power": 81039038270,
+      "total_kills": 997858002,
+      "hq30_count": 54,
+      "member_power_sum": 81039038270,
+      "avg_power": 50871964,
+      "median_power": 50445109,
+      "p75_power": 65472450,
+      "p90_power": 77168317,
+      "max_power": 203974699,
+      "kills_per_member": 626402,
+      "avg_hq": 25.59,
+      "hq30_pct": 3.4,
+      "top10_power": 1374745050,
+      "top25_power": 2895682580,
+      "top50_power": 5218169993,
+      "top100_power": 9461392485,
+      "top200_power": 17260043651,
+      "top300_power": 24440335146,
+      "top10_share_pct": 1.7,
+      "top50_share_pct": 6.4,
+      "top100_share_pct": 11.7,
+      "top1_alliance_power": 7462796033,
+      "top3_alliance_power": 20539219091,
       "top1_alliance_tag": "Irb",
       "power_tiers": [
         {
           "key": "100m_plus",
-          "count": 14,
-          "power": 1739777788
+          "count": 20,
+          "power": 2404161286
         },
         {
           "key": "70_100m",
-          "count": 192,
-          "power": 15052865289
+          "count": 273,
+          "power": 21547863116
         },
         {
           "key": "50_70m",
-          "count": 481,
-          "power": 28672927298
+          "count": 515,
+          "power": 30703758602
         },
         {
           "key": "35_50m",
-          "count": 333,
-          "power": 14274802099
+          "count": 399,
+          "power": 17258466800
         },
         {
           "key": "20_35m",
-          "count": 190,
-          "power": 5307088996
+          "count": 273,
+          "power": 7615867366
         },
         {
           "key": "under_20m",
-          "count": 54,
-          "power": 750197340
+          "count": 113,
+          "power": 1508921100
         }
       ],
       "rank_curve": [
         {
           "rank": 10,
-          "cum_power": 1325421216,
-          "nth_power": 109447591
+          "cum_power": 1374745050,
+          "nth_power": 110601385
         },
         {
           "rank": 25,
-          "cum_power": 2790836302,
-          "nth_power": 92334334
+          "cum_power": 2895682580,
+          "nth_power": 97273220
         },
         {
           "rank": 50,
-          "cum_power": 4984221701,
-          "nth_power": 84098082
+          "cum_power": 5218169993,
+          "nth_power": 89890460
         },
         {
           "rank": 100,
-          "cum_power": 8998671033,
-          "nth_power": 77712529
+          "cum_power": 9461392485,
+          "nth_power": 81699709
         },
         {
           "rank": 200,
-          "cum_power": 16371201900,
-          "nth_power": 70575448
+          "cum_power": 17260043651,
+          "nth_power": 74287679
         },
         {
           "rank": 300,
-          "cum_power": 23151207006,
-          "nth_power": 65504407
+          "cum_power": 24440335146,
+          "nth_power": 69618722
         },
         {
           "rank": 500,
-          "cum_power": 35428841262,
-          "nth_power": 57178956
+          "cum_power": 37531238847,
+          "nth_power": 61957547
         },
         {
           "rank": 800,
-          "cum_power": 50872617162,
-          "nth_power": 45469023
+          "cum_power": 54254916607,
+          "nth_power": 50215268
         },
         {
           "rank": 1000,
-          "cum_power": 59033496041,
-          "nth_power": 35846738
+          "cum_power": 63702291419,
+          "nth_power": 43851394
         },
         {
-          "rank": 1264,
-          "cum_power": 65797658810,
-          "nth_power": 3452215
+          "rank": 1593,
+          "cum_power": 81039038270,
+          "nth_power": 439577
         }
       ],
       "history": [
+        "2026-12-17",
         "2026-12-14",
         "2026-12-11",
         "2026-12-06",
@@ -1090,840 +1099,847 @@
     },
     {
       "server_id": "122",
-      "latest_date": "2026-12-11",
-      "captured_at_utc": "2026-12-12T02:05:16+00:00",
-      "captured_at_et": "2026-12-11 09:05 PM EST",
+      "latest_date": "2026-12-17",
+      "captured_at_utc": "2026-12-17T06:07:10+00:00",
+      "captured_at_et": "2026-12-17 01:07 AM EST",
       "total_alliances": 20,
-      "total_members": 1363,
-      "total_power": 58133571863,
-      "total_kills": 553093351,
-      "hq30_count": 43,
-      "member_power_sum": 58133571863,
-      "avg_power": 42651190,
-      "median_power": 41623362,
-      "p75_power": 57266730,
-      "p90_power": 73333997,
-      "max_power": 124357422,
-      "kills_per_member": 405791,
-      "avg_hq": 24.24,
-      "hq30_pct": 3.2,
-      "top10_power": 1125811518,
-      "top25_power": 2601922031,
-      "top50_power": 4846557479,
-      "top100_power": 8987734677,
-      "top200_power": 16182489817,
-      "top300_power": 22508396112,
+      "total_members": 1351,
+      "total_power": 58256766590,
+      "total_kills": 587791178,
+      "hq30_count": 54,
+      "member_power_sum": 58256766590,
+      "avg_power": 43121219,
+      "median_power": 42977764,
+      "p75_power": 57981247,
+      "p90_power": 73886748,
+      "max_power": 131032084,
+      "kills_per_member": 435079,
+      "avg_hq": 24.41,
+      "hq30_pct": 4.0,
+      "top10_power": 1128001930,
+      "top25_power": 2629704801,
+      "top50_power": 4894866683,
+      "top100_power": 9036175922,
+      "top200_power": 16273857879,
+      "top300_power": 22580457733,
       "top10_share_pct": 1.9,
-      "top50_share_pct": 8.3,
+      "top50_share_pct": 8.4,
       "top100_share_pct": 15.5,
-      "top1_alliance_power": 6163474277,
-      "top3_alliance_power": 17377102878,
+      "top1_alliance_power": 6289907203,
+      "top3_alliance_power": 17632411148,
       "top1_alliance_tag": "Myth",
       "power_tiers": [
         {
           "key": "100m_plus",
-          "count": 15,
-          "power": 1637761970
+          "count": 16,
+          "power": 1748859910
         },
         {
           "key": "70_100m",
-          "count": 149,
-          "power": 12078231001
+          "count": 150,
+          "power": 12187623924
         },
         {
           "key": "50_70m",
-          "count": 331,
-          "power": 19511246063
+          "count": 344,
+          "power": 20148941392
         },
         {
           "key": "35_50m",
-          "count": 349,
-          "power": 14799164951
+          "count": 332,
+          "power": 14132136378
         },
         {
           "key": "20_35m",
-          "count": 273,
-          "power": 7595596913
+          "count": 278,
+          "power": 7738560155
         },
         {
           "key": "under_20m",
-          "count": 246,
-          "power": 2511570965
+          "count": 231,
+          "power": 2300644831
         }
       ],
       "rank_curve": [
         {
           "rank": 10,
-          "cum_power": 1125811518,
-          "nth_power": 105562429
+          "cum_power": 1128001930,
+          "nth_power": 105413268
         },
         {
           "rank": 25,
-          "cum_power": 2601922031,
-          "nth_power": 94102237
+          "cum_power": 2629704801,
+          "nth_power": 94417509
         },
         {
           "rank": 50,
-          "cum_power": 4846557479,
-          "nth_power": 87045548
+          "cum_power": 4894866683,
+          "nth_power": 88428752
         },
         {
           "rank": 100,
-          "cum_power": 8987734677,
-          "nth_power": 78636213
+          "cum_power": 9036175922,
+          "nth_power": 78417170
         },
         {
           "rank": 200,
-          "cum_power": 16182489817,
-          "nth_power": 67202493
+          "cum_power": 16273857879,
+          "nth_power": 67283653
         },
         {
           "rank": 300,
-          "cum_power": 22508396112,
-          "nth_power": 59794289
+          "cum_power": 22580457733,
+          "nth_power": 60005201
         },
         {
           "rank": 500,
-          "cum_power": 33476742098,
-          "nth_power": 49829944
+          "cum_power": 33583348171,
+          "nth_power": 50339612
         },
         {
           "rank": 800,
-          "cum_power": 46441429463,
-          "nth_power": 36836810
+          "cum_power": 46710094998,
+          "nth_power": 37077384
         },
         {
           "rank": 1000,
-          "cum_power": 52872476827,
-          "nth_power": 27068186
+          "cum_power": 53140920263,
+          "nth_power": 27068624
         },
         {
-          "rank": 1363,
-          "cum_power": 58133571863,
-          "nth_power": 236091
+          "rank": 1351,
+          "cum_power": 58256766590,
+          "nth_power": 250538
         }
       ],
       "history": [
+        "2026-12-17",
         "2026-12-11",
         "2026-12-06"
       ]
     },
     {
       "server_id": "123",
-      "latest_date": "2026-12-11",
-      "captured_at_utc": "2026-12-12T02:05:16+00:00",
-      "captured_at_et": "2026-12-11 09:05 PM EST",
+      "latest_date": "2026-12-17",
+      "captured_at_utc": "2026-12-17T06:07:10+00:00",
+      "captured_at_et": "2026-12-17 01:07 AM EST",
       "total_alliances": 20,
-      "total_members": 1748,
-      "total_power": 82895373040,
-      "total_kills": 648586596,
-      "hq30_count": 41,
-      "member_power_sum": 82895373040,
-      "avg_power": 47422982,
-      "median_power": 47127057,
-      "p75_power": 61278347,
-      "p90_power": 73644489,
-      "max_power": 143762640,
-      "kills_per_member": 371045,
-      "avg_hq": 25.15,
-      "hq30_pct": 2.3,
-      "top10_power": 1154074049,
-      "top25_power": 2558542870,
-      "top50_power": 4720898724,
-      "top100_power": 8816769655,
-      "top200_power": 16353281706,
-      "top300_power": 23278640393,
-      "top10_share_pct": 1.4,
-      "top50_share_pct": 5.7,
-      "top100_share_pct": 10.6,
-      "top1_alliance_power": 6611080088,
-      "top3_alliance_power": 18987051071,
-      "top1_alliance_tag": "ArC",
+      "total_members": 1787,
+      "total_power": 84744638143,
+      "total_kills": 691194512,
+      "hq30_count": 57,
+      "member_power_sum": 84744638143,
+      "avg_power": 47422853,
+      "median_power": 47966214,
+      "p75_power": 61182537,
+      "p90_power": 74133122,
+      "max_power": 148033983,
+      "kills_per_member": 386790,
+      "avg_hq": 25.32,
+      "hq30_pct": 3.2,
+      "top10_power": 1091454809,
+      "top25_power": 2506880967,
+      "top50_power": 4725023341,
+      "top100_power": 8844357022,
+      "top200_power": 16422824117,
+      "top300_power": 23455233538,
+      "top10_share_pct": 1.3,
+      "top50_share_pct": 5.6,
+      "top100_share_pct": 10.4,
+      "top1_alliance_power": 6715988482,
+      "top3_alliance_power": 19176309141,
+      "top1_alliance_tag": "WaW",
       "power_tiers": [
         {
           "key": "100m_plus",
-          "count": 10,
-          "power": 1154074049
+          "count": 7,
+          "power": 796457749
         },
         {
           "key": "70_100m",
-          "count": 222,
-          "power": 17476974701
+          "count": 255,
+          "power": 20044054783
         },
         {
           "key": "50_70m",
-          "count": 539,
-          "power": 31976026198
+          "count": 555,
+          "power": 32487466696
         },
         {
           "key": "35_50m",
-          "count": 493,
-          "power": 21087392488
+          "count": 463,
+          "power": 19796182874
         },
         {
           "key": "20_35m",
-          "count": 329,
-          "power": 9295949135
+          "count": 325,
+          "power": 9289057424
         },
         {
           "key": "under_20m",
-          "count": 155,
-          "power": 1904956469
+          "count": 182,
+          "power": 2331418617
         }
       ],
       "rank_curve": [
         {
           "rank": 10,
-          "cum_power": 1154074049,
-          "nth_power": 101618019
+          "cum_power": 1091454809,
+          "nth_power": 97648745
         },
         {
           "rank": 25,
-          "cum_power": 2558542870,
-          "nth_power": 89043033
+          "cum_power": 2506880967,
+          "nth_power": 91494693
         },
         {
           "rank": 50,
-          "cum_power": 4720898724,
-          "nth_power": 84588384
+          "cum_power": 4725023341,
+          "nth_power": 86374216
         },
         {
           "rank": 100,
-          "cum_power": 8816769655,
-          "nth_power": 79113508
+          "cum_power": 8844357022,
+          "nth_power": 79268936
         },
         {
           "rank": 200,
-          "cum_power": 16353281706,
-          "nth_power": 72300800
+          "cum_power": 16422824117,
+          "nth_power": 72895400
         },
         {
           "rank": 300,
-          "cum_power": 23278640393,
-          "nth_power": 67150059
+          "cum_power": 23455233538,
+          "nth_power": 67675031
         },
         {
           "rank": 500,
-          "cum_power": 35838958289,
-          "nth_power": 59050729
+          "cum_power": 36095796110,
+          "nth_power": 59571035
         },
         {
           "rank": 800,
-          "cum_power": 52046462692,
-          "nth_power": 49305871
+          "cum_power": 52472393370,
+          "nth_power": 50533146
         },
         {
           "rank": 1000,
-          "cum_power": 61306400941,
-          "nth_power": 43383558
+          "cum_power": 61978563023,
+          "nth_power": 44523893
         },
         {
-          "rank": 1748,
-          "cum_power": 82895373040,
+          "rank": 1787,
+          "cum_power": 84744638143,
           "nth_power": 122429
         }
       ],
       "history": [
+        "2026-12-17",
         "2026-12-11",
         "2026-12-06"
       ]
     },
     {
       "server_id": "124",
-      "latest_date": "2026-12-11",
-      "captured_at_utc": "2026-12-12T02:05:16+00:00",
-      "captured_at_et": "2026-12-11 09:05 PM EST",
+      "latest_date": "2026-12-17",
+      "captured_at_utc": "2026-12-17T06:07:10+00:00",
+      "captured_at_et": "2026-12-17 01:07 AM EST",
       "total_alliances": 20,
-      "total_members": 1336,
-      "total_power": 51547340225,
-      "total_kills": 355429794,
-      "hq30_count": 46,
-      "member_power_sum": 51547340225,
-      "avg_power": 38583338,
-      "median_power": 36355260,
-      "p75_power": 53056660,
-      "p90_power": 72120776,
-      "max_power": 211155786,
-      "kills_per_member": 266040,
-      "avg_hq": 23.48,
-      "hq30_pct": 3.4,
-      "top10_power": 1392431085,
-      "top25_power": 2937679615,
-      "top50_power": 5202238137,
-      "top100_power": 9193909189,
-      "top200_power": 16154129827,
-      "top300_power": 22078487159,
-      "top10_share_pct": 2.7,
-      "top50_share_pct": 10.1,
-      "top100_share_pct": 17.8,
-      "top1_alliance_power": 6178356988,
-      "top3_alliance_power": 17115863146,
-      "top1_alliance_tag": "FUSE",
+      "total_members": 1332,
+      "total_power": 54309695410,
+      "total_kills": 391460517,
+      "hq30_count": 56,
+      "member_power_sum": 54309695410,
+      "avg_power": 40773045,
+      "median_power": 38628602,
+      "p75_power": 56402904,
+      "p90_power": 74769666,
+      "max_power": 211338256,
+      "kills_per_member": 293889,
+      "avg_hq": 23.82,
+      "hq30_pct": 4.2,
+      "top10_power": 1387221947,
+      "top25_power": 2999490579,
+      "top50_power": 5375014355,
+      "top100_power": 9530451959,
+      "top200_power": 16768280563,
+      "top300_power": 22987728785,
+      "top10_share_pct": 2.6,
+      "top50_share_pct": 9.9,
+      "top100_share_pct": 17.5,
+      "top1_alliance_power": 6560665296,
+      "top3_alliance_power": 18505573232,
+      "top1_alliance_tag": "BoSS",
       "power_tiers": [
         {
           "key": "100m_plus",
-          "count": 21,
-          "power": 2549111585
+          "count": 32,
+          "power": 3707341634
         },
         {
           "key": "70_100m",
-          "count": 126,
-          "power": 10078766892
+          "count": 129,
+          "power": 10391781252
         },
         {
           "key": "50_70m",
-          "count": 237,
-          "power": 13869276570
+          "count": 281,
+          "power": 16537588915
         },
         {
           "key": "35_50m",
-          "count": 314,
-          "power": 13352114325
+          "count": 299,
+          "power": 12630863547
         },
         {
           "key": "20_35m",
-          "count": 312,
-          "power": 8619158963
+          "count": 294,
+          "power": 8158095340
         },
         {
           "key": "under_20m",
-          "count": 326,
-          "power": 3078911890
+          "count": 297,
+          "power": 2884024722
         }
       ],
       "rank_curve": [
         {
           "rank": 10,
-          "cum_power": 1392431085,
-          "nth_power": 110294491
+          "cum_power": 1387221947,
+          "nth_power": 114321366
         },
         {
           "rank": 25,
-          "cum_power": 2937679615,
-          "nth_power": 95600025
+          "cum_power": 2999490579,
+          "nth_power": 103840294
         },
         {
           "rank": 50,
-          "cum_power": 5202238137,
-          "nth_power": 86553488
+          "cum_power": 5375014355,
+          "nth_power": 88978645
         },
         {
           "rank": 100,
-          "cum_power": 9193909189,
-          "nth_power": 75431881
+          "cum_power": 9530451959,
+          "nth_power": 79340126
         },
         {
           "rank": 200,
-          "cum_power": 16154129827,
-          "nth_power": 63478997
+          "cum_power": 16768280563,
+          "nth_power": 66866785
         },
         {
           "rank": 300,
-          "cum_power": 22078487159,
-          "nth_power": 55571775
+          "cum_power": 22987728785,
+          "nth_power": 58733846
         },
         {
           "rank": 500,
-          "cum_power": 31970942796,
-          "nth_power": 44187010
+          "cum_power": 33425194884,
+          "nth_power": 46685544
         },
         {
           "rank": 800,
-          "cum_power": 43173080753,
-          "nth_power": 30354941
+          "cum_power": 45238625500,
+          "nth_power": 31962014
         },
         {
           "rank": 1000,
-          "cum_power": 48265126105,
-          "nth_power": 20519050
+          "cum_power": 50695282566,
+          "nth_power": 21606124
         },
         {
-          "rank": 1336,
-          "cum_power": 51547340225,
-          "nth_power": 295164
+          "rank": 1332,
+          "cum_power": 54309695410,
+          "nth_power": 250431
         }
       ],
       "history": [
+        "2026-12-17",
         "2026-12-11",
         "2026-12-06"
       ]
     },
     {
       "server_id": "125",
-      "latest_date": "2026-12-11",
-      "captured_at_utc": "2026-12-12T02:05:16+00:00",
-      "captured_at_et": "2026-12-11 09:05 PM EST",
+      "latest_date": "2026-12-17",
+      "captured_at_utc": "2026-12-17T06:07:10+00:00",
+      "captured_at_et": "2026-12-17 01:07 AM EST",
       "total_alliances": 20,
-      "total_members": 1661,
-      "total_power": 57350369905,
-      "total_kills": 455507555,
-      "hq30_count": 53,
-      "member_power_sum": 57350369905,
-      "avg_power": 34527616,
-      "median_power": 32397721,
-      "p75_power": 51930445,
-      "p90_power": 68021036,
-      "max_power": 152169452,
-      "kills_per_member": 274237,
-      "avg_hq": 22.27,
-      "hq30_pct": 3.2,
-      "top10_power": 1290979104,
-      "top25_power": 2846453730,
-      "top50_power": 5150743481,
-      "top100_power": 9187703227,
-      "top200_power": 16257910248,
-      "top300_power": 22423843274,
-      "top10_share_pct": 2.3,
-      "top50_share_pct": 9.0,
-      "top100_share_pct": 16.0,
-      "top1_alliance_power": 6558433430,
-      "top3_alliance_power": 18420059215,
+      "total_members": 1673,
+      "total_power": 59362382497,
+      "total_kills": 478190892,
+      "hq30_count": 65,
+      "member_power_sum": 59362382497,
+      "avg_power": 35482596,
+      "median_power": 33825925,
+      "p75_power": 53719023,
+      "p90_power": 71109717,
+      "max_power": 190978891,
+      "kills_per_member": 285828,
+      "avg_hq": 22.29,
+      "hq30_pct": 3.9,
+      "top10_power": 1322446360,
+      "top25_power": 2843379297,
+      "top50_power": 5151322926,
+      "top100_power": 9327960213,
+      "top200_power": 16636714023,
+      "top300_power": 23026661255,
+      "top10_share_pct": 2.2,
+      "top50_share_pct": 8.7,
+      "top100_share_pct": 15.7,
+      "top1_alliance_power": 6504163016,
+      "top3_alliance_power": 18621932401,
       "top1_alliance_tag": "D3AD",
       "power_tiers": [
         {
           "key": "100m_plus",
-          "count": 21,
-          "power": 2448658254
+          "count": 19,
+          "power": 2262397676
         },
         {
           "key": "70_100m",
-          "count": 135,
-          "power": 10845606616
+          "count": 158,
+          "power": 12783900859
         },
         {
           "key": "50_70m",
-          "count": 291,
-          "power": 17134404066
+          "count": 311,
+          "power": 18325585945
         },
         {
           "key": "35_50m",
-          "count": 327,
-          "power": 13770051981
+          "count": 325,
+          "power": 13715280409
         },
         {
           "key": "20_35m",
-          "count": 309,
-          "power": 8654391691
+          "count": 296,
+          "power": 8224887481
         },
         {
           "key": "under_20m",
-          "count": 578,
-          "power": 4497257297
+          "count": 564,
+          "power": 4050330127
         }
       ],
       "rank_curve": [
         {
           "rank": 10,
-          "cum_power": 1290979104,
-          "nth_power": 113227476
+          "cum_power": 1322446360,
+          "nth_power": 112713998
         },
         {
           "rank": 25,
-          "cum_power": 2846453730,
-          "nth_power": 99134314
+          "cum_power": 2843379297,
+          "nth_power": 95420025
         },
         {
           "rank": 50,
-          "cum_power": 5150743481,
-          "nth_power": 86685320
+          "cum_power": 5151322926,
+          "nth_power": 88984469
         },
         {
           "rank": 100,
-          "cum_power": 9187703227,
-          "nth_power": 77007863
+          "cum_power": 9327960213,
+          "nth_power": 79315006
         },
         {
           "rank": 200,
-          "cum_power": 16257910248,
-          "nth_power": 65695403
+          "cum_power": 16636714023,
+          "nth_power": 68067391
         },
         {
           "rank": 300,
-          "cum_power": 22423843274,
-          "nth_power": 58497239
+          "cum_power": 23026661255,
+          "nth_power": 60481827
         },
         {
           "rank": 500,
-          "cum_power": 33013711827,
-          "nth_power": 47314564
+          "cum_power": 33968812445,
+          "nth_power": 49536968
         },
         {
           "rank": 800,
-          "cum_power": 45095019873,
-          "nth_power": 34008983
+          "cum_power": 46629253639,
+          "nth_power": 35411721
         },
         {
           "rank": 1000,
-          "cum_power": 50995197657,
-          "nth_power": 25015270
+          "cum_power": 52823858198,
+          "nth_power": 26047340
         },
         {
-          "rank": 1661,
-          "cum_power": 57350369905,
+          "rank": 1673,
+          "cum_power": 59362382497,
           "nth_power": 94225
         }
       ],
       "history": [
+        "2026-12-17",
         "2026-12-11",
         "2026-12-06"
       ]
     },
     {
       "server_id": "126",
-      "latest_date": "2026-12-11",
-      "captured_at_utc": "2026-12-12T02:05:16+00:00",
-      "captured_at_et": "2026-12-11 09:05 PM EST",
+      "latest_date": "2026-12-17",
+      "captured_at_utc": "2026-12-17T06:07:10+00:00",
+      "captured_at_et": "2026-12-17 01:07 AM EST",
       "total_alliances": 20,
-      "total_members": 1747,
-      "total_power": 82983796001,
-      "total_kills": 636643381,
-      "hq30_count": 31,
-      "member_power_sum": 82983796001,
-      "avg_power": 47500742,
-      "median_power": 47871855,
-      "p75_power": 59716003,
-      "p90_power": 70310877,
-      "max_power": 118404336,
-      "kills_per_member": 364421,
-      "avg_hq": 25.28,
-      "hq30_pct": 1.8,
-      "top10_power": 1040914668,
-      "top25_power": 2404620205,
-      "top50_power": 4539341218,
-      "top100_power": 8448723888,
-      "top200_power": 15664839711,
-      "top300_power": 22334909157,
-      "top10_share_pct": 1.3,
-      "top50_share_pct": 5.5,
-      "top100_share_pct": 10.2,
-      "top1_alliance_power": 6060311674,
-      "top3_alliance_power": 17486233028,
-      "top1_alliance_tag": "FOD",
+      "total_members": 1804,
+      "total_power": 86155549644,
+      "total_kills": 670317714,
+      "hq30_count": 46,
+      "member_power_sum": 86155549644,
+      "avg_power": 47758065,
+      "median_power": 48476833,
+      "p75_power": 61360860,
+      "p90_power": 71296075,
+      "max_power": 114116827,
+      "kills_per_member": 371573,
+      "avg_hq": 25.27,
+      "hq30_pct": 2.5,
+      "top10_power": 1020580890,
+      "top25_power": 2402528289,
+      "top50_power": 4520163780,
+      "top100_power": 8454076847,
+      "top200_power": 15765842610,
+      "top300_power": 22615075219,
+      "top10_share_pct": 1.2,
+      "top50_share_pct": 5.2,
+      "top100_share_pct": 9.8,
+      "top1_alliance_power": 7022393085,
+      "top3_alliance_power": 19191548311,
+      "top1_alliance_tag": "ZFRK",
       "power_tiers": [
         {
           "key": "100m_plus",
-          "count": 6,
-          "power": 645975784
+          "count": 4,
+          "power": 438823913
         },
         {
           "key": "70_100m",
-          "count": 173,
-          "power": 13558571371
+          "count": 214,
+          "power": 16593177796
         },
         {
           "key": "50_70m",
-          "count": 619,
-          "power": 36431452569
+          "count": 632,
+          "power": 37435696344
         },
         {
           "key": "35_50m",
-          "count": 495,
-          "power": 21202400599
+          "count": 477,
+          "power": 20444030188
         },
         {
           "key": "20_35m",
-          "count": 336,
-          "power": 9448694608
+          "count": 327,
+          "power": 9169126253
         },
         {
           "key": "under_20m",
-          "count": 118,
-          "power": 1696701070
+          "count": 150,
+          "power": 2074695150
         }
       ],
       "rank_curve": [
         {
           "rank": 10,
-          "cum_power": 1040914668,
-          "nth_power": 96359742
+          "cum_power": 1020580890,
+          "nth_power": 94975046
         },
         {
           "rank": 25,
-          "cum_power": 2404620205,
-          "nth_power": 88204669
+          "cum_power": 2402528289,
+          "nth_power": 88934326
         },
         {
           "rank": 50,
-          "cum_power": 4539341218,
-          "nth_power": 82287167
+          "cum_power": 4520163780,
+          "nth_power": 81976824
         },
         {
           "rank": 100,
-          "cum_power": 8448723888,
-          "nth_power": 75665665
+          "cum_power": 8454076847,
+          "nth_power": 76733033
         },
         {
           "rank": 200,
-          "cum_power": 15664839711,
-          "nth_power": 69183738
+          "cum_power": 15765842610,
+          "nth_power": 70774315
         },
         {
           "rank": 300,
-          "cum_power": 22334909157,
-          "nth_power": 64368448
+          "cum_power": 22615075219,
+          "nth_power": 66524055
         },
         {
           "rank": 500,
-          "cum_power": 34512988465,
-          "nth_power": 58088656
+          "cum_power": 35209330040,
+          "nth_power": 59683222
         },
         {
           "rank": 800,
-          "cum_power": 50735915018,
-          "nth_power": 49954409
+          "cum_power": 51931551337,
+          "nth_power": 51301614
         },
         {
           "rank": 1000,
-          "cum_power": 60167457635,
-          "nth_power": 44774609
+          "cum_power": 61649943427,
+          "nth_power": 45790713
         },
         {
-          "rank": 1747,
-          "cum_power": 82983796001,
-          "nth_power": 814513
+          "rank": 1804,
+          "cum_power": 86155549644,
+          "nth_power": 260436
         }
       ],
       "history": [
+        "2026-12-17",
         "2026-12-11",
         "2026-12-06"
       ]
     },
     {
       "server_id": "127",
-      "latest_date": "2026-12-11",
-      "captured_at_utc": "2026-12-12T02:05:16+00:00",
-      "captured_at_et": "2026-12-11 09:05 PM EST",
+      "latest_date": "2026-12-17",
+      "captured_at_utc": "2026-12-17T06:07:10+00:00",
+      "captured_at_et": "2026-12-17 01:07 AM EST",
       "total_alliances": 20,
-      "total_members": 1457,
-      "total_power": 44375703802,
-      "total_kills": 271708651,
-      "hq30_count": 36,
-      "member_power_sum": 44375703802,
-      "avg_power": 30456900,
-      "median_power": 26145446,
-      "p75_power": 48066776,
-      "p90_power": 65276456,
-      "max_power": 120584432,
-      "kills_per_member": 186485,
-      "avg_hq": 21.63,
-      "hq30_pct": 2.5,
-      "top10_power": 1110228259,
-      "top25_power": 2545012213,
-      "top50_power": 4696172822,
-      "top100_power": 8531372504,
-      "top200_power": 15028814292,
-      "top300_power": 20631469872,
-      "top10_share_pct": 2.5,
-      "top50_share_pct": 10.6,
-      "top100_share_pct": 19.2,
-      "top1_alliance_power": 6550551986,
-      "top3_alliance_power": 18510985135,
+      "total_members": 1467,
+      "total_power": 45569765644,
+      "total_kills": 290186057,
+      "hq30_count": 47,
+      "member_power_sum": 45569765644,
+      "avg_power": 31063235,
+      "median_power": 25761495,
+      "p75_power": 49508065,
+      "p90_power": 67787676,
+      "max_power": 117390174,
+      "kills_per_member": 197809,
+      "avg_hq": 21.73,
+      "hq30_pct": 3.2,
+      "top10_power": 1105928461,
+      "top25_power": 2556880963,
+      "top50_power": 4707929600,
+      "top100_power": 8551746664,
+      "top200_power": 15271017334,
+      "top300_power": 21096874124,
+      "top10_share_pct": 2.4,
+      "top50_share_pct": 10.3,
+      "top100_share_pct": 18.8,
+      "top1_alliance_power": 6640518007,
+      "top3_alliance_power": 18825759475,
       "top1_alliance_tag": "Lava",
       "power_tiers": [
         {
           "key": "100m_plus",
-          "count": 13,
-          "power": 1413920771
+          "count": 14,
+          "power": 1512477514
         },
         {
           "key": "70_100m",
-          "count": 92,
-          "power": 7470091696
+          "count": 110,
+          "power": 8737784456
         },
         {
           "key": "50_70m",
-          "count": 226,
-          "power": 13331966925
+          "count": 236,
+          "power": 13994402010
         },
         {
           "key": "35_50m",
-          "count": 238,
-          "power": 10136737686
+          "count": 243,
+          "power": 10279429068
         },
         {
           "key": "20_35m",
-          "count": 274,
-          "power": 7492328797
+          "count": 243,
+          "power": 6504435477
         },
         {
           "key": "under_20m",
-          "count": 614,
-          "power": 4530657927
+          "count": 621,
+          "power": 4541237119
         }
       ],
       "rank_curve": [
         {
           "rank": 10,
-          "cum_power": 1110228259,
-          "nth_power": 102961182
+          "cum_power": 1105928461,
+          "nth_power": 104173322
         },
         {
           "rank": 25,
-          "cum_power": 2545012213,
-          "nth_power": 90947771
+          "cum_power": 2556880963,
+          "nth_power": 92601816
         },
         {
           "rank": 50,
-          "cum_power": 4696172822,
-          "nth_power": 82966231
+          "cum_power": 4707929600,
+          "nth_power": 82038947
         },
         {
           "rank": 100,
-          "cum_power": 8531372504,
-          "nth_power": 70955112
+          "cum_power": 8551746664,
+          "nth_power": 72210681
         },
         {
           "rank": 200,
-          "cum_power": 15028814292,
-          "nth_power": 60022132
+          "cum_power": 15271017334,
+          "nth_power": 61935918
         },
         {
           "rank": 300,
-          "cum_power": 20631469872,
-          "nth_power": 52221367
+          "cum_power": 21096874124,
+          "nth_power": 54524451
         },
         {
           "rank": 500,
-          "cum_power": 29787715321,
-          "nth_power": 39760513
+          "cum_power": 30632407097,
+          "nth_power": 41323725
         },
         {
           "rank": 800,
-          "cum_power": 38936258344,
-          "nth_power": 22313101
+          "cum_power": 40068578379,
+          "nth_power": 21833670
         },
         {
           "rank": 1000,
-          "cum_power": 42268438913,
-          "nth_power": 11145643
+          "cum_power": 43416370436,
+          "nth_power": 11176677
         },
         {
-          "rank": 1457,
-          "cum_power": 44375703802,
+          "rank": 1467,
+          "cum_power": 45569765644,
           "nth_power": 62272
         }
       ],
       "history": [
+        "2026-12-17",
         "2026-12-11",
         "2026-12-06"
       ]
     },
     {
       "server_id": "128",
-      "latest_date": "2026-12-11",
-      "captured_at_utc": "2026-12-12T02:05:16+00:00",
-      "captured_at_et": "2026-12-11 09:05 PM EST",
+      "latest_date": "2026-12-17",
+      "captured_at_utc": "2026-12-17T06:07:10+00:00",
+      "captured_at_et": "2026-12-17 01:07 AM EST",
       "total_alliances": 20,
-      "total_members": 1515,
-      "total_power": 45296992970,
-      "total_kills": 375382371,
-      "hq30_count": 22,
-      "member_power_sum": 45296992970,
-      "avg_power": 29899005,
-      "median_power": 25289074,
-      "p75_power": 48222100,
-      "p90_power": 66586948,
-      "max_power": 149599423,
-      "kills_per_member": 247777,
-      "avg_hq": 20.83,
-      "hq30_pct": 1.5,
-      "top10_power": 1242692873,
-      "top25_power": 2746700092,
-      "top50_power": 4868998780,
-      "top100_power": 8657871479,
-      "top200_power": 15336872195,
-      "top300_power": 21134002916,
+      "total_members": 1598,
+      "total_power": 46201209815,
+      "total_kills": 395009488,
+      "hq30_count": 29,
+      "member_power_sum": 46201209815,
+      "avg_power": 28911896,
+      "median_power": 23101603,
+      "p75_power": 48161809,
+      "p90_power": 66831626,
+      "max_power": 169845367,
+      "kills_per_member": 247190,
+      "avg_hq": 20.43,
+      "hq30_pct": 1.8,
+      "top10_power": 1224768005,
+      "top25_power": 2723813464,
+      "top50_power": 4874725527,
+      "top100_power": 8712804217,
+      "top200_power": 15467489416,
+      "top300_power": 21348002015,
       "top10_share_pct": 2.7,
-      "top50_share_pct": 10.7,
-      "top100_share_pct": 19.1,
-      "top1_alliance_power": 6423576334,
-      "top3_alliance_power": 17860230052,
+      "top50_share_pct": 10.6,
+      "top100_share_pct": 18.9,
+      "top1_alliance_power": 6312121003,
+      "top3_alliance_power": 17959559612,
       "top1_alliance_tag": "koa",
       "power_tiers": [
         {
           "key": "100m_plus",
-          "count": 18,
-          "power": 2073184278
+          "count": 16,
+          "power": 1851531759
         },
         {
           "key": "70_100m",
-          "count": 103,
-          "power": 8078461595
+          "count": 108,
+          "power": 8575219141
         },
         {
           "key": "50_70m",
-          "count": 239,
-          "power": 14116074028
+          "count": 248,
+          "power": 14719658906
         },
         {
           "key": "35_50m",
-          "count": 244,
-          "power": 10285217950
+          "count": 245,
+          "power": 10430737067
         },
         {
           "key": "20_35m",
-          "count": 241,
-          "power": 6564262567
+          "count": 231,
+          "power": 6319831139
         },
         {
           "key": "under_20m",
-          "count": 670,
-          "power": 4179792552
+          "count": 750,
+          "power": 4304231803
         }
       ],
       "rank_curve": [
         {
           "rank": 10,
-          "cum_power": 1242692873,
-          "nth_power": 108243606
+          "cum_power": 1224768005,
+          "nth_power": 107673565
         },
         {
           "rank": 25,
-          "cum_power": 2746700092,
-          "nth_power": 94876653
+          "cum_power": 2723813464,
+          "nth_power": 93508175
         },
         {
           "rank": 50,
-          "cum_power": 4868998780,
-          "nth_power": 80516787
+          "cum_power": 4874725527,
+          "nth_power": 80336304
         },
         {
           "rank": 100,
-          "cum_power": 8657871479,
-          "nth_power": 72142540
+          "cum_power": 8712804217,
+          "nth_power": 73458091
         },
         {
           "rank": 200,
-          "cum_power": 15336872195,
-          "nth_power": 61692196
+          "cum_power": 15467489416,
+          "nth_power": 62658532
         },
         {
           "rank": 300,
-          "cum_power": 21134002916,
-          "nth_power": 54352880
+          "cum_power": 21348002015,
+          "nth_power": 55563059
         },
         {
           "rank": 500,
-          "cum_power": 30588489862,
-          "nth_power": 41270777
+          "cum_power": 31027485477,
+          "nth_power": 42155231
         },
         {
           "rank": 800,
-          "cum_power": 40162431635,
-          "nth_power": 22702536
+          "cum_power": 40860536073,
+          "nth_power": 23080431
         },
         {
           "rank": 1000,
-          "cum_power": 43466835011,
-          "nth_power": 10203470
+          "cum_power": 44191514046,
+          "nth_power": 10284722
         },
         {
-          "rank": 1515,
-          "cum_power": 45296992970,
-          "nth_power": 205637
+          "rank": 1598,
+          "cum_power": 46201209815,
+          "nth_power": 103304
         }
       ],
       "history": [
+        "2026-12-17",
         "2026-12-11",
         "2026-12-06"
       ]

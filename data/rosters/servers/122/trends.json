@@ -467,6 +467,239 @@
           "hq30_count": 0
         }
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "captured_at_utc": "2026-12-17T06:07:10+00:00",
+      "captured_at_et": "2026-12-17 01:07 AM EST",
+      "total_alliances": 20,
+      "total_members": 1351,
+      "total_power": 58256766590,
+      "total_kills": 587791178,
+      "hq30_count": 54,
+      "top10_power": 1128001930,
+      "alliances": [
+        {
+          "union_id": "34475",
+          "tag": "Myth",
+          "name": "MythicLegions",
+          "badge_id": 102,
+          "power_rank": 1,
+          "battle_power": 6289907203,
+          "member_count": 100,
+          "total_kills": 170385861,
+          "hq30_count": 10
+        },
+        {
+          "union_id": "41770",
+          "tag": "ReBL",
+          "name": "RebelsUnited",
+          "badge_id": 104,
+          "power_rank": 2,
+          "battle_power": 5851691434,
+          "member_count": 100,
+          "total_kills": 58452876,
+          "hq30_count": 10
+        },
+        {
+          "union_id": "34097",
+          "tag": "FNYX",
+          "name": "LePhœnix",
+          "badge_id": 105,
+          "power_rank": 3,
+          "battle_power": 5490812511,
+          "member_count": 95,
+          "total_kills": 32344285,
+          "hq30_count": 5
+        },
+        {
+          "union_id": "34401",
+          "tag": "ZFxG",
+          "name": "Zer0FuxGiven",
+          "badge_id": 101,
+          "power_rank": 4,
+          "battle_power": 5270095708,
+          "member_count": 84,
+          "total_kills": 73241452,
+          "hq30_count": 13
+        },
+        {
+          "union_id": "34186",
+          "tag": "Rod6",
+          "name": "Rodina064",
+          "badge_id": 102,
+          "power_rank": 5,
+          "battle_power": 4310631757,
+          "member_count": 74,
+          "total_kills": 57011644,
+          "hq30_count": 7
+        },
+        {
+          "union_id": "34126",
+          "tag": "R4GE",
+          "name": "Аsylum",
+          "badge_id": 103,
+          "power_rank": 6,
+          "battle_power": 4296462883,
+          "member_count": 81,
+          "total_kills": 31196223,
+          "hq30_count": 5
+        },
+        {
+          "union_id": "34404",
+          "tag": "FuK",
+          "name": "WhoWantTheSmoke",
+          "badge_id": 106,
+          "power_rank": 7,
+          "battle_power": 4201927781,
+          "member_count": 94,
+          "total_kills": 42762627,
+          "hq30_count": 2
+        },
+        {
+          "union_id": "34846",
+          "tag": "RLXd",
+          "name": "JustRelaxed",
+          "badge_id": 102,
+          "power_rank": 8,
+          "battle_power": 3203641954,
+          "member_count": 74,
+          "total_kills": 11322664,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "34874",
+          "tag": "Thc",
+          "name": "xGODs",
+          "badge_id": 104,
+          "power_rank": 9,
+          "battle_power": 3120403841,
+          "member_count": 62,
+          "total_kills": 27677704,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "34248",
+          "tag": "Nort",
+          "name": "TheNorthernFrontier",
+          "badge_id": 104,
+          "power_rank": 10,
+          "battle_power": 2945141016,
+          "member_count": 67,
+          "total_kills": 25328831,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "34116",
+          "tag": "VANO",
+          "name": "NewOrderofValorous",
+          "badge_id": 103,
+          "power_rank": 11,
+          "battle_power": 2877345148,
+          "member_count": 79,
+          "total_kills": 16791791,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "35253",
+          "tag": "TIBW",
+          "name": "TheItalianBlackWolfs",
+          "badge_id": 101,
+          "power_rank": 12,
+          "battle_power": 1870682009,
+          "member_count": 46,
+          "total_kills": 12012892,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "34937",
+          "tag": "ZKaM",
+          "name": "СемьЯ",
+          "badge_id": 103,
+          "power_rank": 13,
+          "battle_power": 1686536007,
+          "member_count": 52,
+          "total_kills": 7189338,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "34164",
+          "tag": "SRb",
+          "name": "SrBiJa",
+          "badge_id": 106,
+          "power_rank": 14,
+          "battle_power": 1609923302,
+          "member_count": 53,
+          "total_kills": 6272169,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "34429",
+          "tag": "ANV",
+          "name": "Águia",
+          "badge_id": 102,
+          "power_rank": 15,
+          "battle_power": 1313333309,
+          "member_count": 34,
+          "total_kills": 9924770,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "34256",
+          "tag": "VPZ",
+          "name": "ValhallaProject",
+          "badge_id": 105,
+          "power_rank": 16,
+          "battle_power": 1013429555,
+          "member_count": 83,
+          "total_kills": 1259002,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "34454",
+          "tag": "S122",
+          "name": "UR122",
+          "badge_id": 102,
+          "power_rank": 17,
+          "battle_power": 781238113,
+          "member_count": 79,
+          "total_kills": 1813524,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "34133",
+          "tag": "RGDN",
+          "name": "RogueDynasty",
+          "badge_id": 104,
+          "power_rank": 18,
+          "battle_power": 768110714,
+          "member_count": 28,
+          "total_kills": 1206968,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "34413",
+          "tag": "Mtpl",
+          "name": "mataulipas",
+          "badge_id": 102,
+          "power_rank": 19,
+          "battle_power": 681217409,
+          "member_count": 37,
+          "total_kills": 669662,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "34303",
+          "tag": "NAT0",
+          "name": "LASTRES0RT",
+          "badge_id": 106,
+          "power_rank": 20,
+          "battle_power": 674234936,
+          "member_count": 29,
+          "total_kills": 926895,
+          "hq30_count": 0
+        }
+      ]
     }
   ]
 }

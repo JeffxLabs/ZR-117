@@ -467,6 +467,239 @@
           "hq30_count": 2
         }
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "captured_at_utc": "2026-12-17T06:07:10+00:00",
+      "captured_at_et": "2026-12-17 01:07 AM EST",
+      "total_alliances": 20,
+      "total_members": 1804,
+      "total_power": 86155549644,
+      "total_kills": 670317714,
+      "hq30_count": 46,
+      "top10_power": 1020580890,
+      "alliances": [
+        {
+          "union_id": "35611",
+          "tag": "ZFRK",
+          "name": "Zefirki",
+          "badge_id": 104,
+          "power_rank": 1,
+          "battle_power": 7022393085,
+          "member_count": 100,
+          "total_kills": 103752646,
+          "hq30_count": 11
+        },
+        {
+          "union_id": "35696",
+          "tag": "FOD",
+          "name": "FactoryOfDeath",
+          "badge_id": 103,
+          "power_rank": 2,
+          "battle_power": 6293958471,
+          "member_count": 99,
+          "total_kills": 99262714,
+          "hq30_count": 14
+        },
+        {
+          "union_id": "35523",
+          "tag": "DMP",
+          "name": "ДивизияМП",
+          "badge_id": 106,
+          "power_rank": 3,
+          "battle_power": 5875196755,
+          "member_count": 99,
+          "total_kills": 50491467,
+          "hq30_count": 5
+        },
+        {
+          "union_id": "35538",
+          "tag": "STLg",
+          "name": "SteelLegiоn",
+          "badge_id": 106,
+          "power_rank": 4,
+          "battle_power": 5413252369,
+          "member_count": 98,
+          "total_kills": 50088938,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "35986",
+          "tag": "xXXx",
+          "name": "ЗонаКомфорта",
+          "badge_id": 105,
+          "power_rank": 5,
+          "battle_power": 5373973906,
+          "member_count": 99,
+          "total_kills": 40566014,
+          "hq30_count": 4
+        },
+        {
+          "union_id": "35646",
+          "tag": "LUNE",
+          "name": "moonlight",
+          "badge_id": 104,
+          "power_rank": 6,
+          "battle_power": 5355430927,
+          "member_count": 98,
+          "total_kills": 21859342,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "35689",
+          "tag": "DDZ",
+          "name": "DoZoRNie",
+          "badge_id": 101,
+          "power_rank": 7,
+          "battle_power": 5278290104,
+          "member_count": 97,
+          "total_kills": 65928343,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "35563",
+          "tag": "ALG",
+          "name": "Alighieri",
+          "badge_id": 106,
+          "power_rank": 8,
+          "battle_power": 5260290419,
+          "member_count": 98,
+          "total_kills": 40528864,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "35727",
+          "tag": "NXS",
+          "name": "NEXUS",
+          "badge_id": 102,
+          "power_rank": 9,
+          "battle_power": 4503685996,
+          "member_count": 96,
+          "total_kills": 22965667,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "35564",
+          "tag": "AmF",
+          "name": "AngryMoonFace",
+          "badge_id": 104,
+          "power_rank": 10,
+          "battle_power": 4427808976,
+          "member_count": 84,
+          "total_kills": 16062271,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "35557",
+          "tag": "Wast",
+          "name": "WastelandAllians",
+          "badge_id": 102,
+          "power_rank": 11,
+          "battle_power": 4063924076,
+          "member_count": 78,
+          "total_kills": 32326779,
+          "hq30_count": 4
+        },
+        {
+          "union_id": "35892",
+          "tag": "LGE",
+          "name": "LegendEmpire",
+          "badge_id": 103,
+          "power_rank": 12,
+          "battle_power": 3848382718,
+          "member_count": 97,
+          "total_kills": 18562338,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "35893",
+          "tag": "EDem",
+          "name": "Demons",
+          "badge_id": 106,
+          "power_rank": 13,
+          "battle_power": 3541980248,
+          "member_count": 89,
+          "total_kills": 32982780,
+          "hq30_count": 5
+        },
+        {
+          "union_id": "35746",
+          "tag": "SARS",
+          "name": "SARMATS",
+          "badge_id": 104,
+          "power_rank": 14,
+          "battle_power": 3304327159,
+          "member_count": 76,
+          "total_kills": 12245891,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "35533",
+          "tag": "VEGA",
+          "name": "StarVEGA",
+          "badge_id": 104,
+          "power_rank": 15,
+          "battle_power": 3092457395,
+          "member_count": 77,
+          "total_kills": 9818096,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "35650",
+          "tag": "HRX",
+          "name": "HarDRocK",
+          "badge_id": 106,
+          "power_rank": 16,
+          "battle_power": 3033866099,
+          "member_count": 81,
+          "total_kills": 9111451,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "35939",
+          "tag": "GMX",
+          "name": "GameChaos",
+          "badge_id": 103,
+          "power_rank": 17,
+          "battle_power": 2900764143,
+          "member_count": 93,
+          "total_kills": 13274859,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "35883",
+          "tag": "WIN",
+          "name": "WEKINGхDMP",
+          "badge_id": 102,
+          "power_rank": 18,
+          "battle_power": 2802057117,
+          "member_count": 80,
+          "total_kills": 17743543,
+          "hq30_count": 2
+        },
+        {
+          "union_id": "52261",
+          "tag": "sHAM",
+          "name": "Бесстыжие",
+          "badge_id": 105,
+          "power_rank": 19,
+          "battle_power": 2471544372,
+          "member_count": 66,
+          "total_kills": 9233463,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "35781",
+          "tag": "LBMK",
+          "name": "Lyubimki",
+          "badge_id": 103,
+          "power_rank": 20,
+          "battle_power": 2291965309,
+          "member_count": 99,
+          "total_kills": 3512248,
+          "hq30_count": 0
+        }
+      ]
     }
   ]
 }
