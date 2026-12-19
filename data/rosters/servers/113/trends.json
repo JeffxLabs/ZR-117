@@ -878,6 +878,239 @@
           "hq30_count": 0
         }
       ]
+    },
+    {
+      "date": "2026-12-18",
+      "captured_at_utc": "2026-12-19T03:07:13+00:00",
+      "captured_at_et": "2026-12-18 10:07 PM EST",
+      "total_alliances": 20,
+      "total_members": 1508,
+      "total_power": 61341387617,
+      "total_kills": 637366409,
+      "hq30_count": 83,
+      "top10_power": 1501963052,
+      "alliances": [
+        {
+          "union_id": "29937",
+          "tag": "ALM",
+          "name": "AlrightArmy",
+          "badge_id": 105,
+          "power_rank": 1,
+          "battle_power": 7737889929,
+          "member_count": 95,
+          "total_kills": 209728399,
+          "hq30_count": 28
+        },
+        {
+          "union_id": "30010",
+          "tag": "PNXL",
+          "name": "NΞXTLΞVΞLPHØΞNIX",
+          "badge_id": 103,
+          "power_rank": 2,
+          "battle_power": 7466840509,
+          "member_count": 99,
+          "total_kills": 103639297,
+          "hq30_count": 20
+        },
+        {
+          "union_id": "30424",
+          "tag": "0BS",
+          "name": "ZeroBullsht",
+          "badge_id": 102,
+          "power_rank": 3,
+          "battle_power": 6644178212,
+          "member_count": 89,
+          "total_kills": 90059244,
+          "hq30_count": 21
+        },
+        {
+          "union_id": "30359",
+          "tag": "RUS2",
+          "name": "EMPIRE",
+          "badge_id": 106,
+          "power_rank": 4,
+          "battle_power": 5194898795,
+          "member_count": 80,
+          "total_kills": 59162966,
+          "hq30_count": 3
+        },
+        {
+          "union_id": "30641",
+          "tag": "SxB",
+          "name": "SuicideBunnies",
+          "badge_id": 106,
+          "power_rank": 5,
+          "battle_power": 4600627847,
+          "member_count": 99,
+          "total_kills": 42062235,
+          "hq30_count": 4
+        },
+        {
+          "union_id": "30364",
+          "tag": "NXL",
+          "name": "Nexlvl",
+          "badge_id": 106,
+          "power_rank": 6,
+          "battle_power": 4446100273,
+          "member_count": 94,
+          "total_kills": 23263154,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "30044",
+          "tag": "DMCN",
+          "name": "Demonclan",
+          "badge_id": 104,
+          "power_rank": 7,
+          "battle_power": 3227502924,
+          "member_count": 68,
+          "total_kills": 8234833,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "30299",
+          "tag": "BOND",
+          "name": "BoundByOneDestiny",
+          "badge_id": 105,
+          "power_rank": 8,
+          "battle_power": 3186290798,
+          "member_count": 70,
+          "total_kills": 27325858,
+          "hq30_count": 3
+        },
+        {
+          "union_id": "29898",
+          "tag": "ALM2",
+          "name": "ALMAcademy",
+          "badge_id": 102,
+          "power_rank": 9,
+          "battle_power": 3077596458,
+          "member_count": 77,
+          "total_kills": 5881812,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "29895",
+          "tag": "FAE",
+          "name": "FriendshipAlliance",
+          "badge_id": 103,
+          "power_rank": 10,
+          "battle_power": 2968349396,
+          "member_count": 64,
+          "total_kills": 13873186,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "29893",
+          "tag": "FDE",
+          "name": "FênixDoEdén",
+          "badge_id": 105,
+          "power_rank": 11,
+          "battle_power": 2641519490,
+          "member_count": 77,
+          "total_kills": 16171484,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "30060",
+          "tag": "FAM",
+          "name": "FamilyRus",
+          "badge_id": 102,
+          "power_rank": 12,
+          "battle_power": 2620201987,
+          "member_count": 78,
+          "total_kills": 11949390,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "30527",
+          "tag": "HOS",
+          "name": "HRONOS",
+          "badge_id": 106,
+          "power_rank": 13,
+          "battle_power": 1535855740,
+          "member_count": 46,
+          "total_kills": 10055335,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "29897",
+          "tag": "R3D",
+          "name": "R3demption",
+          "badge_id": 105,
+          "power_rank": 14,
+          "battle_power": 1497871412,
+          "member_count": 72,
+          "total_kills": 4285186,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "30623",
+          "tag": "Tes",
+          "name": "Testos",
+          "badge_id": 104,
+          "power_rank": 15,
+          "battle_power": 1188409900,
+          "member_count": 60,
+          "total_kills": 2841752,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "31109",
+          "tag": "Str1",
+          "name": "Stary",
+          "badge_id": 103,
+          "power_rank": 16,
+          "battle_power": 989896082,
+          "member_count": 62,
+          "total_kills": 1308424,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "30125",
+          "tag": "KNOX",
+          "name": "HouseOfHardKnoxs",
+          "badge_id": 106,
+          "power_rank": 17,
+          "battle_power": 711983476,
+          "member_count": 23,
+          "total_kills": 4766365,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "30164",
+          "tag": "GG09",
+          "name": "누구나그냥편하게",
+          "badge_id": 102,
+          "power_rank": 18,
+          "battle_power": 546607201,
+          "member_count": 56,
+          "total_kills": 1297012,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "30781",
+          "tag": "CHOD",
+          "name": "ChodeRippas",
+          "badge_id": 103,
+          "power_rank": 19,
+          "battle_power": 537350216,
+          "member_count": 99,
+          "total_kills": 459260,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "30769",
+          "tag": "JSMF",
+          "name": "forte",
+          "badge_id": 102,
+          "power_rank": 20,
+          "battle_power": 521416972,
+          "member_count": 100,
+          "total_kills": 1001217,
+          "hq30_count": 0
+        }
+      ]
     }
   ]
 }

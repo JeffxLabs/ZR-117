@@ -700,6 +700,239 @@
           "hq30_count": 0
         }
       ]
+    },
+    {
+      "date": "2026-12-18",
+      "captured_at_utc": "2026-12-19T03:07:13+00:00",
+      "captured_at_et": "2026-12-18 10:07 PM EST",
+      "total_alliances": 20,
+      "total_members": 1670,
+      "total_power": 85484279073,
+      "total_kills": 898053695,
+      "hq30_count": 73,
+      "top10_power": 1234141029,
+      "alliances": [
+        {
+          "union_id": "31204",
+          "tag": "RaC",
+          "name": "КрасноеЯблоко",
+          "badge_id": 104,
+          "power_rank": 1,
+          "battle_power": 7531170505,
+          "member_count": 97,
+          "total_kills": 134983059,
+          "hq30_count": 15
+        },
+        {
+          "union_id": "30818",
+          "tag": "ValX",
+          "name": "Вальхалла",
+          "badge_id": 104,
+          "power_rank": 2,
+          "battle_power": 7130744944,
+          "member_count": 97,
+          "total_kills": 128501786,
+          "hq30_count": 17
+        },
+        {
+          "union_id": "30942",
+          "tag": "AOM",
+          "name": "ArmyOfMinions",
+          "badge_id": 106,
+          "power_rank": 3,
+          "battle_power": 6318228080,
+          "member_count": 96,
+          "total_kills": 86153289,
+          "hq30_count": 11
+        },
+        {
+          "union_id": "30831",
+          "tag": "lvl",
+          "name": "Шабаш",
+          "badge_id": 104,
+          "power_rank": 4,
+          "battle_power": 6039247647,
+          "member_count": 90,
+          "total_kills": 88947638,
+          "hq30_count": 3
+        },
+        {
+          "union_id": "31160",
+          "tag": "RiM",
+          "name": "БессмертныйЛегион",
+          "badge_id": 106,
+          "power_rank": 5,
+          "battle_power": 5845476070,
+          "member_count": 96,
+          "total_kills": 80207178,
+          "hq30_count": 10
+        },
+        {
+          "union_id": "31190",
+          "tag": "715",
+          "name": "team715",
+          "badge_id": 105,
+          "power_rank": 6,
+          "battle_power": 5431968721,
+          "member_count": 96,
+          "total_kills": 46367279,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "31120",
+          "tag": "RD69",
+          "name": "ROAD69",
+          "badge_id": 104,
+          "power_rank": 7,
+          "battle_power": 5343216417,
+          "member_count": 94,
+          "total_kills": 27267174,
+          "hq30_count": 2
+        },
+        {
+          "union_id": "30973",
+          "tag": "LiN",
+          "name": "xXxLEGIONxXx",
+          "badge_id": 101,
+          "power_rank": 8,
+          "battle_power": 5139837489,
+          "member_count": 96,
+          "total_kills": 36735547,
+          "hq30_count": 5
+        },
+        {
+          "union_id": "31097",
+          "tag": "NoVa",
+          "name": "NovaVanguard",
+          "badge_id": 106,
+          "power_rank": 9,
+          "battle_power": 4839128806,
+          "member_count": 91,
+          "total_kills": 76817573,
+          "hq30_count": 5
+        },
+        {
+          "union_id": "30996",
+          "tag": "ArX",
+          "name": "Архангелы",
+          "badge_id": 103,
+          "power_rank": 10,
+          "battle_power": 4378795190,
+          "member_count": 86,
+          "total_kills": 36808349,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "31702",
+          "tag": "RusV",
+          "name": "RussianVersion",
+          "badge_id": 104,
+          "power_rank": 11,
+          "battle_power": 4231233340,
+          "member_count": 83,
+          "total_kills": 19446015,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "30924",
+          "tag": "LMM",
+          "name": "Лемма",
+          "badge_id": 104,
+          "power_rank": 12,
+          "battle_power": 3650778635,
+          "member_count": 85,
+          "total_kills": 11417361,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "31512",
+          "tag": "LEGo",
+          "name": "ЛеГион",
+          "badge_id": 103,
+          "power_rank": 13,
+          "battle_power": 3584094253,
+          "member_count": 98,
+          "total_kills": 22161536,
+          "hq30_count": 2
+        },
+        {
+          "union_id": "31228",
+          "tag": "PoS",
+          "name": "КланСопраноАкадемlvl",
+          "badge_id": 103,
+          "power_rank": 14,
+          "battle_power": 3047643987,
+          "member_count": 86,
+          "total_kills": 23405679,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "31483",
+          "tag": "RuFd",
+          "name": "RunFlat",
+          "badge_id": 101,
+          "power_rank": 15,
+          "battle_power": 2922350052,
+          "member_count": 66,
+          "total_kills": 32474235,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "31103",
+          "tag": "NoVo",
+          "name": "Novicki",
+          "badge_id": 106,
+          "power_rank": 16,
+          "battle_power": 2748556654,
+          "member_count": 84,
+          "total_kills": 14380830,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "30824",
+          "tag": "ZoV7",
+          "name": "ZVeri",
+          "badge_id": 106,
+          "power_rank": 17,
+          "battle_power": 2541920469,
+          "member_count": 67,
+          "total_kills": 14286800,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "30979",
+          "tag": "AOMA",
+          "name": "АкадемияAOM",
+          "badge_id": 106,
+          "power_rank": 18,
+          "battle_power": 1995397508,
+          "member_count": 53,
+          "total_kills": 10804092,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "31410",
+          "tag": "2077",
+          "name": "CyberpunkEdgerunne",
+          "badge_id": 105,
+          "power_rank": 19,
+          "battle_power": 1420199420,
+          "member_count": 47,
+          "total_kills": 4929453,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "30947",
+          "tag": "BLAA",
+          "name": "BLACKROSE",
+          "badge_id": 101,
+          "power_rank": 20,
+          "battle_power": 1344290886,
+          "member_count": 62,
+          "total_kills": 1958822,
+          "hq30_count": 0
+        }
+      ]
     }
   ]
 }

@@ -1056,6 +1056,239 @@
           "hq30_count": 0
         }
       ]
+    },
+    {
+      "date": "2026-12-18",
+      "captured_at_utc": "2026-12-19T03:07:13+00:00",
+      "captured_at_et": "2026-12-18 10:07 PM EST",
+      "total_alliances": 20,
+      "total_members": 1427,
+      "total_power": 53051221745,
+      "total_kills": 430965086,
+      "hq30_count": 48,
+      "top10_power": 1603565774,
+      "alliances": [
+        {
+          "union_id": "31658",
+          "tag": "P1MP",
+          "name": "JU1CE",
+          "badge_id": 104,
+          "power_rank": 1,
+          "battle_power": 7919476055,
+          "member_count": 98,
+          "total_kills": 99616761,
+          "hq30_count": 24
+        },
+        {
+          "union_id": "31906",
+          "tag": "HDG",
+          "name": "HérosdeGuerre",
+          "badge_id": 104,
+          "power_rank": 2,
+          "battle_power": 5934917993,
+          "member_count": 98,
+          "total_kills": 48901712,
+          "hq30_count": 4
+        },
+        {
+          "union_id": "31818",
+          "tag": "BiGG",
+          "name": "StormVanguar",
+          "badge_id": 102,
+          "power_rank": 3,
+          "battle_power": 5812534744,
+          "member_count": 98,
+          "total_kills": 57218615,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "31638",
+          "tag": "WLDH",
+          "name": "WıłdHunŧ",
+          "badge_id": 103,
+          "power_rank": 4,
+          "battle_power": 5764245739,
+          "member_count": 99,
+          "total_kills": 91881776,
+          "hq30_count": 11
+        },
+        {
+          "union_id": "31662",
+          "tag": "AZT",
+          "name": "AntiZombieTeam",
+          "badge_id": 106,
+          "power_rank": 5,
+          "battle_power": 5301250329,
+          "member_count": 88,
+          "total_kills": 43633404,
+          "hq30_count": 4
+        },
+        {
+          "union_id": "31957",
+          "tag": "KRS",
+          "name": "KRATOS",
+          "badge_id": 105,
+          "power_rank": 6,
+          "battle_power": 3568317164,
+          "member_count": 80,
+          "total_kills": 14802725,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "37908",
+          "tag": "DGe",
+          "name": "DieGestrandeten",
+          "badge_id": 104,
+          "power_rank": 7,
+          "battle_power": 2731450459,
+          "member_count": 73,
+          "total_kills": 8107645,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "32260",
+          "tag": "1Lr",
+          "name": "resistencia",
+          "badge_id": 104,
+          "power_rank": 8,
+          "battle_power": 2622498702,
+          "member_count": 79,
+          "total_kills": 16125550,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "31944",
+          "tag": "ALIN",
+          "name": "Aлина",
+          "badge_id": 103,
+          "power_rank": 9,
+          "battle_power": 1958645471,
+          "member_count": 43,
+          "total_kills": 14264445,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "31893",
+          "tag": "SHE",
+          "name": "ShadowLover",
+          "badge_id": 105,
+          "power_rank": 10,
+          "battle_power": 1795680761,
+          "member_count": 66,
+          "total_kills": 2904918,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "31639",
+          "tag": "UTS",
+          "name": "upthescore",
+          "badge_id": 104,
+          "power_rank": 11,
+          "battle_power": 1545598472,
+          "member_count": 79,
+          "total_kills": 4185382,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "31900",
+          "tag": "TIOX",
+          "name": "ПоХуистЫ",
+          "badge_id": 106,
+          "power_rank": 12,
+          "battle_power": 1440474339,
+          "member_count": 34,
+          "total_kills": 5910381,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "32221",
+          "tag": "KAOS",
+          "name": "AgentsOfCha0s",
+          "badge_id": 106,
+          "power_rank": 13,
+          "battle_power": 1340983673,
+          "member_count": 22,
+          "total_kills": 14781997,
+          "hq30_count": 3
+        },
+        {
+          "union_id": "31859",
+          "tag": "VFD",
+          "name": "lesloupsblancs",
+          "badge_id": 104,
+          "power_rank": 14,
+          "battle_power": 1264091356,
+          "member_count": 92,
+          "total_kills": 3436740,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "32212",
+          "tag": "7DS",
+          "name": "Se7enDeàdlySins",
+          "badge_id": 104,
+          "power_rank": 15,
+          "battle_power": 1129351528,
+          "member_count": 71,
+          "total_kills": 1042276,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "31652",
+          "tag": "Tr1",
+          "name": "TürkBirliğı",
+          "badge_id": 105,
+          "power_rank": 16,
+          "battle_power": 903867163,
+          "member_count": 23,
+          "total_kills": 1909361,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "31637",
+          "tag": "HEll",
+          "name": "DarkAl",
+          "badge_id": 106,
+          "power_rank": 17,
+          "battle_power": 621211073,
+          "member_count": 39,
+          "total_kills": 1046556,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "31980",
+          "tag": "SMR",
+          "name": "Самара163",
+          "badge_id": 102,
+          "power_rank": 18,
+          "battle_power": 503242822,
+          "member_count": 100,
+          "total_kills": 567832,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "31816",
+          "tag": "VBD",
+          "name": "VBDRFABA",
+          "badge_id": 102,
+          "power_rank": 19,
+          "battle_power": 454258273,
+          "member_count": 45,
+          "total_kills": 366744,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "31645",
+          "tag": "uakl",
+          "name": "uukkl",
+          "badge_id": 102,
+          "power_rank": 20,
+          "battle_power": 439125629,
+          "member_count": 100,
+          "total_kills": 260266,
+          "hq30_count": 0
+        }
+      ]
     }
   ]
 }

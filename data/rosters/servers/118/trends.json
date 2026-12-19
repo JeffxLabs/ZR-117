@@ -700,6 +700,239 @@
           "hq30_count": 0
         }
       ]
+    },
+    {
+      "date": "2026-12-18",
+      "captured_at_utc": "2026-12-19T03:07:13+00:00",
+      "captured_at_et": "2026-12-18 10:07 PM EST",
+      "total_alliances": 20,
+      "total_members": 1461,
+      "total_power": 56135866050,
+      "total_kills": 450729732,
+      "hq30_count": 52,
+      "top10_power": 1345668452,
+      "alliances": [
+        {
+          "union_id": "32384",
+          "tag": "VLK1",
+          "name": "VALKYRIE",
+          "badge_id": 101,
+          "power_rank": 1,
+          "battle_power": 7755984421,
+          "member_count": 97,
+          "total_kills": 173994742,
+          "hq30_count": 15
+        },
+        {
+          "union_id": "32379",
+          "tag": "IrON",
+          "name": "IrønLegion",
+          "badge_id": 105,
+          "power_rank": 2,
+          "battle_power": 6129835704,
+          "member_count": 99,
+          "total_kills": 55466389,
+          "hq30_count": 7
+        },
+        {
+          "union_id": "32425",
+          "tag": "MIA",
+          "name": "MisfitsInAction",
+          "badge_id": 104,
+          "power_rank": 3,
+          "battle_power": 5361007068,
+          "member_count": 99,
+          "total_kills": 32938376,
+          "hq30_count": 11
+        },
+        {
+          "union_id": "32439",
+          "tag": "JKRS",
+          "name": "JOKERS",
+          "badge_id": 104,
+          "power_rank": 4,
+          "battle_power": 5306132591,
+          "member_count": 94,
+          "total_kills": 40567213,
+          "hq30_count": 6
+        },
+        {
+          "union_id": "32591",
+          "tag": "FUX",
+          "name": "WhoGivesAFux",
+          "badge_id": 102,
+          "power_rank": 5,
+          "battle_power": 4286090870,
+          "member_count": 87,
+          "total_kills": 31221159,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "32834",
+          "tag": "FREN",
+          "name": "FRENCH",
+          "badge_id": 103,
+          "power_rank": 6,
+          "battle_power": 4049208927,
+          "member_count": 78,
+          "total_kills": 22354093,
+          "hq30_count": 4
+        },
+        {
+          "union_id": "32398",
+          "tag": "DOMN",
+          "name": "DOMINION",
+          "badge_id": 106,
+          "power_rank": 7,
+          "battle_power": 4023287303,
+          "member_count": 77,
+          "total_kills": 25094487,
+          "hq30_count": 4
+        },
+        {
+          "union_id": "32452",
+          "tag": "JEST",
+          "name": "JestersEcho",
+          "badge_id": 104,
+          "power_rank": 8,
+          "battle_power": 2750697567,
+          "member_count": 79,
+          "total_kills": 10845585,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "32479",
+          "tag": "VLK3",
+          "name": "ВесёлыйФермер",
+          "badge_id": 104,
+          "power_rank": 9,
+          "battle_power": 2465896950,
+          "member_count": 56,
+          "total_kills": 7318937,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "32623",
+          "tag": "VVLF",
+          "name": "WOLVESS",
+          "badge_id": 106,
+          "power_rank": 10,
+          "battle_power": 2142372473,
+          "member_count": 86,
+          "total_kills": 8496343,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "32521",
+          "tag": "NUTZ",
+          "name": "StrayNutz",
+          "badge_id": 103,
+          "power_rank": 11,
+          "battle_power": 2024461413,
+          "member_count": 38,
+          "total_kills": 11552883,
+          "hq30_count": 3
+        },
+        {
+          "union_id": "32388",
+          "tag": "DVA",
+          "name": "DeathValley",
+          "badge_id": 103,
+          "power_rank": 12,
+          "battle_power": 1595296577,
+          "member_count": 70,
+          "total_kills": 1881717,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "32624",
+          "tag": "GFE",
+          "name": "GregForEver",
+          "badge_id": 106,
+          "power_rank": 13,
+          "battle_power": 1530330230,
+          "member_count": 30,
+          "total_kills": 12994234,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "32588",
+          "tag": "UBR",
+          "name": "UltimaBrigada",
+          "badge_id": 106,
+          "power_rank": 14,
+          "battle_power": 1421935138,
+          "member_count": 81,
+          "total_kills": 1291214,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "32771",
+          "tag": "SVRG",
+          "name": "SOVEREIGNS",
+          "badge_id": 105,
+          "power_rank": 15,
+          "battle_power": 1250855932,
+          "member_count": 33,
+          "total_kills": 6265233,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "32810",
+          "tag": "CNM9",
+          "name": "CanNiM",
+          "badge_id": 105,
+          "power_rank": 16,
+          "battle_power": 974158382,
+          "member_count": 60,
+          "total_kills": 923092,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "32679",
+          "tag": "PTa",
+          "name": "Red85",
+          "badge_id": 106,
+          "power_rank": 17,
+          "battle_power": 872899867,
+          "member_count": 57,
+          "total_kills": 843681,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "32938",
+          "tag": "Reos",
+          "name": "Reosnatantes",
+          "badge_id": 103,
+          "power_rank": 18,
+          "battle_power": 819350131,
+          "member_count": 89,
+          "total_kills": 1294252,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "32633",
+          "tag": "OAWU",
+          "name": "KoreaSoul",
+          "badge_id": 105,
+          "power_rank": 19,
+          "battle_power": 736556416,
+          "member_count": 51,
+          "total_kills": 4840782,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "32509",
+          "tag": "INN",
+          "name": "Братствоволка",
+          "badge_id": 102,
+          "power_rank": 20,
+          "battle_power": 639508090,
+          "member_count": 100,
+          "total_kills": 545320,
+          "hq30_count": 0
+        }
+      ]
     }
   ]
 }
