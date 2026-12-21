@@ -1292,14 +1292,14 @@
     },
     {
       "date": "2026-12-21",
-      "captured_at_utc": "2026-12-21T09:02:13+00:00",
-      "captured_at_et": "2026-12-21 04:02 AM EST",
-      "total_alliances": 15,
-      "total_members": 1235,
-      "total_power": 70000301860,
-      "total_kills": 988475075,
+      "captured_at_utc": "2026-12-21T13:43:49+00:00",
+      "captured_at_et": "2026-12-21 08:43 AM EST",
+      "total_alliances": 20,
+      "total_members": 1548,
+      "total_power": 81957840269,
+      "total_kills": 1063462993,
       "hq30_count": 55,
-      "top10_power": 1369525250,
+      "top10_power": 1387193628,
       "alliances": [
         {
           "union_id": "33544",
@@ -1307,9 +1307,9 @@
           "name": "злыеРусскиемeдведи",
           "badge_id": 104,
           "power_rank": 1,
-          "battle_power": 7419079737,
+          "battle_power": 7537234015,
           "member_count": 99,
-          "total_kills": 175814728,
+          "total_kills": 175851011,
           "hq30_count": 22
         },
         {
@@ -1318,9 +1318,9 @@
           "name": "PRiME",
           "badge_id": 103,
           "power_rank": 2,
-          "battle_power": 6644390854,
+          "battle_power": 6752061588,
           "member_count": 96,
-          "total_kills": 110582021,
+          "total_kills": 110600452,
           "hq30_count": 7
         },
         {
@@ -1329,9 +1329,9 @@
           "name": "JustForvarD",
           "badge_id": 104,
           "power_rank": 3,
-          "battle_power": 6282153264,
+          "battle_power": 6344065541,
           "member_count": 96,
-          "total_kills": 129897880,
+          "total_kills": 129980384,
           "hq30_count": 10
         },
         {
@@ -1340,9 +1340,9 @@
           "name": "МирныеВоины",
           "badge_id": 106,
           "power_rank": 4,
-          "battle_power": 6196403765,
+          "battle_power": 6244982516,
           "member_count": 97,
-          "total_kills": 100971315,
+          "total_kills": 100975404,
           "hq30_count": 4
         },
         {
@@ -1351,9 +1351,9 @@
           "name": "Рюмочная18十",
           "badge_id": 103,
           "power_rank": 5,
-          "battle_power": 5036619848,
-          "member_count": 74,
-          "total_kills": 81897285,
+          "battle_power": 5076319101,
+          "member_count": 73,
+          "total_kills": 81583375,
           "hq30_count": 3
         },
         {
@@ -1362,7 +1362,7 @@
           "name": "Пандарены",
           "badge_id": 106,
           "power_rank": 6,
-          "battle_power": 4744073864,
+          "battle_power": 4811664559,
           "member_count": 86,
           "total_kills": 58485929,
           "hq30_count": 1
@@ -1373,9 +1373,9 @@
           "name": "Монoлит",
           "badge_id": 101,
           "power_rank": 7,
-          "battle_power": 4584862213,
+          "battle_power": 4670092806,
           "member_count": 85,
-          "total_kills": 63461365,
+          "total_kills": 63514311,
           "hq30_count": 1
         },
         {
@@ -1384,9 +1384,9 @@
           "name": "iLLuMiNaTi",
           "badge_id": 106,
           "power_rank": 8,
-          "battle_power": 4519637002,
+          "battle_power": 4591800561,
           "member_count": 88,
-          "total_kills": 29245386,
+          "total_kills": 29247051,
           "hq30_count": 0
         },
         {
@@ -1395,7 +1395,7 @@
           "name": "Dementia",
           "badge_id": 106,
           "power_rank": 9,
-          "battle_power": 4470404317,
+          "battle_power": 4466574013,
           "member_count": 85,
           "total_kills": 28501434,
           "hq30_count": 2
@@ -1406,9 +1406,9 @@
           "name": "OnyxEliteForce",
           "badge_id": 103,
           "power_rank": 10,
-          "battle_power": 4359155903,
+          "battle_power": 4433702869,
           "member_count": 80,
-          "total_kills": 81284655,
+          "total_kills": 81306683,
           "hq30_count": 2
         },
         {
@@ -1417,9 +1417,9 @@
           "name": "SafeНaven",
           "badge_id": 102,
           "power_rank": 11,
-          "battle_power": 4090129988,
+          "battle_power": 4145703378,
           "member_count": 74,
-          "total_kills": 52266328,
+          "total_kills": 52266360,
           "hq30_count": 1
         },
         {
@@ -1428,9 +1428,9 @@
           "name": "RisenFromAshes",
           "badge_id": 104,
           "power_rank": 12,
-          "battle_power": 3798784057,
-          "member_count": 89,
-          "total_kills": 22094789,
+          "battle_power": 3803109973,
+          "member_count": 88,
+          "total_kills": 21810271,
           "hq30_count": 1
         },
         {
@@ -1439,9 +1439,9 @@
           "name": "Bulwark",
           "badge_id": 106,
           "power_rank": 13,
-          "battle_power": 2718046857,
+          "battle_power": 2769974373,
           "member_count": 61,
-          "total_kills": 27961539,
+          "total_kills": 27962025,
           "hq30_count": 1
         },
         {
@@ -1450,7 +1450,7 @@
           "name": "RUSLegion",
           "badge_id": 103,
           "power_rank": 14,
-          "battle_power": 2640988364,
+          "battle_power": 2670610322,
           "member_count": 64,
           "total_kills": 14501365,
           "hq30_count": 0
@@ -1461,9 +1461,64 @@
           "name": "VirtusPro",
           "badge_id": 106,
           "power_rank": 15,
-          "battle_power": 2495571827,
+          "battle_power": 2537015184,
           "member_count": 61,
           "total_kills": 11509056,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "33560",
+          "tag": "Arg0",
+          "name": "Argonaut",
+          "badge_id": 106,
+          "power_rank": 16,
+          "battle_power": 2474063969,
+          "member_count": 54,
+          "total_kills": 24321616,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "34188",
+          "tag": "EUR",
+          "name": "Сверхnew",
+          "badge_id": 103,
+          "power_rank": 17,
+          "battle_power": 2382254353,
+          "member_count": 96,
+          "total_kills": 7600292,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "34484",
+          "tag": "Sm20",
+          "name": "Сменщики",
+          "badge_id": 104,
+          "power_rank": 18,
+          "battle_power": 2334134597,
+          "member_count": 63,
+          "total_kills": 10916783,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "33985",
+          "tag": "Kraf",
+          "name": "Орден",
+          "badge_id": 101,
+          "power_rank": 19,
+          "battle_power": 1994216905,
+          "member_count": 54,
+          "total_kills": 14304151,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "33567",
+          "tag": "GSS",
+          "name": "Guess",
+          "badge_id": 105,
+          "power_rank": 20,
+          "battle_power": 1918259646,
+          "member_count": 48,
+          "total_kills": 18225040,
           "hq30_count": 0
         }
       ]

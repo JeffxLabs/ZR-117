@@ -933,6 +933,239 @@
           "hq30_count": 0
         }
       ]
+    },
+    {
+      "date": "2026-12-21",
+      "captured_at_utc": "2026-12-21T13:43:49+00:00",
+      "captured_at_et": "2026-12-21 08:43 AM EST",
+      "total_alliances": 20,
+      "total_members": 1752,
+      "total_power": 86164219630,
+      "total_kills": 729164625,
+      "hq30_count": 64,
+      "top10_power": 1186819549,
+      "alliances": [
+        {
+          "union_id": "34617",
+          "tag": "ArC",
+          "name": "ARCTIC",
+          "badge_id": 104,
+          "power_rank": 1,
+          "battle_power": 7188550738,
+          "member_count": 98,
+          "total_kills": 150815177,
+          "hq30_count": 14
+        },
+        {
+          "union_id": "34945",
+          "tag": "WaW",
+          "name": "WARandWORLD",
+          "badge_id": 103,
+          "power_rank": 2,
+          "battle_power": 6945419652,
+          "member_count": 99,
+          "total_kills": 67096670,
+          "hq30_count": 17
+        },
+        {
+          "union_id": "34548",
+          "tag": "NERV",
+          "name": "NERVV",
+          "badge_id": 105,
+          "power_rank": 3,
+          "battle_power": 5959007878,
+          "member_count": 95,
+          "total_kills": 63527301,
+          "hq30_count": 9
+        },
+        {
+          "union_id": "34481",
+          "tag": "BIG1",
+          "name": "Топчики",
+          "badge_id": 104,
+          "power_rank": 4,
+          "battle_power": 5826703193,
+          "member_count": 90,
+          "total_kills": 73314796,
+          "hq30_count": 7
+        },
+        {
+          "union_id": "35256",
+          "tag": "CAT",
+          "name": "Катастрофа",
+          "badge_id": 103,
+          "power_rank": 5,
+          "battle_power": 5122954065,
+          "member_count": 97,
+          "total_kills": 36949279,
+          "hq30_count": 3
+        },
+        {
+          "union_id": "35037",
+          "tag": "C0S",
+          "name": "СOSMOS",
+          "badge_id": 106,
+          "power_rank": 6,
+          "battle_power": 4952805762,
+          "member_count": 96,
+          "total_kills": 19100660,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "34466",
+          "tag": "fNx",
+          "name": "Фeникc",
+          "badge_id": 105,
+          "power_rank": 7,
+          "battle_power": 4783530268,
+          "member_count": 92,
+          "total_kills": 37007418,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "34547",
+          "tag": "TANK",
+          "name": "НЕУДЕРЖИМЫЕ",
+          "badge_id": 106,
+          "power_rank": 8,
+          "battle_power": 4700961297,
+          "member_count": 88,
+          "total_kills": 36850701,
+          "hq30_count": 4
+        },
+        {
+          "union_id": "34479",
+          "tag": "Arc2",
+          "name": "ProfessorAcademy",
+          "badge_id": 101,
+          "power_rank": 9,
+          "battle_power": 4374943342,
+          "member_count": 87,
+          "total_kills": 35520398,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "35387",
+          "tag": "2GLE",
+          "name": "Победитель",
+          "badge_id": 102,
+          "power_rank": 10,
+          "battle_power": 4022273473,
+          "member_count": 99,
+          "total_kills": 18119114,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "34523",
+          "tag": "BoG",
+          "name": "BATLLEofGODS",
+          "badge_id": 103,
+          "power_rank": 11,
+          "battle_power": 3996303666,
+          "member_count": 89,
+          "total_kills": 19744518,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "34641",
+          "tag": "TfL",
+          "name": "TheFemeliLegend",
+          "badge_id": 105,
+          "power_rank": 12,
+          "battle_power": 3972435518,
+          "member_count": 97,
+          "total_kills": 22169259,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "34925",
+          "tag": "PsDr",
+          "name": "Последнийрассвет",
+          "badge_id": 103,
+          "power_rank": 13,
+          "battle_power": 3830973682,
+          "member_count": 84,
+          "total_kills": 19601215,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "34467",
+          "tag": "ORDa",
+          "name": "ОрденРейдеровДорог",
+          "badge_id": 106,
+          "power_rank": 14,
+          "battle_power": 3730209106,
+          "member_count": 61,
+          "total_kills": 41448951,
+          "hq30_count": 7
+        },
+        {
+          "union_id": "34566",
+          "tag": "TORN",
+          "name": "РасколотыйМир",
+          "badge_id": 102,
+          "power_rank": 15,
+          "battle_power": 3719433231,
+          "member_count": 83,
+          "total_kills": 21855572,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "34897",
+          "tag": "RBRN",
+          "name": "RebornClub",
+          "badge_id": 104,
+          "power_rank": 16,
+          "battle_power": 3685667388,
+          "member_count": 77,
+          "total_kills": 20700883,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "36181",
+          "tag": "UmC",
+          "name": "CorporationUmbrella",
+          "badge_id": 103,
+          "power_rank": 17,
+          "battle_power": 3526192202,
+          "member_count": 74,
+          "total_kills": 32266308,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "34441",
+          "tag": "WaW2",
+          "name": "StarlightAcad",
+          "badge_id": 103,
+          "power_rank": 18,
+          "battle_power": 2593097121,
+          "member_count": 98,
+          "total_kills": 3226179,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "35327",
+          "tag": "SpRt",
+          "name": "300SPARTANS300",
+          "badge_id": 105,
+          "power_rank": 19,
+          "battle_power": 1790954257,
+          "member_count": 81,
+          "total_kills": 3828032,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "35239",
+          "tag": "KTM1",
+          "name": "ЭНДУРО",
+          "badge_id": 106,
+          "power_rank": 20,
+          "battle_power": 1441803791,
+          "member_count": 67,
+          "total_kills": 6022194,
+          "hq30_count": 0
+        }
+      ]
     }
   ]
 }

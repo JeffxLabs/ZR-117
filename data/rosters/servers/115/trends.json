@@ -933,6 +933,239 @@
           "hq30_count": 0
         }
       ]
+    },
+    {
+      "date": "2026-12-21",
+      "captured_at_utc": "2026-12-21T13:43:49+00:00",
+      "captured_at_et": "2026-12-21 08:43 AM EST",
+      "total_alliances": 20,
+      "total_members": 1420,
+      "total_power": 59577449468,
+      "total_kills": 515283389,
+      "hq30_count": 47,
+      "top10_power": 1448284952,
+      "alliances": [
+        {
+          "union_id": "31022",
+          "tag": "zmc",
+          "name": "zEROmERCYcREW",
+          "badge_id": 104,
+          "power_rank": 1,
+          "battle_power": 8301042125,
+          "member_count": 98,
+          "total_kills": 139623924,
+          "hq30_count": 18
+        },
+        {
+          "union_id": "30791",
+          "tag": "FenX",
+          "name": "Теньфеникса",
+          "badge_id": 102,
+          "power_rank": 2,
+          "battle_power": 6510331418,
+          "member_count": 98,
+          "total_kills": 113080402,
+          "hq30_count": 8
+        },
+        {
+          "union_id": "30922",
+          "tag": "ZooM",
+          "name": "ZombieFighters",
+          "badge_id": 104,
+          "power_rank": 3,
+          "battle_power": 6181109660,
+          "member_count": 100,
+          "total_kills": 24322549,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "30992",
+          "tag": "WoLF",
+          "name": "WorldLiberationFront",
+          "badge_id": 106,
+          "power_rank": 4,
+          "battle_power": 5073828624,
+          "member_count": 100,
+          "total_kills": 37346323,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "30822",
+          "tag": "GLHF",
+          "name": "GoodLuckHaveFun",
+          "badge_id": 104,
+          "power_rank": 5,
+          "battle_power": 4339027637,
+          "member_count": 97,
+          "total_kills": 14546219,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "31179",
+          "tag": "IMLA",
+          "name": "ImperioLatino",
+          "badge_id": 103,
+          "power_rank": 6,
+          "battle_power": 4218650068,
+          "member_count": 97,
+          "total_kills": 23964597,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "30797",
+          "tag": "DmZ",
+          "name": "DemilitarizedZone",
+          "badge_id": 103,
+          "power_rank": 7,
+          "battle_power": 4024278721,
+          "member_count": 63,
+          "total_kills": 57898648,
+          "hq30_count": 12
+        },
+        {
+          "union_id": "31567",
+          "tag": "VFR",
+          "name": "LesVaillantsFR",
+          "badge_id": 104,
+          "power_rank": 8,
+          "battle_power": 3606243255,
+          "member_count": 65,
+          "total_kills": 24882521,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "30834",
+          "tag": "LCKY",
+          "name": "Luckybreak",
+          "badge_id": 105,
+          "power_rank": 9,
+          "battle_power": 3497720709,
+          "member_count": 95,
+          "total_kills": 21012376,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "30770",
+          "tag": "ISV",
+          "name": "IronSovereign",
+          "badge_id": 102,
+          "power_rank": 10,
+          "battle_power": 2891378213,
+          "member_count": 63,
+          "total_kills": 12185454,
+          "hq30_count": 3
+        },
+        {
+          "union_id": "30895",
+          "tag": "GEn",
+          "name": "GЕNЕSIS",
+          "badge_id": 106,
+          "power_rank": 11,
+          "battle_power": 1982292020,
+          "member_count": 48,
+          "total_kills": 11125993,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "31136",
+          "tag": "Rpd",
+          "name": "RPoliceDepartment",
+          "badge_id": 105,
+          "power_rank": 12,
+          "battle_power": 1688217728,
+          "member_count": 51,
+          "total_kills": 7945448,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "30934",
+          "tag": "GES",
+          "name": "GESAH",
+          "badge_id": 103,
+          "power_rank": 13,
+          "battle_power": 1420098398,
+          "member_count": 56,
+          "total_kills": 1867102,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "31531",
+          "tag": "DZM",
+          "name": "DeadZoneMasters",
+          "badge_id": 104,
+          "power_rank": 14,
+          "battle_power": 982623958,
+          "member_count": 93,
+          "total_kills": 1802648,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "31106",
+          "tag": "RDC",
+          "name": "redenção",
+          "badge_id": 104,
+          "power_rank": 15,
+          "battle_power": 921188863,
+          "member_count": 81,
+          "total_kills": 1480745,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "31568",
+          "tag": "BRD",
+          "name": "Burmalda",
+          "badge_id": 101,
+          "power_rank": 16,
+          "battle_power": 874091099,
+          "member_count": 28,
+          "total_kills": 12848942,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "30810",
+          "tag": "He11",
+          "name": "HɛłłHaŧhƝøMɛrçƴ",
+          "badge_id": 106,
+          "power_rank": 17,
+          "battle_power": 826762093,
+          "member_count": 16,
+          "total_kills": 6521919,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "31660",
+          "tag": "CC16",
+          "name": "cesarcontreras160489",
+          "badge_id": 105,
+          "power_rank": 18,
+          "battle_power": 801113661,
+          "member_count": 95,
+          "total_kills": 937491,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "30943",
+          "tag": "NDON",
+          "name": "NullDivision",
+          "badge_id": 105,
+          "power_rank": 19,
+          "battle_power": 753782274,
+          "member_count": 44,
+          "total_kills": 860091,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "31270",
+          "tag": "JDM",
+          "name": "JDM26",
+          "badge_id": 106,
+          "power_rank": 20,
+          "battle_power": 683668944,
+          "member_count": 32,
+          "total_kills": 1029997,
+          "hq30_count": 0
+        }
+      ]
     }
   ]
 }
