@@ -1081,6 +1081,65 @@
     profile: null,        // { type: "p" | "a", srv, id }
   };
 
+  // ---------- URL-mirrored view & sort selections ----------
+  // Sorts, axis/metric pickers, layout switches and filters persist in the query
+  // string just like `lang`. Values equal to the launch defaults are omitted so
+  // plain links stay clean; shared links restore the exact view.
+  const VIEW_URL_DEFAULTS = (() => {
+    const keys = [
+      "allySort", "playerSort", "playerRole", "playerAlliance", "playerLimit",
+      "trendMetric", "trendSrvMetric", "diffFromA", "diffToA", "diffFromB", "diffToB",
+      "scatterX", "scatterY", "scatterSize",
+      "compMode", "compSort", "compHighlightTier", "curveMode",
+      "matrixSort", "matrixDir",
+      "allTrendMetric", "allTrendMode", "allTrendLayout", "allTrendMatchScope",
+      "allGrowthMode", "allGrowthSort", "allTrajX", "allTrajY",
+      "allTrendsMatrixBasis", "allTrendsMatrixSort", "allTrendsMatrixDir",
+    ];
+    const out = {};
+    for (const k of keys) out[k] = state[k];
+    return out;
+  })();
+
+  let VIEW_URL_SPEC_CACHE = null;
+  function viewUrlSpec() {
+    if (VIEW_URL_SPEC_CACHE) return VIEW_URL_SPEC_CACHE;
+    VIEW_URL_SPEC_CACHE = [
+      { key: "allySort", param: "asort", allow: ["power", "kills", "hq30", "members"] },
+      { key: "playerSort", param: "psort", allow: ["power", "kills", "hq", "rank", "name"] },
+      { key: "playerRole", param: "prole", allow: ["", "R1", "R2", "R3", "R4", "R5"] },
+      { key: "playerAlliance", param: "pally", allow: null },
+      { key: "playerLimit", param: "plimit", int: true, min: 100 },
+      { key: "trendMetric", param: "tmetric", allow: ["total_power", "total_kills", "hq30_count", "total_members", "power_rank"] },
+      { key: "trendSrvMetric", param: "stmetric", allow: ["total_power", "total_kills", "hq30_count", "total_members", "top10_power"] },
+      { key: "diffFromA", param: "dfa", allow: null, pattern: /^\d{4}-\d{2}-\d{2}$/, manual: true },
+      { key: "diffToA", param: "dta", allow: null, pattern: /^\d{4}-\d{2}-\d{2}$/, manual: true },
+      { key: "diffFromB", param: "dfb", allow: null, pattern: /^\d{4}-\d{2}-\d{2}$/, manual: true },
+      { key: "diffToB", param: "dtb", allow: null, pattern: /^\d{4}-\d{2}-\d{2}$/, manual: true },
+      { key: "scatterX", param: "scx", allow: Object.keys(SCATTER_METRICS) },
+      { key: "scatterY", param: "scy", allow: Object.keys(SCATTER_METRICS) },
+      { key: "scatterSize", param: "scs", allow: Object.keys(SCATTER_METRICS) },
+      { key: "compMode", param: "cmode", allow: ["pct", "abs", "pop"] },
+      { key: "compSort", param: "csort", allow: ["total_power", "high", "low", "avg", "srv"] },
+      { key: "compHighlightTier", param: "ctier", allow: ["", ...TIER_VISUALS.map(x => x.key)] },
+      { key: "curveMode", param: "curve", allow: ["rel", "log", "nth"] },
+      { key: "matrixSort", param: "msort", allow: ["server", "total_power", "total_members", "avg_power", "median_power", "top10_power", "high70", "hq30_count", "total_kills"] },
+      { key: "matrixDir", param: "mdir", allow: ["asc", "desc"] },
+      { key: "allTrendMetric", param: "ametric", allow: Object.keys(ALL_TREND_METRICS) },
+      { key: "allTrendMode", param: "amode", allow: ["raw", "pct", "rel", "delta"] },
+      { key: "allTrendLayout", param: "alayout", allow: ["auto", "grid", "lines"] },
+      { key: "allTrendMatchScope", param: "amatch", bool: true },
+      { key: "allGrowthMode", param: "gmode", allow: ["abs", "pct", "daily"] },
+      { key: "allGrowthSort", param: "gsort", allow: ["growth_desc", "growth_asc", "latest_desc", "srv"] },
+      { key: "allTrajX", param: "tjx", allow: Object.keys(ALL_TREND_METRICS).filter(k => k !== "power_rank") },
+      { key: "allTrajY", param: "tjy", allow: Object.keys(ALL_TREND_METRICS).filter(k => k !== "power_rank") },
+      { key: "allTrendsMatrixBasis", param: "tbasis", allow: ["delta", "pct", "latest"] },
+      { key: "allTrendsMatrixSort", param: "tsort", allow: ["server", "power_rank", "total_power", "total_members", "avg_power", "top10_power", "hq30_count", "total_kills"] },
+      { key: "allTrendsMatrixDir", param: "tdir", allow: ["asc", "desc"] },
+    ];
+    return VIEW_URL_SPEC_CACHE;
+  }
+
   let restoring = false;
   const trail = [];
   let lastFocus = null;
@@ -1344,6 +1403,30 @@
     } else {
       sp.delete("player"); sp.delete("alliance");
     }
+    // View & sort selections (defaults are left out of the URL)
+    for (const f of viewUrlSpec()) {
+      if (f.manual) continue; // handled below with auto-default comparisons
+      const v = state[f.key];
+      if (v === VIEW_URL_DEFAULTS[f.key]) { sp.delete(f.param); continue; }
+      if (f.bool) { if (v) sp.set(f.param, "1"); else sp.delete(f.param); }
+      else sp.set(f.param, String(v));
+    }
+    // Trend-diff date ranges: only when changed from the auto-picked pair
+    if (state.diffFromA && `${state.diffFromA}|${state.diffToA}` !== (state._diffDefaultA || "")) {
+      sp.set("dfa", state.diffFromA); sp.set("dta", state.diffToA);
+    } else { sp.delete("dfa"); sp.delete("dta"); }
+    if (state.diffFromB && `${state.diffFromB}|${state.diffToB}` !== (state._diffDefaultB || "")) {
+      sp.set("dfb", state.diffFromB); sp.set("dtb", state.diffToB);
+    } else { sp.delete("dfb"); sp.delete("dtb"); }
+    if (state.allHiddenServers.size) {
+      sp.set("hide", [...state.allHiddenServers].map(String).sort((a, b) => Number(a) - Number(b)).join(","));
+    } else sp.delete("hide");
+    const tals = state.trendSelectedAlliances.join(",");
+    if (tals && tals !== (state._trendAllianceDefault || "")) sp.set("tals", tals);
+    else sp.delete("tals");
+    if (state.allTrendSelectedDates instanceof Set) {
+      sp.set("adates", [...state.allTrendSelectedDates].sort().join(","));
+    } else sp.delete("adates");
     if (u.toString() !== location.href) {
       history[push ? "pushState" : "replaceState"](null, "", u);
     }
@@ -1389,6 +1472,53 @@
     if (sp.get("b")) {
       if (state.cmpScope === "alliance") state.cmpAllianceB = sp.get("b");
       if (state.cmpScope === "player") state.cmpPlayerB = sp.get("b");
+    }
+    // View & sort selections: reset to defaults, then restore any URL overrides
+    const badViewParams = [];
+    for (const f of viewUrlSpec()) {
+      let v = VIEW_URL_DEFAULTS[f.key];
+      const raw = sp.get(f.param);
+      let ok = raw == null;
+      if (raw != null) {
+        if (raw === "") {
+          ok = !!(f.allow && f.allow.includes(""));
+        } else if (f.bool) {
+          v = raw === "1" || raw === "true";
+          ok = v || raw === "0" || raw === "false";
+        } else if (f.int) {
+          const n = parseInt(raw, 10);
+          if (Number.isFinite(n) && n >= (f.min || 0)) { v = n; ok = true; }
+        } else if (f.allow) {
+          if (f.allow.includes(raw)) { v = raw; ok = true; }
+        } else if (!f.pattern || f.pattern.test(raw)) {
+          v = raw; ok = true;
+        }
+      }
+      if (!ok) badViewParams.push(f.param);
+      state[f.key] = v;
+    }
+    state.scatterPreset = presetKeyFor([state.scatterX, state.scatterY, state.scatterSize], SCATTER_PRESETS);
+    state.allTrajPreset = presetKeyFor([state.allTrajX, state.allTrajY], TRAJ_PRESETS);
+    const splitParam = name => (sp.get(name) || "").split(",").map(x => x.trim()).filter(Boolean);
+    const hideTokens = splitParam("hide");
+    if (hideTokens.some(x => !/^\d+$/.test(x))) badViewParams.push("hide");
+    state.allHiddenServers = new Set(hideTokens.filter(x => /^\d+$/.test(x)));
+    const talsTokens = splitParam("tals");
+    if (talsTokens.some(x => !/^\d+\|[^,]+$/.test(x))) badViewParams.push("tals");
+    state.trendSelectedAlliances = talsTokens.filter(x => /^\d+\|[^,]+$/.test(x));
+    state._trendAllianceDefault = "";
+    state._diffDefaultA = "";
+    state._diffDefaultB = "";
+    const adatesRaw = sp.get("adates");
+    const adatesTokens = adatesRaw == null ? [] : splitParam("adates");
+    if (adatesTokens.some(x => !/^\d{4}-\d{2}-\d{2}$/.test(x))) badViewParams.push("adates");
+    state.allTrendSelectedDates = adatesRaw == null
+      ? null
+      : new Set(adatesTokens.filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x)));
+    if (badViewParams.length) {
+      const clean = new URL(location.href);
+      badViewParams.forEach(p => clean.searchParams.delete(p));
+      history.replaceState(null, "", clean);
     }
   }
 
@@ -1783,8 +1913,8 @@
       const pos = ai.selectionStart; state.allyQuery = ai.value; renderAlliances(snapA, snapB);
       const n = document.getElementById("allySearch"); n.focus(); n.setSelectionRange(pos, pos);
     });
-    document.getElementById("allySortSel").onchange = e => { state.allySort = e.target.value; renderAlliances(snapA, snapB); };
-    el.querySelectorAll("[data-asort]").forEach(th => th.onclick = () => { state.allySort = th.dataset.asort; renderAlliances(snapA, snapB); });
+    document.getElementById("allySortSel").onchange = e => { state.allySort = e.target.value; renderAlliances(snapA, snapB); syncUrl(false); };
+    el.querySelectorAll("[data-asort]").forEach(th => th.onclick = () => { state.allySort = th.dataset.asort; renderAlliances(snapA, snapB); syncUrl(false); });
   }
 
   function allianceMiniTable(snap, al, cls) {
@@ -1922,24 +2052,24 @@
 
     wirePlayerToolbar(snapA, snapB);
     const more = document.getElementById("loadMorePlayers");
-    if (more) more.onclick = () => { state.playerLimit += 200; renderPlayers(snapA, snapB); };
-    el.querySelectorAll("[data-psort]").forEach(th => th.onclick = () => { state.playerSort = th.dataset.psort; renderPlayers(snapA, snapB); });
+    if (more) more.onclick = () => { state.playerLimit += 200; renderPlayers(snapA, snapB); syncUrl(false); };
+    el.querySelectorAll("[data-psort]").forEach(th => th.onclick = () => { state.playerSort = th.dataset.psort; renderPlayers(snapA, snapB); syncUrl(false); });
   }
 
   function wirePlayerToolbar(snapA, snapB) {
     const pi = document.getElementById("playerSearch");
     if (pi) {
       pi.addEventListener("input", () => {
-        const pos = pi.selectionStart; state.playerQuery = pi.value; state.playerLimit = 100; renderPlayers(snapA, snapB);
+        const pos = pi.selectionStart; state.playerQuery = pi.value; state.playerLimit = 100; renderPlayers(snapA, snapB); syncUrl(false);
         const n = document.getElementById("playerSearch"); n.focus(); n.setSelectionRange(pos, pos);
       });
     }
     const pa = document.getElementById("playerAllianceSel");
-    if (pa) pa.onchange = e => { state.playerAlliance = e.target.value; state.playerLimit = 100; renderPlayers(snapA, snapB); };
+    if (pa) pa.onchange = e => { state.playerAlliance = e.target.value; state.playerLimit = 100; renderPlayers(snapA, snapB); syncUrl(false); };
     const pr = document.getElementById("playerRoleSel");
-    if (pr) pr.onchange = e => { state.playerRole = e.target.value; state.playerLimit = 100; renderPlayers(snapA, snapB); };
+    if (pr) pr.onchange = e => { state.playerRole = e.target.value; state.playerLimit = 100; renderPlayers(snapA, snapB); syncUrl(false); };
     const ps = document.getElementById("playerSortSel");
-    if (ps) ps.onchange = e => { state.playerSort = e.target.value; renderPlayers(snapA, snapB); };
+    if (ps) ps.onchange = e => { state.playerSort = e.target.value; renderPlayers(snapA, snapB); syncUrl(false); };
     const csvBtn = document.getElementById("csvExportBtn");
     if (csvBtn) {
       csvBtn.onclick = () => {
@@ -2043,6 +2173,7 @@
         const bTop = pool.filter(x => x.srv === String(snapB.server_id)).slice(0, 2).map(x => x.key);
         state.trendSelectedAlliances = [...defaultSrvPool.slice(0, 3).map(x => x.key), ...bTop];
       }
+      state._trendAllianceDefault = state.trendSelectedAlliances.join(",");
     }
 
     const metricCfg = {
@@ -2091,6 +2222,7 @@
       }
       if (!dates.includes(state[`diffFrom${side}`])) state[`diffFrom${side}`] = dates[dates.length - 2];
       if (!dates.includes(state[`diffTo${side}`])) state[`diffTo${side}`] = dates[dates.length - 1];
+      state[`_diffDefault${side}`] = `${dates[dates.length - 2]}|${dates[dates.length - 1]}`;
       return `<div class="card" id="diffCard${side}">
         <div class="toolbar" style="margin-bottom:8px;">
           <b>S${esc(sid)}</b>
@@ -2185,13 +2317,13 @@
     chartRedraws.add(drawSrv);
     drawMulti(); drawSrv();
 
-    document.getElementById("trendAllyMetricSel").onchange = e => { state.trendMetric = e.target.value; renderTrends(snapA, snapB); };
-    document.getElementById("trendSrvMetricSel").onchange = e => { state.trendSrvMetric = e.target.value; renderTrends(snapA, snapB); };
+    document.getElementById("trendAllyMetricSel").onchange = e => { state.trendMetric = e.target.value; renderTrends(snapA, snapB); syncUrl(false); };
+    document.getElementById("trendSrvMetricSel").onchange = e => { state.trendSrvMetric = e.target.value; renderTrends(snapA, snapB); syncUrl(false); };
     document.getElementById("trendTop5Btn").onclick = () => {
       state.trendSelectedAlliances = pool.filter(x => x.srv === String(snapA.server_id)).slice(0, 5).map(x => x.key);
-      renderTrends(snapA, snapB);
+      renderTrends(snapA, snapB); syncUrl(false);
     };
-    document.getElementById("trendClearBtn").onclick = () => { state.trendSelectedAlliances = []; renderTrends(snapA, snapB); };
+    document.getElementById("trendClearBtn").onclick = () => { state.trendSelectedAlliances = []; renderTrends(snapA, snapB); syncUrl(false); };
     el.querySelectorAll("[data-akey]").forEach(b => b.onclick = () => {
       const k = b.dataset.akey;
       if (state.trendSelectedAlliances.includes(k)) {
@@ -2200,7 +2332,7 @@
         if (state.trendSelectedAlliances.length >= 8) state.trendSelectedAlliances.shift();
         state.trendSelectedAlliances.push(k);
       }
-      renderTrends(snapA, snapB);
+      renderTrends(snapA, snapB); syncUrl(false);
     });
 
     const loadDiff = async (side, sid, snaps) => {
@@ -2228,13 +2360,13 @@
         </tr>`).join("")}</tbody></table>`;
     };
     if (snapsA.length >= 2) {
-      document.getElementById("diffFromA").onchange = e => { state.diffFromA = e.target.value; loadDiff("A", snapA.server_id, snapsA); };
-      document.getElementById("diffToA").onchange = e => { state.diffToA = e.target.value; loadDiff("A", snapA.server_id, snapsA); };
+      document.getElementById("diffFromA").onchange = e => { state.diffFromA = e.target.value; loadDiff("A", snapA.server_id, snapsA); syncUrl(false); };
+      document.getElementById("diffToA").onchange = e => { state.diffToA = e.target.value; loadDiff("A", snapA.server_id, snapsA); syncUrl(false); };
       loadDiff("A", snapA.server_id, snapsA);
     }
     if (trB && snapsB.length >= 2) {
-      document.getElementById("diffFromB").onchange = e => { state.diffFromB = e.target.value; loadDiff("B", snapB.server_id, snapsB); };
-      document.getElementById("diffToB").onchange = e => { state.diffToB = e.target.value; loadDiff("B", snapB.server_id, snapsB); };
+      document.getElementById("diffFromB").onchange = e => { state.diffFromB = e.target.value; loadDiff("B", snapB.server_id, snapsB); syncUrl(false); };
+      document.getElementById("diffToB").onchange = e => { state.diffToB = e.target.value; loadDiff("B", snapB.server_id, snapsB); syncUrl(false); };
       loadDiff("B", snapB.server_id, snapsB);
     }
   }
@@ -2497,6 +2629,25 @@
     kills_per_member: { label: () => t("m_kills_per_pop"), fmt: fmtShort, axisFmt: fmtShort },
     max_power: { label: () => t("m_max_power"), fmt: fmtShort, axisFmt: fmtShort },
   };
+
+  const SCATTER_PRESETS = {
+    pwr_pop: ["total_members", "total_power", "avg_power"],
+    quality_top: ["avg_power", "top10_power", "total_power"],
+    hq_pop: ["total_members", "hq30_count", "tier_100m_count"],
+    kills_pwr: ["total_power", "total_kills", "kills_per_member"],
+  };
+  const TRAJ_PRESETS = {
+    pwr_pop: ["total_members", "total_power"],
+    quality_top: ["avg_power", "top10_power"],
+    hq_pop: ["total_members", "hq30_count"],
+    kills_pwr: ["total_power", "total_kills"],
+  };
+  function presetKeyFor(axes, presets) {
+    for (const [key, vals] of Object.entries(presets)) {
+      if (vals.every((v, i) => v === axes[i])) return key;
+    }
+    return "";
+  }
 
   function serverColor(sid) {
     const id = String(sid);
@@ -3161,37 +3312,36 @@
         const sid = btn.dataset.toggleSrv;
         if (state.allHiddenServers.has(sid)) state.allHiddenServers.delete(sid);
         else state.allHiddenServers.add(sid);
-        renderAllServers();
+        renderAllServers(); syncUrl(false);
       };
     });
     const showAllBtn = document.getElementById("showAllSrvsBtn");
     if (showAllBtn) {
-      showAllBtn.onclick = () => { state.allHiddenServers.clear(); renderAllServers(); };
+      showAllBtn.onclick = () => { state.allHiddenServers.clear(); renderAllServers(); syncUrl(false); };
     }
     el.querySelectorAll("#scatterPresets [data-preset]").forEach(b => {
       b.onclick = () => {
         const p = b.dataset.preset;
+        const cfg = SCATTER_PRESETS[p];
+        if (!cfg) return;
         state.scatterPreset = p;
-        if (p === "pwr_pop") { state.scatterX = "total_members"; state.scatterY = "total_power"; state.scatterSize = "avg_power"; }
-        else if (p === "quality_top") { state.scatterX = "avg_power"; state.scatterY = "top10_power"; state.scatterSize = "total_power"; }
-        else if (p === "hq_pop") { state.scatterX = "total_members"; state.scatterY = "hq30_count"; state.scatterSize = "tier_100m_count"; }
-        else if (p === "kills_pwr") { state.scatterX = "total_power"; state.scatterY = "total_kills"; state.scatterSize = "kills_per_member"; }
-        renderAllServers();
+        state.scatterX = cfg[0]; state.scatterY = cfg[1]; state.scatterSize = cfg[2];
+        renderAllServers(); syncUrl(false);
       };
     });
-    document.getElementById("scatterXSel").onchange = e => { state.scatterX = e.target.value; state.scatterPreset = ""; drawScatter(); renderAllServers(); };
-    document.getElementById("scatterYSel").onchange = e => { state.scatterY = e.target.value; state.scatterPreset = ""; drawScatter(); renderAllServers(); };
-    document.getElementById("scatterSizeSel").onchange = e => { state.scatterSize = e.target.value; state.scatterPreset = ""; drawScatter(); renderAllServers(); };
+    document.getElementById("scatterXSel").onchange = e => { state.scatterX = e.target.value; state.scatterPreset = ""; drawScatter(); renderAllServers(); syncUrl(false); };
+    document.getElementById("scatterYSel").onchange = e => { state.scatterY = e.target.value; state.scatterPreset = ""; drawScatter(); renderAllServers(); syncUrl(false); };
+    document.getElementById("scatterSizeSel").onchange = e => { state.scatterSize = e.target.value; state.scatterPreset = ""; drawScatter(); renderAllServers(); syncUrl(false); };
 
     el.querySelectorAll("#compModeSeg [data-cmpmode]").forEach(b => {
-      b.onclick = () => { state.compMode = b.dataset.cmpmode; renderAllServers(); };
+      b.onclick = () => { state.compMode = b.dataset.cmpmode; renderAllServers(); syncUrl(false); };
     });
-    document.getElementById("compSortSel").onchange = e => { state.compSort = e.target.value; renderAllServers(); };
+    document.getElementById("compSortSel").onchange = e => { state.compSort = e.target.value; renderAllServers(); syncUrl(false); };
     el.querySelectorAll("#compLegend [data-tierkey]").forEach(b => {
       b.onclick = () => {
         const tk = b.dataset.tierkey;
         state.compHighlightTier = state.compHighlightTier === tk ? "" : tk;
-        renderAllServers();
+        renderAllServers(); syncUrl(false);
       };
     });
     el.querySelectorAll("#compStackList [data-tip]").forEach(seg => {
@@ -3201,14 +3351,14 @@
       seg.addEventListener("click", e => { e.stopPropagation(); showTip(seg.dataset.tip, e.clientX, e.clientY); });
     });
     el.querySelectorAll("#curveModeSeg [data-curvemode]").forEach(b => {
-      b.onclick = () => { state.curveMode = b.dataset.curvemode; renderAllServers(); };
+      b.onclick = () => { state.curveMode = b.dataset.curvemode; renderAllServers(); syncUrl(false); };
     });
     el.querySelectorAll("[data-msort]").forEach(th => {
       th.onclick = () => {
         const k = th.dataset.msort;
         if (state.matrixSort === k) state.matrixDir = state.matrixDir === "desc" ? "asc" : "desc";
         else { state.matrixSort = k; state.matrixDir = k === "server" ? "asc" : "desc"; }
-        renderAllServers();
+        renderAllServers(); syncUrl(false);
       };
     });
   }
@@ -4410,11 +4560,11 @@
         const sid = btn.dataset.toggleSrv;
         if (state.allHiddenServers.has(sid)) state.allHiddenServers.delete(sid);
         else state.allHiddenServers.add(sid);
-        renderAllServersTrends();
+        renderAllServersTrends(); syncUrl(false);
       };
     });
     const showAllBtn = document.getElementById("trendsShowAllSrvsBtn");
-    if (showAllBtn) showAllBtn.onclick = () => { state.allHiddenServers.clear(); state.allTrendZoomY = null; renderAllServersTrends(); };
+    if (showAllBtn) showAllBtn.onclick = () => { state.allHiddenServers.clear(); state.allTrendZoomY = null; renderAllServersTrends(); syncUrl(false); };
     const top5Btn = document.getElementById("trendsTop5SrvsBtn");
     if (top5Btn) {
       top5Btn.onclick = () => {
@@ -4422,7 +4572,7 @@
         const keep = new Set(top5);
         state.allHiddenServers = new Set(servers.map(s => s._sid).filter(id => !keep.has(id)));
         state.allTrendZoomY = null;
-        renderAllServersTrends();
+        renderAllServersTrends(); syncUrl(false);
       };
     }
     const fast5Btn = document.getElementById("trendsFastest5SrvsBtn");
@@ -4432,7 +4582,7 @@
         const keep = new Set(fast5);
         state.allHiddenServers = new Set(servers.map(s => s._sid).filter(id => !keep.has(id)));
         state.allTrendZoomY = null;
-        renderAllServersTrends();
+        renderAllServersTrends(); syncUrl(false);
       };
     }
     const peersBtn = document.getElementById("trendsPeersSrvsBtn");
@@ -4446,7 +4596,7 @@
         const keep = new Set(peers);
         state.allHiddenServers = new Set(servers.map(s => s._sid).filter(id => !keep.has(id)));
         state.allTrendZoomY = null;
-        renderAllServersTrends();
+        renderAllServersTrends(); syncUrl(false);
       };
     }
     const clearBtn = document.getElementById("trendsClearSrvsBtn");
@@ -4454,7 +4604,7 @@
       clearBtn.onclick = () => {
         state.allHiddenServers = new Set(servers.map(s => s._sid));
         state.allTrendZoomY = null;
-        renderAllServersTrends();
+        renderAllServersTrends(); syncUrl(false);
       };
     }
 
@@ -4466,28 +4616,28 @@
         else next.add(d);
         state.allTrendSelectedDates = next;
         state.allTrendZoomY = null;
-        renderAllServersTrends();
+        renderAllServersTrends(); syncUrl(false);
       };
     });
     const allDatesBtn = document.getElementById("trendsAllDatesBtn");
-    if (allDatesBtn) allDatesBtn.onclick = () => { state.allTrendSelectedDates = new Set(allDates); state.allTrendZoomY = null; renderAllServersTrends(); };
+    if (allDatesBtn) allDatesBtn.onclick = () => { state.allTrendSelectedDates = new Set(allDates); state.allTrendZoomY = null; renderAllServersTrends(); syncUrl(false); };
     const commonDatesBtn = document.getElementById("trendsCommonDatesBtn");
-    if (commonDatesBtn) commonDatesBtn.onclick = () => { state.allTrendSelectedDates = null; state.allTrendZoomY = null; renderAllServersTrends(); };
+    if (commonDatesBtn) commonDatesBtn.onclick = () => { state.allTrendSelectedDates = null; state.allTrendZoomY = null; renderAllServersTrends(); syncUrl(false); };
     const scopeBtn = document.getElementById("matchScopeToggle");
-    if (scopeBtn) scopeBtn.onclick = () => { state.allTrendMatchScope = !state.allTrendMatchScope; state.allTrendZoomY = null; renderAllServersTrends(); };
+    if (scopeBtn) scopeBtn.onclick = () => { state.allTrendMatchScope = !state.allTrendMatchScope; state.allTrendZoomY = null; renderAllServersTrends(); syncUrl(false); };
 
     el.querySelectorAll("#allTrendLayoutSeg [data-tlayout]").forEach(b => {
-      b.onclick = () => { state.allTrendLayout = b.dataset.tlayout; renderAllServersTrends(); };
+      b.onclick = () => { state.allTrendLayout = b.dataset.tlayout; renderAllServersTrends(); syncUrl(false); };
     });
     const resetZoomBtn = document.getElementById("resetTrendZoomBtn");
     if (resetZoomBtn) resetZoomBtn.onclick = () => { state.allTrendZoomY = null; renderAllServersTrends(); };
 
-    document.getElementById("allTrendMetricSel").onchange = e => { state.allTrendMetric = e.target.value; state.allTrendZoomY = null; renderAllServersTrends(); };
+    document.getElementById("allTrendMetricSel").onchange = e => { state.allTrendMetric = e.target.value; state.allTrendZoomY = null; renderAllServersTrends(); syncUrl(false); };
     el.querySelectorAll("#trendMetricPresets [data-tmetric]").forEach(b => {
-      b.onclick = () => { state.allTrendMetric = b.dataset.tmetric; state.allTrendZoomY = null; renderAllServersTrends(); };
+      b.onclick = () => { state.allTrendMetric = b.dataset.tmetric; state.allTrendZoomY = null; renderAllServersTrends(); syncUrl(false); };
     });
     el.querySelectorAll("#allTrendModeSeg [data-tmode]").forEach(b => {
-      b.onclick = () => { state.allTrendMode = b.dataset.tmode; state.allTrendZoomY = null; renderAllServersTrends(); };
+      b.onclick = () => { state.allTrendMode = b.dataset.tmode; state.allTrendZoomY = null; renderAllServersTrends(); syncUrl(false); };
     });
     el.querySelectorAll("[data-legend-srv]").forEach(b => {
       b.addEventListener("mouseenter", () => applyTrendSpotlight(el, b.dataset.legendSrv));
@@ -4500,9 +4650,9 @@
     });
 
     el.querySelectorAll("#growthModeSeg [data-gmode]").forEach(b => {
-      b.onclick = () => { state.allGrowthMode = b.dataset.gmode; renderAllServersTrends(); };
+      b.onclick = () => { state.allGrowthMode = b.dataset.gmode; renderAllServersTrends(); syncUrl(false); };
     });
-    document.getElementById("growthSortSel").onchange = e => { state.allGrowthSort = e.target.value; renderAllServersTrends(); };
+    document.getElementById("growthSortSel").onchange = e => { state.allGrowthSort = e.target.value; renderAllServersTrends(); syncUrl(false); };
     el.querySelectorAll("#growthList [data-tip]").forEach(row => {
       row.addEventListener("mouseenter", e => showTip(row.dataset.tip, e.clientX, e.clientY, true));
       row.addEventListener("mousemove", e => showTip(row.dataset.tip, e.clientX, e.clientY, true));
@@ -4513,19 +4663,18 @@
     el.querySelectorAll("#trajPresets [data-trajpreset]").forEach(b => {
       b.onclick = () => {
         const p = b.dataset.trajpreset;
+        const cfg = TRAJ_PRESETS[p];
+        if (!cfg) return;
         state.allTrajPreset = p;
-        if (p === "pwr_pop") { state.allTrajX = "total_members"; state.allTrajY = "total_power"; }
-        else if (p === "quality_top") { state.allTrajX = "avg_power"; state.allTrajY = "top10_power"; }
-        else if (p === "hq_pop") { state.allTrajX = "total_members"; state.allTrajY = "hq30_count"; }
-        else if (p === "kills_pwr") { state.allTrajX = "total_power"; state.allTrajY = "total_kills"; }
-        renderAllServersTrends();
+        state.allTrajX = cfg[0]; state.allTrajY = cfg[1];
+        renderAllServersTrends(); syncUrl(false);
       };
     });
-    document.getElementById("trajXSel").onchange = e => { state.allTrajX = e.target.value; state.allTrajPreset = ""; renderAllServersTrends(); };
-    document.getElementById("trajYSel").onchange = e => { state.allTrajY = e.target.value; state.allTrajPreset = ""; renderAllServersTrends(); };
+    document.getElementById("trajXSel").onchange = e => { state.allTrajX = e.target.value; state.allTrajPreset = ""; renderAllServersTrends(); syncUrl(false); };
+    document.getElementById("trajYSel").onchange = e => { state.allTrajY = e.target.value; state.allTrajPreset = ""; renderAllServersTrends(); syncUrl(false); };
 
     el.querySelectorAll("#trendsMatrixBasisSeg [data-mbasis]").forEach(b => {
-      b.onclick = () => { state.allTrendsMatrixBasis = b.dataset.mbasis; renderAllServersTrends(); };
+      b.onclick = () => { state.allTrendsMatrixBasis = b.dataset.mbasis; renderAllServersTrends(); syncUrl(false); };
     });
 
     // Sortable table via Invoker Commands + in-place DOM row reordering (moveBefore fallback)
@@ -4539,6 +4688,7 @@
         const nextDir = curSort ? (curSort === "ascending" ? "descending" : "ascending") : (key === "server" ? "ascending" : "descending");
         state.allTrendsMatrixSort = key;
         state.allTrendsMatrixDir = nextDir === "ascending" ? "asc" : "desc";
+        syncUrl(false);
         for (const cell of tbl.tHead.rows[0].cells) cell.removeAttribute("aria-sort");
         th.setAttribute("aria-sort", nextDir);
 
