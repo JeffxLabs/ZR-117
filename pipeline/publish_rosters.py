@@ -295,8 +295,49 @@ def _server_summary(server_id: str, alliances: list[dict], dt_utc: datetime, dt_
     }
 
 
+ALLIANCE_SCOPE_SIZES = (1, 3, 5, 10, 20)
+
+
+def _alliance_scope_stats(sorted_alliances: list[dict]) -> dict:
+    """Per-server aggregates restricted to the top N alliances by power (comparison matrix scope)."""
+    scopes: dict[str, dict] = {}
+    for n in ALLIANCE_SCOPE_SIZES:
+        top = sorted_alliances[:n]
+        members = [m for a in top for m in (a.get("members") or [])]
+        pwrs = sorted((int(m.get("battle_power") or 0) for m in members), reverse=True)
+        hqs = [int(m.get("castle_level") or m.get("level") or 0) for m in members]
+        cnt = len(pwrs)
+        msum = sum(pwrs)
+        if cnt == 0:
+            median = 0
+        elif cnt % 2 == 1:
+            median = pwrs[cnt // 2]
+        else:
+            median = round((pwrs[cnt // 2 - 1] + pwrs[cnt // 2]) / 2)
+        p90 = pwrs[int(0.10 * (cnt - 1))] if cnt else 0
+        high70_count = sum(1 for p in pwrs if p >= 70_000_000)
+        high70_power = sum(p for p in pwrs if p >= 70_000_000)
+        scopes[str(n)] = {
+            "alliances": len(top),
+            "total_power": sum(int(a.get("battle_power") or 0) for a in top),
+            "total_members": cnt,
+            "member_power_sum": msum,
+            "avg_power": round(msum / cnt) if cnt else 0,
+            "median_power": median,
+            "p90_power": p90,
+            "top10_power": sum(pwrs[:10]),
+            "high70_count": high70_count,
+            "high70_power": high70_power,
+            "high70_share_pct": round(high70_power / msum * 100.0, 1) if msum else 0.0,
+            "hq30_count": sum(1 for h in hqs if h >= 30),
+            "total_kills": sum(int(m.get("kill_count") or 0) for m in members),
+        }
+    return scopes
+
+
 def _server_distribution_stats(alliances: list[dict]) -> dict:
     """Compute per-server distribution, tier breakdown, and rank-depth curves for catalog analytics."""
+    alliances = alliances or []
     members = [m for a in alliances for m in (a.get("members") or [])]
     pwrs = sorted((int(m.get("battle_power") or 0) for m in members), reverse=True)
     hqs = [int(m.get("castle_level") or m.get("level") or 0) for m in members]
@@ -332,7 +373,9 @@ def _server_distribution_stats(alliances: list[dict]) -> dict:
     sorted_alliances = sorted(alliances, key=lambda a: int(a.get("battle_power") or 0), reverse=True)
     top1_alliance_power = int(sorted_alliances[0].get("battle_power") or 0) if sorted_alliances else 0
     top3_alliance_power = sum(int(a.get("battle_power") or 0) for a in sorted_alliances[:3])
+    top5_alliance_power = sum(int(a.get("battle_power") or 0) for a in sorted_alliances[:5])
     top1_alliance_tag = str(sorted_alliances[0].get("tag") or "") if sorted_alliances else ""
+    alliance_scopes = _alliance_scope_stats(sorted_alliances)
 
     power_tiers = []
     for key, lo, hi in POWER_TIER_SPEC:
@@ -379,7 +422,9 @@ def _server_distribution_stats(alliances: list[dict]) -> dict:
         "top100_share_pct": top100_share_pct,
         "top1_alliance_power": top1_alliance_power,
         "top3_alliance_power": top3_alliance_power,
+        "top5_alliance_power": top5_alliance_power,
         "top1_alliance_tag": top1_alliance_tag,
+        "alliance_scopes": alliance_scopes,
         "power_tiers": power_tiers,
         "rank_curve": rank_curve,
     }

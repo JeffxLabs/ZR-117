@@ -1063,6 +1063,7 @@
     curveMode: "rel",      // "rel" | "log" | "nth"
     matrixSort: "total_power",
     matrixDir: "desc",
+    matrixScope: "5", // top-N alliances included in the comparison matrix table
     allTrendMetric: "total_power",
     allTrendMode: "raw",       // "raw" | "pct" | "rel" | "delta"
     allTrendLayout: "auto",    // "auto" | "grid" | "lines"
@@ -1091,7 +1092,7 @@
       "trendMetric", "trendSrvMetric", "diffFromA", "diffToA", "diffFromB", "diffToB",
       "scatterX", "scatterY", "scatterSize",
       "compMode", "compSort", "compHighlightTier", "curveMode",
-      "matrixSort", "matrixDir",
+      "matrixSort", "matrixDir", "matrixScope",
       "allTrendMetric", "allTrendMode", "allTrendLayout", "allTrendMatchScope",
       "allGrowthMode", "allGrowthSort", "allTrajX", "allTrajY",
       "allTrendsMatrixBasis", "allTrendsMatrixSort", "allTrendsMatrixDir",
@@ -1111,7 +1112,7 @@
       { key: "playerAlliance", param: "pally", allow: null },
       { key: "playerLimit", param: "plimit", int: true, min: 100 },
       { key: "trendMetric", param: "tmetric", allow: ["total_power", "total_kills", "hq30_count", "total_members", "power_rank"] },
-      { key: "trendSrvMetric", param: "stmetric", allow: ["total_power", "total_kills", "hq30_count", "total_members", "top10_power"] },
+      { key: "trendSrvMetric", param: "stmetric", allow: ["total_power", "total_kills", "hq30_count", "total_members", "top10_power", "top5_alliance_power"] },
       { key: "diffFromA", param: "dfa", allow: null, pattern: /^\d{4}-\d{2}-\d{2}$/, manual: true },
       { key: "diffToA", param: "dta", allow: null, pattern: /^\d{4}-\d{2}-\d{2}$/, manual: true },
       { key: "diffFromB", param: "dfb", allow: null, pattern: /^\d{4}-\d{2}-\d{2}$/, manual: true },
@@ -1125,6 +1126,7 @@
       { key: "curveMode", param: "curve", allow: ["rel", "log", "nth"] },
       { key: "matrixSort", param: "msort", allow: ["server", "total_power", "total_members", "avg_power", "median_power", "top10_power", "high70", "hq30_count", "total_kills"] },
       { key: "matrixDir", param: "mdir", allow: ["asc", "desc"] },
+      { key: "matrixScope", param: "mscope", allow: ["1", "3", "5", "10", "20"] },
       { key: "allTrendMetric", param: "ametric", allow: Object.keys(ALL_TREND_METRICS) },
       { key: "allTrendMode", param: "amode", allow: ["raw", "pct", "rel", "delta"] },
       { key: "allTrendLayout", param: "alayout", allow: ["auto", "grid", "lines"] },
@@ -1186,6 +1188,11 @@
   };
   const hqOf = m => Number(m?.castle_level || m?.level || 0);
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const topAlliancePower = (snap, n) => (snap?.alliances || [])
+    .map(a => Number(a.battle_power || 0))
+    .sort((a, b) => b - a)
+    .slice(0, n)
+    .reduce((s, v) => s + v, 0);
 
   function detectLanguage() {
     const fromUrl = (params.get("lang") || params.get("l") || "").toLowerCase().split(/[-_]/)[0];
@@ -2210,10 +2217,14 @@
       hq30_count: ["hq30_count", "HQ 30+", fmt],
       total_members: ["total_members", t("kpi_members"), fmt],
       top10_power: ["top10_power", t("metric_top10"), fmtShort],
+      top5_alliance_power: ["top5_alliance_power", t("m_top5_alliance"), fmtShort],
     }[state.trendSrvMetric] || ["total_power", t("kpi_power"), fmtShort];
+    const srvMetricValue = s => srvMetricField[0] === "top5_alliance_power"
+      ? topAlliancePower(s, 5)
+      : Number(s[srvMetricField[0]] || 0);
 
-    const srvSeries = [{ label: `S${snapA.server_id}`, color: "var(--home)", points: snapsA.map(s => ({ date: s.date, value: s[srvMetricField[0]] || 0 })) }];
-    if (trB) srvSeries.push({ label: `S${snapB.server_id}`, color: "var(--opp)", points: snapsB.map(s => ({ date: s.date, value: s[srvMetricField[0]] || 0 })) });
+    const srvSeries = [{ label: `S${snapA.server_id}`, color: "var(--home)", points: snapsA.map(s => ({ date: s.date, value: srvMetricValue(s) })) }];
+    if (trB) srvSeries.push({ label: `S${snapB.server_id}`, color: "var(--opp)", points: snapsB.map(s => ({ date: s.date, value: srvMetricValue(s) })) });
 
     const diffPanel = (side, sid, snaps) => {
       const dates = snaps.map(s => s.date);
@@ -2280,6 +2291,7 @@
               <option value="hq30_count" ${state.trendSrvMetric === "hq30_count" ? "selected" : ""}>${esc(t("metric_hq30"))}</option>
               <option value="total_members" ${state.trendSrvMetric === "total_members" ? "selected" : ""}>${esc(t("kpi_members"))}</option>
               <option value="top10_power" ${state.trendSrvMetric === "top10_power" ? "selected" : ""}>${esc(t("metric_top10"))}</option>
+              <option value="top5_alliance_power" ${state.trendSrvMetric === "top5_alliance_power" ? "selected" : ""}>${esc(t("m_top5_alliance"))}</option>
             </select>
           </div>
           <div class="legend">${srvSeries.map(s => `<span class="key"><i style="background:${s.color}"></i>${esc(s.label)}</span>`).join("")}</div>
@@ -2623,6 +2635,7 @@
     top10_power: { label: () => t("m_top10_power"), fmt: fmtShort, axisFmt: fmtShort },
     top50_power: { label: () => t("m_top50_power"), fmt: fmtShort, axisFmt: fmtShort },
     top50_share_pct: { label: () => t("m_top50_share"), fmt: v => `${Number(v).toFixed(1)}%`, axisFmt: v => `${Number(v).toFixed(1)}%` },
+    top5_alliance_power: { label: () => t("m_top5_alliance"), fmt: fmtShort, axisFmt: fmtShort },
     tier_100m_count: { label: () => t("m_tier_100m"), fmt: fmt, axisFmt: fmt },
     hq30_count: { label: () => t("m_hq30_count"), fmt: fmt, axisFmt: fmt },
     total_kills: { label: () => t("m_total_kills"), fmt: fmtShort, axisFmt: fmtShort },
@@ -2647,6 +2660,31 @@
       if (vals.every((v, i) => v === axes[i])) return key;
     }
     return "";
+  }
+
+  const MATRIX_SCOPE_SIZES = ["1", "3", "5", "10", "20"];
+
+  // Aggregates for the comparison matrix restricted to each server's top-N alliances.
+  function matrixScopeStats(s, scopeKey) {
+    const sc = s.alliance_scopes && s.alliance_scopes[scopeKey];
+    if (sc) return sc;
+    // Fallback when catalog predates alliance scope aggregates: use full-server figures
+    const msum = Number(s.member_power_sum || s.total_power || 0);
+    return {
+      alliances: Number(s.total_alliances || 0),
+      total_power: Number(s.total_power || 0),
+      total_members: Number(s.total_members || 0),
+      member_power_sum: msum,
+      avg_power: Number(s.avg_power || 0),
+      median_power: Number(s.median_power || 0),
+      p90_power: Number(s.p90_power || 0),
+      top10_power: Number(s.top10_power || 0),
+      high70_count: Number(s._highCount || 0),
+      high70_power: 0,
+      high70_share_pct: Number(s._highSharePct || 0),
+      hq30_count: Number(s.hq30_count || 0),
+      total_kills: Number(s.total_kills || 0),
+    };
   }
 
   function serverColor(sid) {
@@ -2695,6 +2733,34 @@
     if (n > 0 && (!curve.length || curve[curve.length - 1].rank !== n)) {
       curve.push({ rank: n, cum_power: sumP, nth_power: pwrs[n - 1] });
     }
+    const sortedAlliances = (snap?.alliances || []).slice().sort((a, b) => Number(b.battle_power || 0) - Number(a.battle_power || 0));
+    const allianceScopes = {};
+    for (const scopeN of [1, 3, 5, 10, 20]) {
+      const top = sortedAlliances.slice(0, scopeN);
+      const scMembers = [];
+      for (const a of top) for (const m of (a.members || [])) scMembers.push(m);
+      const scPwrs = scMembers.map(m => Number(m.battle_power || 0)).sort((a, b) => b - a);
+      const scN = scPwrs.length;
+      const scSum = scPwrs.reduce((acc, v) => acc + v, 0);
+      const scMedian = scN === 0 ? 0 : (scN % 2 ? scPwrs[(scN - 1) >> 1] : Math.round((scPwrs[scN / 2 - 1] + scPwrs[scN / 2]) / 2));
+      const scHigh = scPwrs.filter(p => p >= 70e6);
+      const scHighPower = scHigh.reduce((acc, v) => acc + v, 0);
+      allianceScopes[String(scopeN)] = {
+        alliances: top.length,
+        total_power: top.reduce((acc, a) => acc + Number(a.battle_power || 0), 0),
+        total_members: scN,
+        member_power_sum: scSum,
+        avg_power: scN ? Math.round(scSum / scN) : 0,
+        median_power: scMedian,
+        p90_power: scN ? scPwrs[Math.floor(0.10 * (scN - 1))] : 0,
+        top10_power: scPwrs.slice(0, 10).reduce((acc, v) => acc + v, 0),
+        high70_count: scHigh.length,
+        high70_power: scHighPower,
+        high70_share_pct: scSum ? Number(((scHighPower / scSum) * 100).toFixed(1)) : 0,
+        hq30_count: scMembers.reduce((acc, m) => acc + (hqOf(m) >= 30 ? 1 : 0), 0),
+        total_kills: scMembers.reduce((acc, m) => acc + Number(m.kill_count || 0), 0),
+      };
+    }
     return {
       member_power_sum: sumP,
       avg_power: avgP,
@@ -2706,6 +2772,8 @@
       top10_power: top10P,
       top50_power: top50P,
       top50_share_pct: sumP ? Number(((top50P / sumP) * 100).toFixed(1)) : 0,
+      top5_alliance_power: sortedAlliances.slice(0, 5).reduce((acc, a) => acc + Number(a.battle_power || 0), 0),
+      alliance_scopes: allianceScopes,
       power_tiers: tiers,
       rank_curve: curve,
     };
@@ -3244,20 +3312,33 @@
     // Comparison Matrix table
     const mKey = state.matrixSort;
     const mDir = state.matrixDir === "asc" ? 1 : -1;
+    const matrixScopeKey = MATRIX_SCOPE_SIZES.includes(state.matrixScope) ? state.matrixScope : "5";
+    const scopedMatrix = new Map(allServers.map(s => [s._sid, matrixScopeStats(s, matrixScopeKey)]));
+    const matrixVal = (s, key) => {
+      if (key === "server") return Number(s._sid);
+      return Number((scopedMatrix.get(s._sid) || {})[key] ?? 0);
+    };
     const matrixRows = allServers.slice().sort((a, b) => {
-      const av = mKey === "server" ? Number(a._sid) : mKey === "high70" ? a._highCount : Number(a[mKey] || 0);
-      const bv = mKey === "server" ? Number(b._sid) : mKey === "high70" ? b._highCount : Number(b[mKey] || 0);
-      return (av - bv) * mDir || Number(b.total_power || 0) - Number(a.total_power || 0);
+      return (matrixVal(a, mKey) - matrixVal(b, mKey)) * mDir
+        || Number((scopedMatrix.get(b._sid) || {}).total_power || 0) - Number((scopedMatrix.get(a._sid) || {}).total_power || 0);
     });
-    const maxMatPower = Math.max(1, ...allServers.map(s => Number(s.total_power || 0)));
+    const maxMatPower = Math.max(1, ...allServers.map(s => Number((scopedMatrix.get(s._sid) || {}).total_power || 0)));
     const mTh = (key, label, cls = "r") =>
       `<th class="${cls} sortable ${mKey === key ? "active-sort" : ""}" data-msort="${esc(key)}">${esc(label)}${mKey === key ? (mDir > 0 ? " ▲" : " ▼") : ""}</th>`;
 
     const matrixHtml = `
       <div class="card section" style="padding:0;">
-        <div style="padding:14px 16px 8px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;">
-          <h2 style="margin:0;">${esc(t("matrix_title"))}</h2>
-          <span class="dim" style="font-size:12px;">${scopeLabelN ? `${esc(t("scope_top_alliances_note", { n: scopeLabelN }).replace(/[.。]$/, ""))} · ` : ""}${esc(t("matrix_hint"))}</span>
+        <div style="padding:14px 16px 8px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <h2 style="margin:0;">${esc(t("matrix_title"))}</h2>
+            <span class="dim" style="font-size:12px;">${scopeLabelN ? `${esc(t("scope_top_alliances_note", { n: scopeLabelN }).replace(/[.。]$/, ""))} · ` : ""}${esc(t("matrix_hint"))}</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+            <label for="matrixScopeSel" style="font-size:12px;color:var(--muted);font-weight:600;">${esc(t("matrix_scope_label"))}</label>
+            <select class="select" id="matrixScopeSel" style="height:32px;font-size:12.5px;">
+              ${MATRIX_SCOPE_SIZES.map(n => `<option value="${n}" ${matrixScopeKey === n ? "selected" : ""}>${esc(t("matrix_scope_opt", { n }))}</option>`).join("")}
+            </select>
+          </div>
         </div>
         <div class="table-wrap" style="border:0;"><table>
           <thead><tr>
@@ -3272,26 +3353,28 @@
             ${mTh("total_kills", t("col_kills"), "r hide-md")}
           </tr></thead>
           <tbody>${matrixRows.map(s => {
-            const top10Pct = s._mSum ? ((Number(s.top10_power || 0) / s._mSum) * 100).toFixed(1) : "0.0";
+            const sc = scopedMatrix.get(s._sid) || {};
+            const top10Pct = sc.member_power_sum ? ((Number(sc.top10_power || 0) / sc.member_power_sum) * 100).toFixed(1) : "0.0";
             return `<tr class="clickable" data-open-srv="${esc(s._sid)}">
               <td>
-                <span class="name-with-media"><i style="width:9px;height:9px;border-radius:50%;background:${s._color};display:inline-block;flex:none;"></i><span><button type="button" class="row-link">S${esc(s._sid)}</button><span class="sub">${esc(s.latest_date || "")}${s.total_alliances ? ` · ${esc(t("alliances_n", { n: fmt(s.total_alliances) }))}` : ""}</span></span></span>
-                <span class="sub sub-row show-sm num">${esc(t("col_top10"))} ${esc(fmtShort(s.top10_power))} · HQ30+ ${fmt(s.hq30_count)}</span>
+                <span class="name-with-media"><i style="width:9px;height:9px;border-radius:50%;background:${s._color};display:inline-block;flex:none;"></i><span><button type="button" class="row-link">S${esc(s._sid)}</button><span class="sub">${esc(s.latest_date || "")}${sc.alliances ? ` · ${esc(t("alliances_n", { n: fmt(sc.alliances) }))}` : ""}</span></span></span>
+                <span class="sub sub-row show-sm num">${esc(t("col_top10"))} ${esc(fmtShort(sc.top10_power))} · HQ30+ ${fmt(sc.hq30_count)}</span>
               </td>
               <td class="r num">
-                <b>${esc(fmtShort(s.total_power))}</b>
-                <span class="inline-bar"><span style="width:${Math.max(4, Math.round((Number(s.total_power || 0) / maxMatPower) * 100))}%;background:${s._color}"></span></span>
+                <b>${esc(fmtShort(sc.total_power))}</b>
+                <span class="inline-bar"><span style="width:${Math.max(4, Math.round((Number(sc.total_power || 0) / maxMatPower) * 100))}%;background:${s._color}"></span></span>
               </td>
-              <td class="r num">${fmt(s.total_members)}</td>
-              <td class="r num"><b>${esc(fmtShort(s.avg_power))}</b><span class="sub hide-sm">p90 ${esc(fmtShort(s.p90_power))}</span></td>
-              <td class="r num hide-sm">${esc(fmtShort(s.median_power))}</td>
-              <td class="r num hide-md"><b>${esc(fmtShort(s.top10_power))}</b><span class="sub">${top10Pct}%</span></td>
-              <td class="r num hide-md"><b>${fmt(s._highCount)}</b><span class="sub">${s._highSharePct.toFixed(1)}% ${esc(t("metric_power"))}</span></td>
-              <td class="r num hide-sm">${hq30BadgeHtml(s.hq30_count, s.total_members)}</td>
-              <td class="r num hide-md">${esc(fmtShort(s.total_kills))}</td>
+              <td class="r num">${fmt(sc.total_members)}</td>
+              <td class="r num"><b>${esc(fmtShort(sc.avg_power))}</b><span class="sub hide-sm">p90 ${esc(fmtShort(sc.p90_power))}</span></td>
+              <td class="r num hide-sm">${esc(fmtShort(sc.median_power))}</td>
+              <td class="r num hide-md"><b>${esc(fmtShort(sc.top10_power))}</b><span class="sub">${top10Pct}%</span></td>
+              <td class="r num hide-md"><b>${fmt(sc.high70_count)}</b><span class="sub">${Number(sc.high70_share_pct || 0).toFixed(1)}% ${esc(t("metric_power"))}</span></td>
+              <td class="r num hide-sm">${hq30BadgeHtml(sc.hq30_count, sc.total_members)}</td>
+              <td class="r num hide-md">${esc(fmtShort(sc.total_kills))}</td>
             </tr>`;
           }).join("")}</tbody>
         </table></div>
+        <p class="note" style="margin:0;padding:0 16px 12px;">${esc(t("matrix_scope_note", { n: matrixScopeKey }))}</p>
       </div>`;
 
     el.innerHTML = kpisHtml + chipBarHtml + explorerHtml + vizGridHtml + matrixHtml;
@@ -3337,6 +3420,7 @@
       b.onclick = () => { state.compMode = b.dataset.cmpmode; renderAllServers(); syncUrl(false); };
     });
     document.getElementById("compSortSel").onchange = e => { state.compSort = e.target.value; renderAllServers(); syncUrl(false); };
+    document.getElementById("matrixScopeSel").onchange = e => { state.matrixScope = e.target.value; renderAllServers(); syncUrl(false); };
     el.querySelectorAll("#compLegend [data-tierkey]").forEach(b => {
       b.onclick = () => {
         const tk = b.dataset.tierkey;
@@ -3375,6 +3459,7 @@
     kills_per_member: { label: () => t("m_kills_per_pop"), fmt: fmtShort, axisFmt: fmtShort, deltaFmt: fmtSignedShort, isInt: false, invert: false },
     top1_alliance_power: { label: () => t("m_top1_alliance"), fmt: fmtShort, axisFmt: fmtShort, deltaFmt: fmtSignedShort, isInt: false, invert: false },
     top3_alliance_power: { label: () => t("m_top3_alliance"), fmt: fmtShort, axisFmt: fmtShort, deltaFmt: fmtSignedShort, isInt: false, invert: false },
+    top5_alliance_power: { label: () => t("m_top5_alliance"), fmt: fmtShort, axisFmt: fmtShort, deltaFmt: fmtSignedShort, isInt: false, invert: false },
     power_rank: { label: () => t("m_power_rank"), fmt: v => `#${Math.round(v)}`, axisFmt: v => `#${Math.round(v)}`, deltaFmt: v => v === 0 ? "0" : (v < 0 ? `▲${Math.abs(Math.round(v))}` : `▼${Math.round(v)}`), invert: true, noPct: true },
   };
 
@@ -3416,6 +3501,7 @@
       top1_alliance_power: Number(byPwr[0]?.battle_power || 0),
       top1_alliance_tag: String(byPwr[0]?.tag || ""),
       top3_alliance_power: byPwr.slice(0, 3).reduce((s, a) => s + Number(a.battle_power || 0), 0),
+      top5_alliance_power: byPwr.slice(0, 5).reduce((s, a) => s + Number(a.battle_power || 0), 0),
       power_rank: 0,
       rank_total: 0,
     };
