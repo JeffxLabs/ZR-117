@@ -1063,7 +1063,7 @@
     curveMode: "rel",      // "rel" | "log" | "nth"
     matrixSort: "total_power",
     matrixDir: "desc",
-    matrixScope: "5", // top-N alliances included in the comparison matrix table
+    matrixScope: "1", // top-N alliances included in the comparison matrix table
     allTrendMetric: "total_power",
     allTrendMode: "raw",       // "raw" | "pct" | "rel" | "delta"
     allTrendLayout: "auto",    // "auto" | "grid" | "lines"
@@ -1112,7 +1112,7 @@
       { key: "playerAlliance", param: "pally", allow: null },
       { key: "playerLimit", param: "plimit", int: true, min: 100 },
       { key: "trendMetric", param: "tmetric", allow: ["total_power", "total_kills", "hq30_count", "total_members", "power_rank"] },
-      { key: "trendSrvMetric", param: "stmetric", allow: ["total_power", "total_kills", "hq30_count", "total_members", "top10_power", "top5_alliance_power"] },
+      { key: "trendSrvMetric", param: "stmetric", allow: ["total_power", "total_kills", "hq30_count", "total_members", "top10_power", "top1_alliance_power", "top3_alliance_power", "top5_alliance_power"] },
       { key: "diffFromA", param: "dfa", allow: null, pattern: /^\d{4}-\d{2}-\d{2}$/, manual: true },
       { key: "diffToA", param: "dta", allow: null, pattern: /^\d{4}-\d{2}-\d{2}$/, manual: true },
       { key: "diffFromB", param: "dfb", allow: null, pattern: /^\d{4}-\d{2}-\d{2}$/, manual: true },
@@ -2217,11 +2217,16 @@
       hq30_count: ["hq30_count", "HQ 30+", fmt],
       total_members: ["total_members", t("kpi_members"), fmt],
       top10_power: ["top10_power", t("metric_top10"), fmtShort],
+      top1_alliance_power: ["top1_alliance_power", t("m_top1_alliance"), fmtShort],
+      top3_alliance_power: ["top3_alliance_power", t("m_top3_alliance"), fmtShort],
       top5_alliance_power: ["top5_alliance_power", t("m_top5_alliance"), fmtShort],
     }[state.trendSrvMetric] || ["total_power", t("kpi_power"), fmtShort];
-    const srvMetricValue = s => srvMetricField[0] === "top5_alliance_power"
-      ? topAlliancePower(s, 5)
-      : Number(s[srvMetricField[0]] || 0);
+    const srvMetricValue = s => {
+      if (srvMetricField[0] === "top1_alliance_power") return topAlliancePower(s, 1);
+      if (srvMetricField[0] === "top3_alliance_power") return topAlliancePower(s, 3);
+      if (srvMetricField[0] === "top5_alliance_power") return topAlliancePower(s, 5);
+      return Number(s[srvMetricField[0]] || 0);
+    };
 
     const srvSeries = [{ label: `S${snapA.server_id}`, color: "var(--home)", points: snapsA.map(s => ({ date: s.date, value: srvMetricValue(s) })) }];
     if (trB) srvSeries.push({ label: `S${snapB.server_id}`, color: "var(--opp)", points: snapsB.map(s => ({ date: s.date, value: srvMetricValue(s) })) });
@@ -2291,6 +2296,8 @@
               <option value="hq30_count" ${state.trendSrvMetric === "hq30_count" ? "selected" : ""}>${esc(t("metric_hq30"))}</option>
               <option value="total_members" ${state.trendSrvMetric === "total_members" ? "selected" : ""}>${esc(t("kpi_members"))}</option>
               <option value="top10_power" ${state.trendSrvMetric === "top10_power" ? "selected" : ""}>${esc(t("metric_top10"))}</option>
+              <option value="top1_alliance_power" ${state.trendSrvMetric === "top1_alliance_power" ? "selected" : ""}>${esc(t("m_top1_alliance"))}</option>
+              <option value="top3_alliance_power" ${state.trendSrvMetric === "top3_alliance_power" ? "selected" : ""}>${esc(t("m_top3_alliance"))}</option>
               <option value="top5_alliance_power" ${state.trendSrvMetric === "top5_alliance_power" ? "selected" : ""}>${esc(t("m_top5_alliance"))}</option>
             </select>
           </div>
@@ -2635,6 +2642,8 @@
     top10_power: { label: () => t("m_top10_power"), fmt: fmtShort, axisFmt: fmtShort },
     top50_power: { label: () => t("m_top50_power"), fmt: fmtShort, axisFmt: fmtShort },
     top50_share_pct: { label: () => t("m_top50_share"), fmt: v => `${Number(v).toFixed(1)}%`, axisFmt: v => `${Number(v).toFixed(1)}%` },
+    top1_alliance_power: { label: () => t("m_top1_alliance"), fmt: fmtShort, axisFmt: fmtShort },
+    top3_alliance_power: { label: () => t("m_top3_alliance"), fmt: fmtShort, axisFmt: fmtShort },
     top5_alliance_power: { label: () => t("m_top5_alliance"), fmt: fmtShort, axisFmt: fmtShort },
     tier_100m_count: { label: () => t("m_tier_100m"), fmt: fmt, axisFmt: fmt },
     hq30_count: { label: () => t("m_hq30_count"), fmt: fmt, axisFmt: fmt },
@@ -2772,6 +2781,8 @@
       top10_power: top10P,
       top50_power: top50P,
       top50_share_pct: sumP ? Number(((top50P / sumP) * 100).toFixed(1)) : 0,
+      top1_alliance_power: sortedAlliances.slice(0, 1).reduce((acc, a) => acc + Number(a.battle_power || 0), 0),
+      top3_alliance_power: sortedAlliances.slice(0, 3).reduce((acc, a) => acc + Number(a.battle_power || 0), 0),
       top5_alliance_power: sortedAlliances.slice(0, 5).reduce((acc, a) => acc + Number(a.battle_power || 0), 0),
       alliance_scopes: allianceScopes,
       power_tiers: tiers,
@@ -3357,7 +3368,7 @@
             const top10Pct = sc.member_power_sum ? ((Number(sc.top10_power || 0) / sc.member_power_sum) * 100).toFixed(1) : "0.0";
             return `<tr class="clickable" data-open-srv="${esc(s._sid)}">
               <td>
-                <span class="name-with-media"><i style="width:9px;height:9px;border-radius:50%;background:${s._color};display:inline-block;flex:none;"></i><span><button type="button" class="row-link">S${esc(s._sid)}</button><span class="sub">${esc(s.latest_date || "")}${sc.alliances ? ` · ${esc(t("alliances_n", { n: fmt(sc.alliances) }))}` : ""}</span></span></span>
+                <span class="name-with-media"><i style="width:9px;height:9px;border-radius:50%;background:${s._color};display:inline-block;flex:none;"></i><span><button type="button" class="row-link">S${esc(s._sid)}</button><span class="sub">${esc(s.latest_date || "")}${sc.alliances ? ` · ${esc(t("matrix_scope_opt", { n: sc.alliances }))}` : ""}</span></span></span>
                 <span class="sub sub-row show-sm num">${esc(t("col_top10"))} ${esc(fmtShort(sc.top10_power))} · HQ30+ ${fmt(sc.hq30_count)}</span>
               </td>
               <td class="r num">
@@ -3374,10 +3385,10 @@
             </tr>`;
           }).join("")}</tbody>
         </table></div>
-        <p class="note" style="margin:0;padding:0 16px 12px;">${esc(t("matrix_scope_note", { n: matrixScopeKey }))}</p>
+        <p class="note" style="margin:0;padding:0 16px 12px;">${esc(t("matrix_scope_note"))}</p>
       </div>`;
 
-    el.innerHTML = kpisHtml + chipBarHtml + explorerHtml + vizGridHtml + matrixHtml;
+    el.innerHTML = kpisHtml + chipBarHtml + explorerHtml + matrixHtml + vizGridHtml;
 
     const drawScatter = () => drawAllServersScatterSvg(document.getElementById("chAllScatter"), visibleServers);
     const drawCurve = () => drawAllServersCurveSvg(document.getElementById("chDepthCurve"), visibleServers, allServers);
