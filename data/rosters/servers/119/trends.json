@@ -1166,6 +1166,239 @@
           "hq30_count": 0
         }
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "captured_at_utc": "2026-12-25T17:53:58+00:00",
+      "captured_at_et": "2026-12-25 12:53 PM EST",
+      "total_alliances": 20,
+      "total_members": 1547,
+      "total_power": 87463350057,
+      "total_kills": 835010740,
+      "hq30_count": 73,
+      "top10_power": 1373429630,
+      "alliances": [
+        {
+          "union_id": "32816",
+          "tag": "DOOM",
+          "name": "Armаgeddon",
+          "badge_id": 104,
+          "power_rank": 1,
+          "battle_power": 7982202427,
+          "member_count": 97,
+          "total_kills": 145074851,
+          "hq30_count": 14
+        },
+        {
+          "union_id": "32677",
+          "tag": "SORI",
+          "name": "ВРЕДНЫЕ",
+          "badge_id": 102,
+          "power_rank": 2,
+          "battle_power": 6543405087,
+          "member_count": 91,
+          "total_kills": 56809186,
+          "hq30_count": 5
+        },
+        {
+          "union_id": "32963",
+          "tag": "0FF",
+          "name": "0nlyForFans",
+          "badge_id": 105,
+          "power_rank": 3,
+          "battle_power": 6214355411,
+          "member_count": 98,
+          "total_kills": 53663497,
+          "hq30_count": 8
+        },
+        {
+          "union_id": "32631",
+          "tag": "cHIL",
+          "name": "ChillEmpire",
+          "badge_id": 102,
+          "power_rank": 4,
+          "battle_power": 6201545861,
+          "member_count": 91,
+          "total_kills": 98792489,
+          "hq30_count": 7
+        },
+        {
+          "union_id": "32735",
+          "tag": "dark",
+          "name": "HORIZON",
+          "badge_id": 104,
+          "power_rank": 5,
+          "battle_power": 5639584410,
+          "member_count": 89,
+          "total_kills": 50078019,
+          "hq30_count": 6
+        },
+        {
+          "union_id": "32908",
+          "tag": "WIn",
+          "name": "OnlyWin",
+          "badge_id": 104,
+          "power_rank": 6,
+          "battle_power": 5483651584,
+          "member_count": 88,
+          "total_kills": 39496164,
+          "hq30_count": 3
+        },
+        {
+          "union_id": "33320",
+          "tag": "TSR2",
+          "name": "TheShardоfReality",
+          "badge_id": 106,
+          "power_rank": 7,
+          "battle_power": 5359554414,
+          "member_count": 93,
+          "total_kills": 102081091,
+          "hq30_count": 12
+        },
+        {
+          "union_id": "32921",
+          "tag": "STLG",
+          "name": "SteelLegion",
+          "badge_id": 101,
+          "power_rank": 8,
+          "battle_power": 5048908934,
+          "member_count": 72,
+          "total_kills": 94897232,
+          "hq30_count": 14
+        },
+        {
+          "union_id": "33265",
+          "tag": "SOLD",
+          "name": "Soldiers",
+          "badge_id": 106,
+          "power_rank": 9,
+          "battle_power": 4988139492,
+          "member_count": 72,
+          "total_kills": 35704116,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "33001",
+          "tag": "ARF2",
+          "name": "БесячаяГвардия",
+          "badge_id": 104,
+          "power_rank": 10,
+          "battle_power": 4589260367,
+          "member_count": 78,
+          "total_kills": 14527310,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "32720",
+          "tag": "KRL",
+          "name": "кристал",
+          "badge_id": 105,
+          "power_rank": 11,
+          "battle_power": 4393238746,
+          "member_count": 77,
+          "total_kills": 30897257,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "33098",
+          "tag": "SSSE",
+          "name": "Pensioners",
+          "badge_id": 101,
+          "power_rank": 12,
+          "battle_power": 4308894727,
+          "member_count": 98,
+          "total_kills": 20040132,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "32876",
+          "tag": "CLAV",
+          "name": "В̶О̶Й̶Н̶Ы̶",
+          "badge_id": 103,
+          "power_rank": 13,
+          "battle_power": 4105024892,
+          "member_count": 78,
+          "total_kills": 19367875,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "32803",
+          "tag": "BAST",
+          "name": "BastionOfTruth",
+          "badge_id": 102,
+          "power_rank": 14,
+          "battle_power": 3409136218,
+          "member_count": 98,
+          "total_kills": 6956976,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "32952",
+          "tag": "RTR",
+          "name": "RetroBasis",
+          "badge_id": 102,
+          "power_rank": 15,
+          "battle_power": 3347416426,
+          "member_count": 69,
+          "total_kills": 19604284,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "32619",
+          "tag": "0G8b",
+          "name": "AbyssTerritory",
+          "badge_id": 103,
+          "power_rank": 16,
+          "battle_power": 2899230993,
+          "member_count": 56,
+          "total_kills": 18278401,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "32649",
+          "tag": "BNN",
+          "name": "Banana",
+          "badge_id": 103,
+          "power_rank": 17,
+          "battle_power": 2723272413,
+          "member_count": 66,
+          "total_kills": 10749099,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "33072",
+          "tag": "AmG",
+          "name": "Аксель",
+          "badge_id": 104,
+          "power_rank": 18,
+          "battle_power": 1486709428,
+          "member_count": 57,
+          "total_kills": 3011619,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "33409",
+          "tag": "ZLOY",
+          "name": "poWAR",
+          "badge_id": 106,
+          "power_rank": 19,
+          "battle_power": 1470312431,
+          "member_count": 43,
+          "total_kills": 10677649,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "33033",
+          "tag": "tal",
+          "name": "TheAshenLegion",
+          "badge_id": 101,
+          "power_rank": 20,
+          "battle_power": 1269505796,
+          "member_count": 36,
+          "total_kills": 4303493,
+          "hq30_count": 0
+        }
+      ]
     }
   ]
 }

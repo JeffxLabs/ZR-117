@@ -1166,6 +1166,239 @@
           "hq30_count": 0
         }
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "captured_at_utc": "2026-12-25T17:53:58+00:00",
+      "captured_at_et": "2026-12-25 12:53 PM EST",
+      "total_alliances": 20,
+      "total_members": 1594,
+      "total_power": 91982383478,
+      "total_kills": 925116793,
+      "hq30_count": 123,
+      "top10_power": 1294163763,
+      "alliances": [
+        {
+          "union_id": "31694",
+          "tag": "BlW",
+          "name": "BloodWing",
+          "badge_id": 106,
+          "power_rank": 1,
+          "battle_power": 7875927412,
+          "member_count": 95,
+          "total_kills": 158704778,
+          "hq30_count": 26
+        },
+        {
+          "union_id": "31767",
+          "tag": "RedR",
+          "name": "RedRush",
+          "badge_id": 105,
+          "power_rank": 2,
+          "battle_power": 7376778760,
+          "member_count": 92,
+          "total_kills": 133949208,
+          "hq30_count": 20
+        },
+        {
+          "union_id": "31760",
+          "tag": "WEST",
+          "name": "Вестерос",
+          "badge_id": 102,
+          "power_rank": 3,
+          "battle_power": 7353194729,
+          "member_count": 98,
+          "total_kills": 90356352,
+          "hq30_count": 24
+        },
+        {
+          "union_id": "32262",
+          "tag": "KoBR",
+          "name": "KosmoBarr",
+          "badge_id": 102,
+          "power_rank": 4,
+          "battle_power": 6704897248,
+          "member_count": 97,
+          "total_kills": 56362769,
+          "hq30_count": 11
+        },
+        {
+          "union_id": "31749",
+          "tag": "DSHB",
+          "name": "ВЕТЕРАНЫ",
+          "badge_id": 106,
+          "power_rank": 5,
+          "battle_power": 6563556539,
+          "member_count": 99,
+          "total_kills": 92390970,
+          "hq30_count": 8
+        },
+        {
+          "union_id": "31661",
+          "tag": "LuNA",
+          "name": "LuxUnitaNexusAmbo",
+          "badge_id": 103,
+          "power_rank": 6,
+          "battle_power": 6170004784,
+          "member_count": 96,
+          "total_kills": 61361019,
+          "hq30_count": 3
+        },
+        {
+          "union_id": "32343",
+          "tag": "L10N",
+          "name": "LEG10N",
+          "badge_id": 106,
+          "power_rank": 7,
+          "battle_power": 6013200411,
+          "member_count": 95,
+          "total_kills": 49441412,
+          "hq30_count": 3
+        },
+        {
+          "union_id": "32092",
+          "tag": "IGRA",
+          "name": "Миллeниалы",
+          "badge_id": 101,
+          "power_rank": 8,
+          "battle_power": 5580978725,
+          "member_count": 85,
+          "total_kills": 50521172,
+          "hq30_count": 5
+        },
+        {
+          "union_id": "32007",
+          "tag": "VIE",
+          "name": "VisImperatExitum",
+          "badge_id": 104,
+          "power_rank": 9,
+          "battle_power": 5517994577,
+          "member_count": 88,
+          "total_kills": 57306395,
+          "hq30_count": 7
+        },
+        {
+          "union_id": "31908",
+          "tag": "1BTF",
+          "name": "BornToFight",
+          "badge_id": 106,
+          "power_rank": 10,
+          "battle_power": 5136189765,
+          "member_count": 77,
+          "total_kills": 47462112,
+          "hq30_count": 2
+        },
+        {
+          "union_id": "32011",
+          "tag": "RGK",
+          "name": "Ragnarek",
+          "badge_id": 103,
+          "power_rank": 11,
+          "battle_power": 4936791354,
+          "member_count": 93,
+          "total_kills": 26000610,
+          "hq30_count": 7
+        },
+        {
+          "union_id": "31846",
+          "tag": "040",
+          "name": "Альянс040",
+          "badge_id": 101,
+          "power_rank": 12,
+          "battle_power": 4013528597,
+          "member_count": 77,
+          "total_kills": 22273665,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "32630",
+          "tag": "gud",
+          "name": "GuardiansoftheAsh",
+          "badge_id": 106,
+          "power_rank": 13,
+          "battle_power": 3015765865,
+          "member_count": 78,
+          "total_kills": 10621119,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "32014",
+          "tag": "SUPZ",
+          "name": "ServerUnionPeople",
+          "badge_id": 104,
+          "power_rank": 14,
+          "battle_power": 2863639406,
+          "member_count": 56,
+          "total_kills": 11585806,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "31928",
+          "tag": "Mlll",
+          "name": "MPower",
+          "badge_id": 106,
+          "power_rank": 15,
+          "battle_power": 2504501926,
+          "member_count": 51,
+          "total_kills": 9214926,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "31657",
+          "tag": "RU25",
+          "name": "100STAR",
+          "badge_id": 105,
+          "power_rank": 16,
+          "battle_power": 2312506045,
+          "member_count": 58,
+          "total_kills": 11420114,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "38735",
+          "tag": "PoE",
+          "name": "PathofExile",
+          "badge_id": 103,
+          "power_rank": 17,
+          "battle_power": 2242367203,
+          "member_count": 54,
+          "total_kills": 5186050,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "31644",
+          "tag": "REX",
+          "name": "RogueEmpire",
+          "badge_id": 105,
+          "power_rank": 18,
+          "battle_power": 2159051990,
+          "member_count": 52,
+          "total_kills": 17747139,
+          "hq30_count": 3
+        },
+        {
+          "union_id": "31686",
+          "tag": "HoT",
+          "name": "HotIce",
+          "badge_id": 104,
+          "power_rank": 19,
+          "battle_power": 1868906464,
+          "member_count": 97,
+          "total_kills": 10377678,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "32207",
+          "tag": "BROD",
+          "name": "Бродяги",
+          "badge_id": 101,
+          "power_rank": 20,
+          "battle_power": 1772601678,
+          "member_count": 56,
+          "total_kills": 2833499,
+          "hq30_count": 0
+        }
+      ]
     }
   ]
 }
