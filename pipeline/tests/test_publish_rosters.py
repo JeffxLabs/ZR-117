@@ -1,8 +1,14 @@
+import contextlib
+import io
 import json
+import os
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import publish_rosters
@@ -145,6 +151,91 @@ class PublishRostersSharedTests(unittest.TestCase):
             self.assertEqual(sum(t["power"] for t in entry["power_tiers"]), sum(powers))
             self.assertEqual(entry["rank_curve"][0], {"rank": 10, "cum_power": sum(powers[:10]), "nth_power": powers[9]})
             self.assertEqual(entry["rank_curve"][-1], {"rank": 12, "cum_power": sum(powers), "nth_power": powers[-1]})
+
+
+
+class PullAndPushTests(unittest.TestCase):
+    """Real repositories in a temporary folder: the publisher's clone and a clone where the site is edited."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        root = Path(folder.name)
+        env = {"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_SYSTEM": os.devnull}
+        for who in ("AUTHOR", "COMMITTER"):
+            env |= {f"GIT_{who}_NAME": "test", f"GIT_{who}_EMAIL": "test@example.invalid"}
+        patcher = patch.dict(os.environ, env)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.origin, self.site, self.repo = root / "origin.git", root / "site", root / "repo"
+        subprocess.run(["git", "init", "-q", "--bare", "-b", "main", self.origin], check=True)
+        subprocess.run(["git", "clone", "-q", self.origin, self.site], check=True, stderr=subprocess.DEVNULL)
+        (self.site / "pipeline").mkdir()
+        shutil.copy(publish_rosters.__file__, self.site / "pipeline/publish_rosters.py")
+        (self.site / "index.html").write_text("one\n")
+        self.rosters(self.site, "2026-12-21", 10)
+        self.git(self.site, "checkout", "-q", "-B", "main")
+        self.commit(self.site, "first")
+        self.git(self.site, "push", "-q", "origin", "main")
+        subprocess.run(["git", "clone", "-q", self.origin, self.repo], check=True)
+
+    def git(self, where, *args):
+        return subprocess.run(["git", "-C", str(where), *args], check=True, capture_output=True, text=True).stdout.strip()
+
+    def commit(self, where, text):
+        self.git(where, "add", "-A")
+        self.git(where, "commit", "-qm", text)
+
+    def rosters(self, where, date, power):
+        folder = where / "data/rosters/servers/117"
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "latest.json").write_text(json.dumps({
+            "server_id": "117", "snapshot_date": date, "captured_at_utc": date + "T09:00:00+00:00", "captured_at_et": date,
+            "alliances": [{"union_id": "1", "tag": "AAA", "power": power, "members": [{"uid": "5", "name": "x", "power": power}]}]}))
+        subprocess.run([sys.executable, publish_rosters.__file__, "--repo", str(where), "--rebuild-catalog"],
+                       check=True, stdout=subprocess.DEVNULL)
+
+    def publish(self):
+        with contextlib.redirect_stderr(io.StringIO()):
+            publish_rosters.pull_and_push(self.repo)
+
+    def clean(self):
+        self.assertFalse((self.repo / ".git/rebase-merge").exists())
+        self.assertEqual(self.git(self.repo, "status", "--porcelain"), "")
+        self.assertEqual(self.git(self.repo, "branch", "--show-current"), "main")
+
+    def test_catalog_changed_on_both_sides_is_built_again(self):
+        catalog = self.site / "data/rosters/catalog.json"
+        text = catalog.read_text()
+        catalog.write_text(text.replace("2026-12-21", "edited"))
+        self.assertNotEqual(text, catalog.read_text())
+        (self.site / "index.html").write_text("two\n")
+        self.commit(self.site, "site change")
+        self.git(self.site, "push", "-q", "origin", "main")
+        self.rosters(self.repo, "2026-12-25", 99)
+        self.commit(self.repo, "rosters")
+        self.publish()
+        self.clean()
+        self.assertEqual(self.git(self.origin, "rev-parse", "main"), self.git(self.repo, "rev-parse", "HEAD"))
+        self.assertEqual((self.repo / "index.html").read_text(), "two\n")
+        published = (self.repo / "data/rosters/catalog.json").read_text()
+        self.assertIn("2026-12-25", published)
+        self.assertNotIn("edited", published)
+        self.assertNotIn("<<<<<<<", published)
+
+    def test_any_other_conflict_is_undone_and_said(self):
+        for where, text in ((self.site, "two\n"), (self.repo, "three\n")):
+            (where / "index.html").write_text(text)
+            self.commit(where, text)
+        self.git(self.site, "push", "-q", "origin", "main")
+        before = self.git(self.repo, "rev-parse", "HEAD")
+        with self.assertRaisesRegex(SystemExit, "index.html"):
+            self.publish()
+        self.clean()
+        self.assertEqual(self.git(self.repo, "rev-parse", "HEAD"), before)
+        with self.assertRaisesRegex(SystemExit, "index.html"):  # Not blocked by the first try.
+            self.publish()
+        self.clean()
 
 
 if __name__ == "__main__":

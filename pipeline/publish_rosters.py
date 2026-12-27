@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import unicodedata
 import urllib.request
@@ -735,6 +736,36 @@ def rebuild_catalog_and_merged(rosters_dir: Path, latest_dt_et: str, latest_dt_u
     return catalog
 
 
+# Files that --rebuild-catalog writes again from the server snapshots.
+REBUILT_FILES = {"data/rosters/catalog.json", "data/rosters/latest.json", "data/rosters/latest.js"}
+
+
+def pull_and_push(repo: Path) -> None:
+    """Put the new commit on top of origin/main and push it.
+
+    If the site changed during a capture, both sides may have written the catalog. It is then built
+    again with the updated script. Any other conflict is undone, so that it cannot block later runs."""
+    def git(*args: str, **more) -> subprocess.CompletedProcess:
+        return subprocess.run(["git", "-C", str(repo), *args], **more)
+
+    for attempt in (1, 2):
+        if git("pull", "--rebase", "--autostash", "origin", "main").returncode:
+            conflicts = set(git("diff", "--name-only", "--diff-filter=U", capture_output=True, text=True).stdout.split())
+            solved = bool(conflicts) and conflicts <= REBUILT_FILES
+            if solved:
+                script = repo / "pipeline/publish_rosters.py"
+                solved = (subprocess.run([sys.executable, str(script), "--repo", str(repo), "--rebuild-catalog"],
+                                         stdout=subprocess.DEVNULL).returncode == 0
+                          and git("add", "data/rosters").returncode == 0
+                          and git("-c", "core.editor=true", "rebase", "--continue").returncode == 0)
+            if not solved:
+                git("rebase", "--abort", stderr=subprocess.DEVNULL)
+                raise SystemExit("Could not combine the rosters with newer site changes. They are saved in a local commit, "
+                                 "not online yet. Files: " + (", ".join(sorted(conflicts)) or "none (pull failed)"))
+        if git("push", "origin", "main", check=attempt == 2).returncode == 0:
+            return
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--input", help="Path to raw capture_server_rosters JSON (or existing latest.json)")
@@ -842,8 +873,7 @@ def main() -> None:
                 ["git", "-C", str(repo), "commit", "-m", f"Update server rosters ({srv_list} · {snap_date})"],
                 check=True,
             )
-            subprocess.run(["git", "-C", str(repo), "pull", "--rebase", "--autostash", "origin", "main"], check=True)
-            subprocess.run(["git", "-C", str(repo), "push", "origin", "main"], check=True)
+            pull_and_push(repo)
 
     print(json.dumps({
         "ok": True,
