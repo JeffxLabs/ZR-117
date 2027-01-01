@@ -1399,6 +1399,239 @@
           "hq30_count": 0
         }
       ]
+    },
+    {
+      "date": "2027-01-01",
+      "captured_at_utc": "2027-01-01T09:15:06+00:00",
+      "captured_at_et": "2027-01-01 04:15 AM EST",
+      "total_alliances": 20,
+      "total_members": 1654,
+      "total_power": 65805508693,
+      "total_kills": 540783498,
+      "hq30_count": 95,
+      "top10_power": 1424647842,
+      "alliances": [
+        {
+          "union_id": "35098",
+          "tag": "D3AD",
+          "name": "PrimordialsLead",
+          "badge_id": 101,
+          "power_rank": 1,
+          "battle_power": 7328585477,
+          "member_count": 93,
+          "total_kills": 108256832,
+          "hq30_count": 28
+        },
+        {
+          "union_id": "35213",
+          "tag": "KoI",
+          "name": "KillersOfIntent",
+          "badge_id": 104,
+          "power_rank": 2,
+          "battle_power": 7036225543,
+          "member_count": 94,
+          "total_kills": 55699398,
+          "hq30_count": 10
+        },
+        {
+          "union_id": "35404",
+          "tag": "STRs",
+          "name": "STRIKERS",
+          "badge_id": 105,
+          "power_rank": 3,
+          "battle_power": 6854896813,
+          "member_count": 99,
+          "total_kills": 84911823,
+          "hq30_count": 19
+        },
+        {
+          "union_id": "35204",
+          "tag": "XENO",
+          "name": "Xenomorph",
+          "badge_id": 106,
+          "power_rank": 4,
+          "battle_power": 6426554410,
+          "member_count": 92,
+          "total_kills": 96364622,
+          "hq30_count": 28
+        },
+        {
+          "union_id": "35629",
+          "tag": "LOYL",
+          "name": "LoylAfterDark",
+          "badge_id": 103,
+          "power_rank": 5,
+          "battle_power": 5466587523,
+          "member_count": 94,
+          "total_kills": 54547538,
+          "hq30_count": 2
+        },
+        {
+          "union_id": "35117",
+          "tag": "DSX",
+          "name": "Darkshadows",
+          "badge_id": 101,
+          "power_rank": 6,
+          "battle_power": 4482470529,
+          "member_count": 94,
+          "total_kills": 26390830,
+          "hq30_count": 2
+        },
+        {
+          "union_id": "36021",
+          "tag": "RaG",
+          "name": "RaGnArOk",
+          "badge_id": 104,
+          "power_rank": 7,
+          "battle_power": 4453329505,
+          "member_count": 85,
+          "total_kills": 23642616,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "35780",
+          "tag": "VITO",
+          "name": "Goodfellas",
+          "badge_id": 104,
+          "power_rank": 8,
+          "battle_power": 4372903380,
+          "member_count": 93,
+          "total_kills": 29559074,
+          "hq30_count": 2
+        },
+        {
+          "union_id": "36123",
+          "tag": "DLZ",
+          "name": "DieLetzteZuflucht",
+          "badge_id": 102,
+          "power_rank": 9,
+          "battle_power": 2898469100,
+          "member_count": 56,
+          "total_kills": 7855782,
+          "hq30_count": 2
+        },
+        {
+          "union_id": "35209",
+          "tag": "R0CK",
+          "name": "М0Н0ЛИТ",
+          "badge_id": 106,
+          "power_rank": 10,
+          "battle_power": 2890307389,
+          "member_count": 79,
+          "total_kills": 11266229,
+          "hq30_count": 1
+        },
+        {
+          "union_id": "35524",
+          "tag": "Lms",
+          "name": "losmarginados",
+          "badge_id": 101,
+          "power_rank": 11,
+          "battle_power": 2834655217,
+          "member_count": 69,
+          "total_kills": 16723379,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "35965",
+          "tag": "OCD",
+          "name": "ObsesivClownDisorder",
+          "badge_id": 104,
+          "power_rank": 12,
+          "battle_power": 2091234832,
+          "member_count": 58,
+          "total_kills": 4818241,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "35614",
+          "tag": "HarD",
+          "name": "Hardboiled",
+          "badge_id": 101,
+          "power_rank": 13,
+          "battle_power": 2090888365,
+          "member_count": 52,
+          "total_kills": 9312767,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "35293",
+          "tag": "Maus",
+          "name": "Mäuschen",
+          "badge_id": 103,
+          "power_rank": 14,
+          "battle_power": 1620583118,
+          "member_count": 49,
+          "total_kills": 6432456,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "36094",
+          "tag": "ANX",
+          "name": "Anexia",
+          "badge_id": 102,
+          "power_rank": 15,
+          "battle_power": 1161574683,
+          "member_count": 100,
+          "total_kills": 1473960,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "35176",
+          "tag": "acd",
+          "name": "attpb",
+          "badge_id": 106,
+          "power_rank": 16,
+          "battle_power": 1119580018,
+          "member_count": 79,
+          "total_kills": 1264917,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "35768",
+          "tag": "Meme",
+          "name": "NODISC",
+          "badge_id": 104,
+          "power_rank": 17,
+          "battle_power": 762331418,
+          "member_count": 100,
+          "total_kills": 672264,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "36093",
+          "tag": "TON",
+          "name": "Tonna",
+          "badge_id": 103,
+          "power_rank": 18,
+          "battle_power": 653695514,
+          "member_count": 100,
+          "total_kills": 580868,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "35744",
+          "tag": "1God",
+          "name": "ArchangelVanguard",
+          "badge_id": 103,
+          "power_rank": 19,
+          "battle_power": 645757025,
+          "member_count": 91,
+          "total_kills": 390618,
+          "hq30_count": 0
+        },
+        {
+          "union_id": "35872",
+          "tag": "ETMO",
+          "name": "ÉtoileMontante",
+          "badge_id": 104,
+          "power_rank": 20,
+          "battle_power": 614878834,
+          "member_count": 77,
+          "total_kills": 619284,
+          "hq30_count": 0
+        }
+      ]
     }
   ]
 }
